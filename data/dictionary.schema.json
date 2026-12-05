@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vodanhhp.github.io/EasyMCU/data/dictionary.schema.json",
+  "title": "EasyMCU Technical Dictionary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dictionary_version",
+    "title",
+    "language",
+    "status",
+    "conventions",
+    "package_types",
+    "peripheral_types",
+    "interface_types",
+    "pin_function_types",
+    "technical_keywords",
+    "8051_pin_signals"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "dictionary_version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "initial_reference",
+        "reviewed",
+        "released"
+      ]
+    },
+    "conventions": {
+      "type": "object"
+    },
+    "package_types": {
+      "$ref": "#/$defs/entries"
+    },
+    "peripheral_types": {
+      "$ref": "#/$defs/entries"
+    },
+    "interface_types": {
+      "$ref": "#/$defs/entries"
+    },
+    "pin_function_types": {
+      "$ref": "#/$defs/entries"
+    },
+    "technical_keywords": {
+      "$ref": "#/$defs/entries"
+    },
+    "8051_pin_signals": {
+      "$ref": "#/$defs/entries"
+    }
+  },
+  "$defs": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_vi": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "mounting": {
+            "enum": [
+              "through_hole",
+              "surface_mount",
+              "chip_scale",
+              "other",
+              "unknown"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "term_vi": {
+            "type": "string"
+          },
+          "function_type": {
+            "type": "string"
+          },
+          "alternate_functions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
