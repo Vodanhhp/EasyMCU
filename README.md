@@ -41,6 +41,13 @@ Repository sử dụng GitHub Actions trong `.github/workflows/pages.yml`.
 
 Mục tiêu dài hạn là tách kho dữ liệu chuẩn khỏi giao diện để có thể bổ sung, hiệu chỉnh và kiểm duyệt độc lập.
 
+### Từ điển kỹ thuật dùng chung
+
+- Dữ liệu từ điển: `data/dictionaries.json`; schema: `data/dictionary.schema.json`.
+- Các nhóm ban đầu: loại package, ngoại vi MCU, chuẩn giao tiếp, nhóm chức năng chân, thuật ngữ kỹ thuật và tín hiệu/chân cơ bản của 8051.
+- Mỗi mục dùng `id` ổn định dạng `snake_case`; tên hiển thị, tên tiếng Việt và bí danh phục vụ tra cứu có thể mở rộng mà không đổi ID.
+- Đây là bộ thuật ngữ tham chiếu ban đầu, chưa thay thế datasheet và chưa khẳng định mọi MCU đều hỗ trợ các ngoại vi được liệt kê.
+
 ## Lưu ý kỹ thuật
 
 - Mã C sinh ra là bản khởi tạo, chưa bảo đảm timing chính xác trên mọi compiler/clock.
