@@ -48,7 +48,8 @@ function newDeviceTemplate(){
 }
 function validateDeviceRecord(d){
  var errors=[];
- ["id","part_number","manufacturer","identity","architecture","packages","memory","electrical","peripherals","documents","data_quality"].forEach(function(k){if(!(k in d))errors.push("Thiếu trường bắt buộc: "+k)});
+ ["schema_version","record_schema_version","id","part_number","manufacturer","identity","architecture","packages","memory","electrical","peripherals","documents","data_quality"].forEach(function(k){if(!(k in d))errors.push("Thiếu trường bắt buộc: "+k)});
+ if(d.schema_version!=="1.0.0"||d.record_schema_version!=="1.0.0")errors.push("schema_version và record_schema_version phải là 1.0.0.");
  if(typeof d.id!=="string"||!/^[a-z0-9][a-z0-9._-]*$/.test(d.id))errors.push("id phải viết thường, không dấu, chỉ gồm a-z, 0-9, dấu chấm, gạch dưới hoặc gạch ngang.");
  if(d.identity&&(!d.identity.part_number||!d.identity.manufacturer||!d.identity.family))errors.push("identity cần part_number, manufacturer và family.");
  if(!Array.isArray(d.packages)||d.packages.length===0)errors.push("packages phải là mảng có ít nhất một package.");
