@@ -89,7 +89,8 @@
           "Pinout DIP-40 là sơ đồ tham chiếu; chức năng thay thế cần xác minh riêng cho từng biến thể."
         ],
         "field_sources": {}
-      }
+      },
+      "schema_version": "1.0.0"
     },
     {
       "id": "at89s51",
@@ -177,7 +178,8 @@
           "Pinout DIP-40 là sơ đồ tham chiếu; chức năng thay thế cần xác minh riêng cho từng biến thể."
         ],
         "field_sources": {}
-      }
+      },
+      "schema_version": "1.0.0"
     },
     {
       "id": "at89c51",
@@ -265,7 +267,8 @@
           "Pinout DIP-40 là sơ đồ tham chiếu; chức năng thay thế cần xác minh riêng cho từng biến thể."
         ],
         "field_sources": {}
-      }
+      },
+      "schema_version": "1.0.0"
     }
   ],
   "pinout_dip40": [
