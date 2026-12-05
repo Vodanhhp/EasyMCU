@@ -23,7 +23,7 @@ async function loadCatalog(){
     catalogData=catalog;
     db=catalog.devices.map(function(x){return {part:x.part_number,maker:x.manufacturer,flash:(x.flash_bytes/1024)+" KB",ram:x.ram_bytes+" B",io:String(x.io_pins),voltage:x.supply_voltage_v.min+"–"+x.supply_voltage_v.max+" V",pkg:x.package.join(", ")}});
     pins=catalog.pinout_dip40.map(function(x){return [x.pin,x.name,x.alternate]});
-    renderIC();renderPins();
+    renderIC();renderPins();renderManager();
   }catch(error){
     el("icrows").innerHTML='<tr><td colspan="7">Không tải được kho dữ liệu. Hãy chạy EasyMCU qua máy chủ web (không mở trực tiếp bằng file://).</td></tr>';
     if(el("pindetail")) el("pindetail").textContent="Không tải được sơ đồ chân.";
