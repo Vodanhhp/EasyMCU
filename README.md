@@ -7,6 +7,7 @@
 - Giao diện tiếng Việt, responsive cho máy tính và điện thoại.
 - Thư viện mẫu AT89S52, AT89S51, AT89C51.
 - Kho dữ liệu JSON độc lập tại `data/8051-catalog.json`; giao diện tải danh mục và sơ đồ chân từ tệp này.
+- Công cụ Quản lý kho dữ liệu MCU trên trình duyệt: tìm kiếm, thêm/sửa hồ sơ JSON, kiểm tra các trường chính và xuất catalog để cập nhật GitHub.
 - Sơ đồ tham chiếu DIP-40 và tra cứu chức năng chân.
 - Trình thiết kế chương trình bằng cách kéo thả hoặc nhấn thêm khối chức năng.
 - Các khối khởi đầu: xuất tín hiệu, đảo trạng thái, delay, tạo xung, Timer, ngắt ngoài, vòng lặp và ghi chú.
