@@ -54,3 +54,14 @@ Mục tiêu dài hạn là tách kho dữ liệu chuẩn khỏi giao diện đ�
 2. Bổ sung công cụ tính Timer và cấu hình chân có kiểm tra xung đột.
 3. Hoàn thiện mô hình khối lồng nhau và sinh mã C theo compiler mục tiêu.
 4. Bổ sung nhiều biến thể 8051, sau đó mới mở rộng họ MCU khác.
+
+## Chuẩn dữ liệu MCU dùng chung
+
+- Hợp đồng dữ liệu: `data/mcu.schema.json` (JSON Schema Draft 2020-12).
+- Danh mục 8051: `data/8051-catalog.json`; giữ các trường cũ để giao diện prototype tiếp tục hoạt động.
+- Mỗi thiết bị có các nhóm chuẩn: `identity`, `architecture`, `packages`, `memory`, `electrical`, `peripherals`, `documents`, `images` và `data_quality`.
+- Pinout được liên kết với package qua `pinout_ref`; không mặc định mọi package có sơ đồ chân giống nhau.
+- Đơn vị chuẩn: dung lượng byte, tần số Hz, kích thước mm, điện áp V.
+- Thông tin chưa biết được bỏ trống thay vì suy đoán. Ảnh phải ghi rõ nguồn, model và package đã xác minh.
+- Dữ liệu hiện đánh dấu `partially_verified`; cần đối chiếu datasheet chính hãng trước khi dùng thiết kế phần cứng.
+- Họ MCU mới tạo catalog riêng nhưng tuân thủ cùng hợp đồng schema, không đưa logic riêng của hãng vào giao diện chung.
