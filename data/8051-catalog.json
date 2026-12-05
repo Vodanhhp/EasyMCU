@@ -19,7 +19,77 @@
       "timers": 3,
       "uart": true,
       "watchdog": true,
-      "datasheet_required": true
+      "datasheet_required": true,
+      "record_schema_version": "1.0.0",
+      "identity": {
+        "part_number": "AT89S52",
+        "manufacturer": "Microchip Technology (formerly Atmel)",
+        "family": "8051",
+        "series": "AT89S52",
+        "architecture": "MCS-51",
+        "core": "8051",
+        "bit_width": 8,
+        "status": "active"
+      },
+      "architecture": {
+        "name": "MCS-51",
+        "instruction_set": "8051",
+        "endianness": "unknown",
+        "address_width_bits": 16,
+        "data_width_bits": 8
+      },
+      "packages": [
+        {
+          "id": "pdip-40",
+          "name": "PDIP-40",
+          "package_code": "PDIP",
+          "pin_count": 40,
+          "mounting": "through_hole",
+          "pinout_ref": "pinout_dip40",
+          "images": []
+        }
+      ],
+      "memory": {
+        "program": {
+          "bytes": 8192,
+          "technology": "Flash"
+        },
+        "data_ram": {
+          "bytes": 256
+        }
+      },
+      "electrical": {
+        "supply_voltage_v": {
+          "min": 4,
+          "max": 5.5
+        },
+        "io_pins": 32
+      },
+      "peripherals": [
+        {
+          "type": "timer_counter",
+          "count": 3
+        },
+        {
+          "type": "uart",
+          "count": 1
+        },
+        {
+          "type": "watchdog",
+          "count": 1
+        }
+      ],
+      "documents": [],
+      "images": [],
+      "data_quality": {
+        "status": "partially_verified",
+        "last_reviewed": "2026-12-05",
+        "limitations": [
+          "Thông số cần đối chiếu datasheet chính hãng theo đúng mã IC và package.",
+          "Pinout DIP-40 là sơ đồ tham chiếu; chức năng thay thế cần xác minh riêng cho từng biến thể."
+        ],
+        "field_sources": {}
+      }
     },
     {
       "id": "at89s51",
@@ -37,7 +107,77 @@
       ],
       "timers": 2,
       "uart": true,
-      "datasheet_required": true
+      "datasheet_required": true,
+      "record_schema_version": "1.0.0",
+      "identity": {
+        "part_number": "AT89S51",
+        "manufacturer": "Microchip Technology (formerly Atmel)",
+        "family": "8051",
+        "series": "AT89S51",
+        "architecture": "MCS-51",
+        "core": "8051",
+        "bit_width": 8,
+        "status": "active"
+      },
+      "architecture": {
+        "name": "MCS-51",
+        "instruction_set": "8051",
+        "endianness": "unknown",
+        "address_width_bits": 16,
+        "data_width_bits": 8
+      },
+      "packages": [
+        {
+          "id": "pdip-40",
+          "name": "PDIP-40",
+          "package_code": "PDIP",
+          "pin_count": 40,
+          "mounting": "through_hole",
+          "pinout_ref": "pinout_dip40",
+          "images": []
+        }
+      ],
+      "memory": {
+        "program": {
+          "bytes": 4096,
+          "technology": "Flash"
+        },
+        "data_ram": {
+          "bytes": 128
+        }
+      },
+      "electrical": {
+        "supply_voltage_v": {
+          "min": 4,
+          "max": 5.5
+        },
+        "io_pins": 32
+      },
+      "peripherals": [
+        {
+          "type": "timer_counter",
+          "count": 2
+        },
+        {
+          "type": "uart",
+          "count": 1
+        },
+        {
+          "type": "watchdog",
+          "count": 0
+        }
+      ],
+      "documents": [],
+      "images": [],
+      "data_quality": {
+        "status": "partially_verified",
+        "last_reviewed": "2026-12-05",
+        "limitations": [
+          "Thông số cần đối chiếu datasheet chính hãng theo đúng mã IC và package.",
+          "Pinout DIP-40 là sơ đồ tham chiếu; chức năng thay thế cần xác minh riêng cho từng biến thể."
+        ],
+        "field_sources": {}
+      }
     },
     {
       "id": "at89c51",
@@ -55,7 +195,77 @@
       ],
       "timers": 2,
       "uart": true,
-      "datasheet_required": true
+      "datasheet_required": true,
+      "record_schema_version": "1.0.0",
+      "identity": {
+        "part_number": "AT89C51",
+        "manufacturer": "Microchip Technology (formerly Atmel)",
+        "family": "8051",
+        "series": "AT89C51",
+        "architecture": "MCS-51",
+        "core": "8051",
+        "bit_width": 8,
+        "status": "active"
+      },
+      "architecture": {
+        "name": "MCS-51",
+        "instruction_set": "8051",
+        "endianness": "unknown",
+        "address_width_bits": 16,
+        "data_width_bits": 8
+      },
+      "packages": [
+        {
+          "id": "pdip-40",
+          "name": "PDIP-40",
+          "package_code": "PDIP",
+          "pin_count": 40,
+          "mounting": "through_hole",
+          "pinout_ref": "pinout_dip40",
+          "images": []
+        }
+      ],
+      "memory": {
+        "program": {
+          "bytes": 4096,
+          "technology": "Flash"
+        },
+        "data_ram": {
+          "bytes": 128
+        }
+      },
+      "electrical": {
+        "supply_voltage_v": {
+          "min": 4,
+          "max": 5.5
+        },
+        "io_pins": 32
+      },
+      "peripherals": [
+        {
+          "type": "timer_counter",
+          "count": 2
+        },
+        {
+          "type": "uart",
+          "count": 1
+        },
+        {
+          "type": "watchdog",
+          "count": 0
+        }
+      ],
+      "documents": [],
+      "images": [],
+      "data_quality": {
+        "status": "partially_verified",
+        "last_reviewed": "2026-12-05",
+        "limitations": [
+          "Thông số cần đối chiếu datasheet chính hãng theo đúng mã IC và package.",
+          "Pinout DIP-40 là sơ đồ tham chiếu; chức năng thay thế cần xác minh riêng cho từng biến thể."
+        ],
+        "field_sources": {}
+      }
     }
   ],
   "pinout_dip40": [
@@ -260,5 +470,13 @@
       "alternate": "Supply"
     }
   ],
-  "notes": "Pinout tham chiếu DIP-40 cho biến thể tương thích 8051; chức năng thay thế cần xác nhận theo datasheet đúng mã IC."
+  "notes": "Tương thích ngược với prototype hiện tại. Các trường chuẩn mới theo record schema 1.0.0; không xem dữ liệu tham chiếu là thông số đã xác minh.",
+  "schema_contract": "data/mcu.schema.json",
+  "catalog_type": "microcontroller_family_catalog",
+  "architecture": {
+    "name": "MCS-51",
+    "instruction_set": "8051",
+    "endianness": "unknown",
+    "bit_width": 8
+  }
 }
