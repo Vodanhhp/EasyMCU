@@ -57,7 +57,7 @@ function validateDeviceRecord(d){
  if(!d.electrical||!d.electrical.supply_voltage_v||!Number.isFinite(d.electrical.supply_voltage_v.min)||!Number.isFinite(d.electrical.supply_voltage_v.max)||d.electrical.supply_voltage_v.min>d.electrical.supply_voltage_v.max)errors.push("electrical.supply_voltage_v cần min/max hợp lệ.");
  if(!Array.isArray(d.peripherals))errors.push("peripherals phải là mảng."); else d.peripherals.forEach(function(p,i){if(!p.type||!Number.isInteger(p.count)||p.count<0)errors.push("peripherals["+i+"] cần type và count hợp lệ.")});
  if(!Array.isArray(d.documents))errors.push("documents phải là mảng."); else d.documents.forEach(function(x,i){if(!x.type||!x.title||!x.url)errors.push("documents["+i+"] cần type, title và url.")});
- if(!d.data_quality||!["verified","partially_verified","unverified","draft"].includes(d.data_quality.status)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(d.data_quality.last_reviewed||""))errors.push("data_quality cần status hợp lệ và last_reviewed dạng YYYY-MM-DD.");
+ if(!d.data_quality||!["verified","partially_verified","unverified","draft"].includes(d.data_quality.status)||!/^\d{4}-\d{2}-\d{2}$/.test(d.data_quality.last_reviewed||""))errors.push("data_quality cần status hợp lệ và last_reviewed dạng YYYY-MM-DD.");
  return errors;
 }
 el("managerSearch").oninput=renderManager;
