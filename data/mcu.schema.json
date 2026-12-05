@@ -5,6 +5,9 @@
   "type": "object",
   "required": [
     "schema_version",
+    "record_schema_version",
+    "part_number",
+    "manufacturer",
     "id",
     "identity",
     "architecture",
@@ -399,6 +402,51 @@
       "items": {
         "type": "string"
       }
+    },
+    "record_schema_version": {
+      "const": "1.0.0"
+    },
+    "part_number": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "flash_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "ram_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "io_pins": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supply_voltage_v": {
+      "$ref": "#/$defs/range"
+    },
+    "package": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "timers": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "uart": {
+      "type": "boolean"
+    },
+    "watchdog": {
+      "type": "boolean"
+    },
+    "datasheet_required": {
+      "type": "boolean"
     }
   },
   "$defs": {
