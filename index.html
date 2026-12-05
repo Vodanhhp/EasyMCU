@@ -24,7 +24,7 @@ async function loadCatalog(){
     renderIC();renderPins();
   }catch(error){
     el("icrows").innerHTML='<tr><td colspan="7">Không tải được kho dữ liệu. Hãy chạy EasyMCU qua máy chủ web (không mở trực tiếp bằng file://).</td></tr>';
-    el("pinmap").textContent="Không tải được sơ đồ chân.";
+    if(el("pindetail")) el("pindetail").textContent="Không tải được sơ đồ chân.";
     console.error("EasyMCU catalog:",error);
   }
 }
