@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "family": "MCS-51 / 8051",
+  "devices": [
+    {
+      "id": "at89s52",
+      "part_number": "AT89S52",
+      "manufacturer": "Atmel / Microchip",
+      "flash_bytes": 8192,
+      "ram_bytes": 256,
+      "io_pins": 32,
+      "supply_voltage_v": {
+        "min": 4,
+        "max": 5.5
+      },
+      "package": [
+        "PDIP-40"
+      ],
+      "timers": 3,
+      "uart": true,
+      "watchdog": true,
+      "datasheet_required": true
+    },
+    {
+      "id": "at89s51",
+      "part_number": "AT89S51",
+      "manufacturer": "Atmel / Microchip",
+      "flash_bytes": 4096,
+      "ram_bytes": 128,
+      "io_pins": 32,
+      "supply_voltage_v": {
+        "min": 4,
+        "max": 5.5
+      },
+      "package": [
+        "PDIP-40"
+      ],
+      "timers": 2,
+      "uart": true,
+      "datasheet_required": true
+    },
+    {
+      "id": "at89c51",
+      "part_number": "AT89C51",
+      "manufacturer": "Atmel / Microchip",
+      "flash_bytes": 4096,
+      "ram_bytes": 128,
+      "io_pins": 32,
+      "supply_voltage_v": {
+        "min": 4,
+        "max": 5.5
+      },
+      "package": [
+        "PDIP-40"
+      ],
+      "timers": 2,
+      "uart": true,
+      "datasheet_required": true
+    }
+  ],
+  "pinout_dip40": [
+    {
+      "pin": 1,
+      "name": "P1.0",
+      "alternate": "T2"
+    },
+    {
+      "pin": 2,
+      "name": "P1.1",
+      "alternate": "T2EX"
+    },
+    {
+      "pin": 6,
+      "name": "P1.5",
+      "alternate": "MOSI (AT89S52)"
+    },
+    {
+      "pin": 7,
+      "name": "P1.6",
+      "alternate": "MISO (AT89S52)"
+    },
+    {
+      "pin": 8,
+      "name": "P1.7",
+      "alternate": "SCK (AT89S52)"
+    },
+    {
+      "pin": 9,
+      "name": "RST",
+      "alternate": "Reset"
+    },
+    {
+      "pin": 10,
+      "name": "P3.0",
+      "alternate": "RXD"
+    },
+    {
+      "pin": 11,
+      "name": "P3.1",
+      "alternate": "TXD"
+    },
+    {
+      "pin": 12,
+      "name": "P3.2",
+      "alternate": "INT0"
+    },
+    {
+      "pin": 13,
+      "name": "P3.3",
+      "alternate": "INT1"
+    },
+    {
+      "pin": 14,
+      "name": "P3.4",
+      "alternate": "T0"
+    },
+    {
+      "pin": 15,
+      "name": "P3.5",
+      "alternate": "T1"
+    },
+    {
+      "pin": 16,
+      "name": "P3.6",
+      "alternate": "WR"
+    },
+    {
+      "pin": 17,
+      "name": "P3.7",
+      "alternate": "RD"
+    },
+    {
+      "pin": 18,
+      "name": "XTAL2",
+      "alternate": "Clock"
+    },
+    {
+      "pin": 19,
+      "name": "XTAL1",
+      "alternate": "Clock"
+    },
+    {
+      "pin": 20,
+      "name": "GND",
+      "alternate": "Ground"
+    },
+    {
+      "pin": 29,
+      "name": "PSEN",
+      "alternate": "Program Store Enable"
+    },
+    {
+      "pin": 30,
+      "name": "ALE/PROG",
+      "alternate": "Address Latch Enable"
+    },
+    {
+      "pin": 31,
+      "name": "EA/VPP",
+      "alternate": "External Access"
+    },
+    {
+      "pin": 40,
+      "name": "VCC",
+      "alternate": "Supply"
+    }
+  ]
+}
