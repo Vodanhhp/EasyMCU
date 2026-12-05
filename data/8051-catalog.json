@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "family": "MCS-51 / 8051",
   "devices": [
     {
@@ -70,6 +70,21 @@
       "alternate": "T2EX"
     },
     {
+      "pin": 3,
+      "name": "P1.2",
+      "alternate": "GPIO"
+    },
+    {
+      "pin": 4,
+      "name": "P1.3",
+      "alternate": "GPIO"
+    },
+    {
+      "pin": 5,
+      "name": "P1.4",
+      "alternate": "GPIO"
+    },
+    {
       "pin": 6,
       "name": "P1.5",
       "alternate": "MOSI (AT89S52)"
@@ -132,17 +147,57 @@
     {
       "pin": 18,
       "name": "XTAL2",
-      "alternate": "Clock"
+      "alternate": "Clock output"
     },
     {
       "pin": 19,
       "name": "XTAL1",
-      "alternate": "Clock"
+      "alternate": "Clock input"
     },
     {
       "pin": 20,
       "name": "GND",
       "alternate": "Ground"
+    },
+    {
+      "pin": 21,
+      "name": "P2.0",
+      "alternate": "A8"
+    },
+    {
+      "pin": 22,
+      "name": "P2.1",
+      "alternate": "A9"
+    },
+    {
+      "pin": 23,
+      "name": "P2.2",
+      "alternate": "A10"
+    },
+    {
+      "pin": 24,
+      "name": "P2.3",
+      "alternate": "A11"
+    },
+    {
+      "pin": 25,
+      "name": "P2.4",
+      "alternate": "A12"
+    },
+    {
+      "pin": 26,
+      "name": "P2.5",
+      "alternate": "A13"
+    },
+    {
+      "pin": 27,
+      "name": "P2.6",
+      "alternate": "A14"
+    },
+    {
+      "pin": 28,
+      "name": "P2.7",
+      "alternate": "A15"
     },
     {
       "pin": 29,
@@ -160,9 +215,50 @@
       "alternate": "External Access"
     },
     {
+      "pin": 32,
+      "name": "P0.7",
+      "alternate": "AD7"
+    },
+    {
+      "pin": 33,
+      "name": "P0.6",
+      "alternate": "AD6"
+    },
+    {
+      "pin": 34,
+      "name": "P0.5",
+      "alternate": "AD5"
+    },
+    {
+      "pin": 35,
+      "name": "P0.4",
+      "alternate": "AD4"
+    },
+    {
+      "pin": 36,
+      "name": "P0.3",
+      "alternate": "AD3"
+    },
+    {
+      "pin": 37,
+      "name": "P0.2",
+      "alternate": "AD2"
+    },
+    {
+      "pin": 38,
+      "name": "P0.1",
+      "alternate": "AD1"
+    },
+    {
+      "pin": 39,
+      "name": "P0.0",
+      "alternate": "AD0"
+    },
+    {
       "pin": 40,
       "name": "VCC",
       "alternate": "Supply"
     }
-  ]
+  ],
+  "notes": "Pinout tham chiếu DIP-40 cho biến thể tương thích 8051; chức năng thay thế cần xác nhận theo datasheet đúng mã IC."
 }
