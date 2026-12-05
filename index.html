@@ -14,7 +14,7 @@
 <section id="guide" class="hidden"><div class="pagehead"><div><div class="eyebrow">GETTING STARTED</div><h1>Hướng dẫn sử dụng</h1><p class="sub">Ví dụ: nhấp nháy LED tại chân P1.0.</p></div></div><div class="panel" style="max-width:850px"><ol style="line-height:2.1;color:#536a7c"><li>Mở mục Thiết kế chương trình, chọn IC AT89S52.</li><li>Nhập tần số thạch anh theo mạch thực tế.</li><li>Thêm khối Xuất tín hiệu, chọn P1^0 và HIGH.</li><li>Thêm khối Tạo thời gian trễ, nhập 500 ms.</li><li>Thêm khối Xuất tín hiệu P1^0 ở mức LOW.</li><li>Thêm một khối trễ 500 ms và đặt chuỗi lệnh trong vòng lặp.</li><li>Mở tab Mã C để xem, sao chép hoặc tải mã nguồn.</li></ol><p class="muted">Lưu ý: delay phần mềm hiện chỉ gần đúng, không thay thế Timer chính xác. Cần hiệu chỉnh theo thạch anh và trình biên dịch. Phiên bản này là prototype học tập, chưa thay thế việc kiểm thử trên mạch thật.</p><button class="btn primary" data-go="builder">Thử tạo chương trình →</button></div></section>
 <div class="footer">EasyMCU · Công cụ hỗ trợ học tập và phát triển vi điều khiển · Open source</div></main></div>
 <script>
-var db=[],pins=[],catalogData=null,editingDeviceId=null;
+var db=[],pins=[],catalogData=null,editingDeviceId=null,managerEditorTab="form";
 async function loadCatalog(){
   try{
     const response=await fetch("./data/8051-catalog.json");
@@ -36,7 +36,7 @@ document.querySelectorAll("[data-page]").forEach(function(b){b.onclick=function(
 
 function escHTML(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function managerMessage(message,kind){var x=el("managerStatus");x.textContent=message;x.className="statusline "+(kind||"")}
-function setManagerTab(tab){var json=tab==="json";el("managerForm").classList.toggle("hidden",json);el("deviceJson").classList.toggle("hidden",!json);document.querySelectorAll("[data-manager-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.managerTab===tab)})}
+function setManagerTab(tab){var json=tab==="json";if(!json&&managerEditorTab==="json"){try{loadManagerForm(JSON.parse(el("deviceJson").value))}catch(e){managerMessage("JSON chưa hợp lệ: "+e.message,"error");return}}managerEditorTab=tab;el("managerForm").classList.toggle("hidden",json);el("deviceJson").classList.toggle("hidden",!json);document.querySelectorAll("[data-manager-tab]").forEach(function(b){b.classList.toggle("active",b.dataset.managerTab===tab)})}
 document.querySelectorAll("[data-manager-tab]").forEach(function(b){b.onclick=function(){if(b.dataset.managerTab==="json"){try{syncManagerFormToJson()}catch(e){managerMessage("Không thể chuyển JSON: "+e.message,"error");return}}setManagerTab(b.dataset.managerTab)}});
 function loadManagerForm(d){
  var p=(d.packages&&d.packages[0])||{},doc=(d.documents&&d.documents.find(function(x){return x.type==="datasheet"}))||(d.documents&&d.documents[0])||{},img=(d.images&&d.images.find(function(x){return x.type==="photo"}))||(d.images&&d.images[0])||{},q=d.data_quality||{},v=(d.electrical&&d.electrical.supply_voltage_v)||d.supply_voltage_v||{},m=d.memory||{},id=d.identity||{},a=d.architecture||{};
@@ -92,10 +92,10 @@ function validateDeviceRecord(d){
 }
 el("managerSearch").oninput=renderManager;
 el("newDevice").onclick=function(){var d=newDeviceTemplate();editingDeviceId=null;el("deviceJson").value=JSON.stringify(d,null,2);el("editorMode").textContent="Tạo IC mới";loadManagerForm(d);setManagerTab("form");managerMessage("Mẫu mới đã tạo. Điền thông số thực tế trước khi lưu.","")};
-el("formatDevice").onclick=function(){try{el("deviceJson").value=JSON.stringify(JSON.parse(el("deviceJson").value),null,2);managerMessage("JSON hợp lệ về cú pháp.","ok")}catch(e){managerMessage("JSON lỗi: "+e.message,"error")}};
+el("formatDevice").onclick=function(){try{if(managerEditorTab==="form")syncManagerFormToJson();el("deviceJson").value=JSON.stringify(JSON.parse(el("deviceJson").value),null,2);managerMessage("JSON hợp lệ về cú pháp.","ok")}catch(e){managerMessage("Không thể định dạng: "+e.message,"error")}};
 el("saveDevice").onclick=function(){
  try{
-  var d=syncManagerFormToJson(),errors=validateDeviceRecord(d);
+  var d=managerEditorTab==="json"?JSON.parse(el("deviceJson").value):syncManagerFormToJson(),errors=validateDeviceRecord(d);
   if(errors.length){managerMessage("Không thể lưu: "+errors.join(" "),"error");return}
   var duplicate=catalogData.devices.find(function(x){return x.id===d.id&&x.id!==editingDeviceId});
   if(duplicate){managerMessage("ID đã tồn tại: "+d.id+". Hãy dùng ID duy nhất.","error");return}
