@@ -4,39 +4,53 @@
 
 ## Bản thử nghiệm hiện tại
 
-- Trang tổng quan và điều hướng tiếng Việt.
+- Giao diện tiếng Việt, responsive cho máy tính và điện thoại.
 - Thư viện mẫu AT89S52, AT89S51, AT89C51.
-- Sơ đồ chân tham chiếu DIP-40 và tra cứu chức năng chân.
+- Kho dữ liệu JSON độc lập tại `data/8051-catalog.json`; giao diện tải danh mục và sơ đồ chân từ tệp này.
+- Sơ đồ tham chiếu DIP-40 và tra cứu chức năng chân.
 - Trình thiết kế chương trình bằng cách kéo thả hoặc nhấn thêm khối chức năng.
 - Các khối khởi đầu: xuất tín hiệu, đảo trạng thái, delay, tạo xung, Timer, ngắt ngoài, vòng lặp và ghi chú.
 - Sinh, sao chép và tải mã C dạng `.c`.
-- Giao diện responsive cho máy tính và điện thoại.
 
 ## Chạy thử
 
-Đây là ứng dụng tĩnh, không cần cài đặt thư viện hoặc backend:
+Ứng dụng tải kho dữ liệu bằng `fetch()`, vì vậy cần chạy qua máy chủ web, không mở trực tiếp `index.html` bằng đường dẫn `file://`.
 
-1. Mở `index.html` bằng trình duyệt; hoặc
-2. Chạy máy chủ tĩnh tại thư mục dự án, ví dụ `python -m http.server 8000` rồi mở `http://localhost:8000`.
+Tại thư mục dự án, chạy:
+
+```bash
+python -m http.server 8000
+```
+
+Sau đó mở `http://localhost:8000`.
 
 ## Triển khai GitHub Pages
 
-Repository sử dụng GitHub Actions trong `.github/workflows/pages.yml`. Trong GitHub, vào **Settings → Pages**, chọn **GitHub Actions** làm Build and deployment source. Sau đó workflow sẽ triển khai nội dung ở thư mục gốc khi có push lên `main`.
+Repository sử dụng GitHub Actions trong `.github/workflows/pages.yml`.
+
+1. Vào **Settings → Pages** của repository.
+2. Trong **Build and deployment → Source**, chọn **GitHub Actions**.
+3. Push lên nhánh `main` hoặc chạy workflow thủ công tại tab **Actions**.
+
+Địa chỉ dự kiến: `https://vodanhhp.github.io/EasyMCU/` (chỉ hoạt động sau khi Pages triển khai thành công).
 
 ## Kho dữ liệu
 
-`data/8051-catalog.json` là cấu trúc dữ liệu khởi đầu cho danh mục linh kiện 8051. Đây là dữ liệu mẫu để phát triển schema; cần đối chiếu datasheet chính hãng cho từng mã IC, biến thể và package trước khi dùng làm tham chiếu thiết kế phần cứng. Mục tiêu dài hạn là tách kho dữ liệu chuẩn khỏi giao diện để có thể bổ sung, hiệu chỉnh và kiểm duyệt độc lập.
+`data/8051-catalog.json` là nguồn dữ liệu chuẩn ban đầu cho danh mục linh kiện 8051, bao gồm thông số IC và sơ đồ chân DIP-40. Dữ liệu cần tiếp tục được đối chiếu datasheet chính hãng cho từng mã IC, biến thể và package trước khi dùng làm tham chiếu thiết kế phần cứng.
+
+Mục tiêu dài hạn là tách kho dữ liệu chuẩn khỏi giao diện để có thể bổ sung, hiệu chỉnh và kiểm duyệt độc lập.
 
 ## Lưu ý kỹ thuật
 
-- Mã C sinh ra là bản khởi tạo, không đảm bảo timing chính xác trên mọi compiler/clock.
-- Các khối Timer và interrupt hiện tạo ghi chú cấu hình, chưa tự động sinh đầy đủ ISR/reload calculation.
-- Cần biên dịch và kiểm thử trên đúng chip, mạch và compiler trước khi nạp.
+- Mã C sinh ra là bản khởi tạo, chưa bảo đảm timing chính xác trên mọi compiler/clock.
+- Khối Timer và interrupt hiện là placeholder, chưa tự động sinh đầy đủ cấu hình thanh ghi, ISR hoặc giá trị nạp.
+- Delay phần mềm chỉ gần đúng; cần biên dịch và kiểm thử trên đúng chip, mạch và compiler trước khi nạp.
+- Sơ đồ chân là tham chiếu DIP-40; chức năng phụ cần xác nhận theo datasheet đúng biến thể.
 - AI được để dành cho giai đoạn sau; phiên bản đầu ưu tiên cấu hình có cấu trúc và sinh mã theo quy tắc.
 
 ## Roadmap dự kiến
 
-1. Chuẩn hóa schema IC, package, pin, peripheral, timer, interrupt và datasheet.
+1. Tiếp tục chuẩn hóa schema IC, package, pin, peripheral, timer, interrupt và datasheet.
 2. Bổ sung công cụ tính Timer và cấu hình chân có kiểm tra xung đột.
-3. Hoàn thiện mô hình khối lồng nhau và sinh mã C đúng theo compiler mục tiêu.
+3. Hoàn thiện mô hình khối lồng nhau và sinh mã C theo compiler mục tiêu.
 4. Bổ sung nhiều biến thể 8051, sau đó mới mở rộng họ MCU khác.
