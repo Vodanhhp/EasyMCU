@@ -44,7 +44,7 @@ function renderManager(){
  document.querySelectorAll("[data-edit-device]").forEach(function(b){b.onclick=function(){var d=catalogData.devices.find(function(x){return x.id===b.dataset.editDevice});if(d){editingDeviceId=d.id;el("deviceJson").value=JSON.stringify(d,null,2);el("editorMode").textContent="Đang sửa: "+d.part_number;managerMessage("Đã nạp hồ sơ. Chỉnh sửa JSON rồi nhấn Kiểm tra và lưu.","")}}});
 }
 function newDeviceTemplate(){
- return {record_schema_version:"1.0.0",schema_version:"1.0.0",id:"new-mcu",part_number:"NEW-MCU",manufacturer:"Chưa xác định",flash_bytes:0,ram_bytes:0,io_pins:0,supply_voltage_v:{min:0,max:0},package:[],timers:0,uart:false,watchdog:false,identity:{part_number:"NEW-MCU",manufacturer:"Chưa xác định",family:"8051",architecture:"MCS-51",core:"8051",bit_width:8,status:"unknown"},architecture:{name:"MCS-51",instruction_set:"8051",endianness:"unknown",address_width_bits:16,data_width_bits:8},packages:[],memory:{program:{bytes:0},data_ram:{bytes:0}},electrical:{supply_voltage_v:{min:0,max:0},io_pins:0},peripherals:[],documents:[],pinouts:[],images:[],data_quality:{status:"draft",last_reviewed:new Date().toISOString().slice(0,10),limitations:["Hồ sơ mới tạo; cần bổ sung và xác minh theo datasheet chính hãng."],field_sources:{}}};
+ return {record_schema_version:"1.0.0",schema_version:"1.0.0",id:"new-mcu",part_number:"NEW-MCU",manufacturer:"Chưa xác định",flash_bytes:0,ram_bytes:0,io_pins:0,supply_voltage_v:{min:0,max:0},package:["PDIP-40"],timers:0,uart:false,watchdog:false,identity:{part_number:"NEW-MCU",manufacturer:"Chưa xác định",family:"8051",architecture:"MCS-51",core:"8051",bit_width:8,status:"unknown"},architecture:{name:"MCS-51",instruction_set:"8051",endianness:"unknown",address_width_bits:16,data_width_bits:8},packages:[{id:"pdip-40",name:"PDIP-40",package_code:"PDIP",pin_count:40,mounting:"through_hole",pinout_ref:"pinout_dip40",images:[]}],memory:{program:{bytes:0},data_ram:{bytes:0}},electrical:{supply_voltage_v:{min:0,max:0},io_pins:0},peripherals:[],documents:[],pinouts:[],images:[],data_quality:{status:"draft",last_reviewed:new Date().toISOString().slice(0,10),limitations:["Hồ sơ mới tạo; cần bổ sung và xác minh theo datasheet chính hãng."],field_sources:{}}};
 }
 function validateDeviceRecord(d){
  var errors=[];
@@ -52,11 +52,12 @@ function validateDeviceRecord(d){
  if(d.schema_version!=="1.0.0"||d.record_schema_version!=="1.0.0")errors.push("schema_version và record_schema_version phải là 1.0.0.");
  if(typeof d.id!=="string"||!/^[a-z0-9][a-z0-9._-]*$/.test(d.id))errors.push("id phải viết thường, không dấu, chỉ gồm a-z, 0-9, dấu chấm, gạch dưới hoặc gạch ngang.");
  if(d.identity&&(!d.identity.part_number||!d.identity.manufacturer||!d.identity.family))errors.push("identity cần part_number, manufacturer và family.");
- if(!Array.isArray(d.packages)||d.packages.length===0)errors.push("packages phải là mảng có ít nhất một package.");
+ if(!Array.isArray(d.packages)||d.packages.length===0)errors.push("packages phải là mảng có ít nhất một package."); else d.packages.forEach(function(p,i){if(!p.id||!p.name||!Number.isInteger(p.pin_count)||p.pin_count<1)errors.push("packages["+i+"] cần id, name và pin_count hợp lệ.")});
  if(!d.memory||!d.memory.program||!Number.isInteger(d.memory.program.bytes)||d.memory.program.bytes<0)errors.push("memory.program.bytes phải là số nguyên không âm.");
  if(!d.electrical||!d.electrical.supply_voltage_v||!Number.isFinite(d.electrical.supply_voltage_v.min)||!Number.isFinite(d.electrical.supply_voltage_v.max)||d.electrical.supply_voltage_v.min>d.electrical.supply_voltage_v.max)errors.push("electrical.supply_voltage_v cần min/max hợp lệ.");
- ["peripherals","documents"].forEach(function(k){if(!Array.isArray(d[k]))errors.push(k+" phải là mảng.")});
- if(d.data_quality&&!["verified","partially_verified","unverified","draft"].includes(d.data_quality.status))errors.push("data_quality.status không hợp lệ.");
+ if(!Array.isArray(d.peripherals))errors.push("peripherals phải là mảng."); else d.peripherals.forEach(function(p,i){if(!p.type||!Number.isInteger(p.count)||p.count<0)errors.push("peripherals["+i+"] cần type và count hợp lệ.")});
+ if(!Array.isArray(d.documents))errors.push("documents phải là mảng."); else d.documents.forEach(function(x,i){if(!x.type||!x.title||!x.url)errors.push("documents["+i+"] cần type, title và url.")});
+ if(!d.data_quality||!["verified","partially_verified","unverified","draft"].includes(d.data_quality.status)||!/^\\d{4}-\\d{2}-\\d{2}$/.test(d.data_quality.last_reviewed||""))errors.push("data_quality cần status hợp lệ và last_reviewed dạng YYYY-MM-DD.");
  return errors;
 }
 el("managerSearch").oninput=renderManager;
