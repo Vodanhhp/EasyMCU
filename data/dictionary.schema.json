@@ -67,8 +67,7 @@
       "items": {
         "type": "object",
         "required": [
-          "id",
-          "name"
+          "id"
         ],
         "properties": {
           "id": {
@@ -124,7 +123,19 @@
             }
           }
         },
-        "additionalProperties": true
+        "additionalProperties": true,
+        "anyOf": [
+          {
+            "required": [
+              "name"
+            ]
+          },
+          {
+            "required": [
+              "term"
+            ]
+          }
+        ]
       }
     }
   }
