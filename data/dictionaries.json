@@ -1,0 +1,571 @@
+{
+  "schema_version": "1.0.0",
+  "dictionary_version": "1.0.0",
+  "title": "EasyMCU Common Technical Dictionaries",
+  "language": "vi",
+  "status": "initial_reference",
+  "conventions": {
+    "ids": "lowercase_snake_case",
+    "units": "SI units; numeric values use base units where practical",
+    "aliases": "Aliases are for search/display; canonical IDs remain stable",
+    "verification": "Terminology does not prove device-specific support. Verify every MCU feature against its exact datasheet."
+  },
+  "package_types": [
+    {
+      "id": "dip",
+      "name": "DIP",
+      "full_name": "Dual In-line Package",
+      "mounting": "through_hole",
+      "aliases": [
+        "PDIP",
+        "DIL"
+      ],
+      "description": "Vỏ hai hàng chân song song, lắp xuyên lỗ."
+    },
+    {
+      "id": "soic",
+      "name": "SOIC",
+      "full_name": "Small Outline Integrated Circuit",
+      "mounting": "surface_mount",
+      "aliases": [
+        "SO"
+      ],
+      "description": "Vỏ IC dán dạng hai hàng chân."
+    },
+    {
+      "id": "sop",
+      "name": "SOP",
+      "full_name": "Small Outline Package",
+      "mounting": "surface_mount",
+      "aliases": [],
+      "description": "Nhóm vỏ dán nhỏ; cần ghi rõ biến thể."
+    },
+    {
+      "id": "tssop",
+      "name": "TSSOP",
+      "full_name": "Thin Shrink Small Outline Package",
+      "mounting": "surface_mount",
+      "aliases": []
+    },
+    {
+      "id": "ssop",
+      "name": "SSOP",
+      "full_name": "Shrink Small Outline Package",
+      "mounting": "surface_mount",
+      "aliases": []
+    },
+    {
+      "id": "qfp",
+      "name": "QFP",
+      "full_name": "Quad Flat Package",
+      "mounting": "surface_mount",
+      "aliases": [
+        "PQFP"
+      ]
+    },
+    {
+      "id": "lqfp",
+      "name": "LQFP",
+      "full_name": "Low-profile Quad Flat Package",
+      "mounting": "surface_mount",
+      "aliases": []
+    },
+    {
+      "id": "tqfp",
+      "name": "TQFP",
+      "full_name": "Thin Quad Flat Package",
+      "mounting": "surface_mount",
+      "aliases": []
+    },
+    {
+      "id": "qfn",
+      "name": "QFN",
+      "full_name": "Quad Flat No-leads",
+      "mounting": "surface_mount",
+      "aliases": [
+        "MLF"
+      ]
+    },
+    {
+      "id": "bga",
+      "name": "BGA",
+      "full_name": "Ball Grid Array",
+      "mounting": "surface_mount",
+      "aliases": []
+    },
+    {
+      "id": "plcc",
+      "name": "PLCC",
+      "full_name": "Plastic Leaded Chip Carrier",
+      "mounting": "surface_mount",
+      "aliases": []
+    },
+    {
+      "id": "sot",
+      "name": "SOT",
+      "full_name": "Small Outline Transistor Package",
+      "mounting": "surface_mount",
+      "aliases": [
+        "SOT-23",
+        "SOT-223"
+      ]
+    }
+  ],
+  "peripheral_types": [
+    {
+      "id": "gpio",
+      "name": "GPIO",
+      "name_vi": "Vào/ra đa dụng",
+      "category": "io"
+    },
+    {
+      "id": "timer_counter",
+      "name": "Timer/Counter",
+      "name_vi": "Bộ định thời/đếm",
+      "category": "timing",
+      "aliases": [
+        "timer",
+        "counter"
+      ]
+    },
+    {
+      "id": "uart",
+      "name": "UART",
+      "name_vi": "Truyền thông nối tiếp không đồng bộ",
+      "category": "communication",
+      "aliases": [
+        "USART"
+      ]
+    },
+    {
+      "id": "spi",
+      "name": "SPI",
+      "name_vi": "Bus nối tiếp đồng bộ",
+      "category": "communication"
+    },
+    {
+      "id": "i2c",
+      "name": "I²C",
+      "name_vi": "Bus nối tiếp hai dây",
+      "category": "communication",
+      "aliases": [
+        "TWI"
+      ]
+    },
+    {
+      "id": "adc",
+      "name": "ADC",
+      "name_vi": "Bộ chuyển đổi tương tự-số",
+      "category": "analog"
+    },
+    {
+      "id": "dac",
+      "name": "DAC",
+      "name_vi": "Bộ chuyển đổi số-tương tự",
+      "category": "analog"
+    },
+    {
+      "id": "pwm",
+      "name": "PWM",
+      "name_vi": "Điều chế độ rộng xung",
+      "category": "control"
+    },
+    {
+      "id": "watchdog",
+      "name": "Watchdog",
+      "name_vi": "Bộ giám sát",
+      "category": "system"
+    },
+    {
+      "id": "external_interrupt",
+      "name": "External Interrupt",
+      "name_vi": "Ngắt ngoài",
+      "category": "interrupt"
+    },
+    {
+      "id": "comparator",
+      "name": "Analog Comparator",
+      "name_vi": "Bộ so sánh analog",
+      "category": "analog"
+    },
+    {
+      "id": "capture_compare",
+      "name": "Input Capture/Output Compare",
+      "name_vi": "Bắt/so sánh thời điểm",
+      "category": "timing"
+    },
+    {
+      "id": "rtc",
+      "name": "RTC",
+      "name_vi": "Đồng hồ thời gian thực",
+      "category": "system"
+    },
+    {
+      "id": "dma",
+      "name": "DMA",
+      "name_vi": "Truy cập bộ nhớ trực tiếp",
+      "category": "system"
+    },
+    {
+      "id": "can",
+      "name": "CAN",
+      "name_vi": "Bộ điều khiển mạng CAN",
+      "category": "communication"
+    },
+    {
+      "id": "usb",
+      "name": "USB",
+      "name_vi": "Bộ điều khiển USB",
+      "category": "communication"
+    },
+    {
+      "id": "ethernet",
+      "name": "Ethernet",
+      "name_vi": "Bộ điều khiển Ethernet",
+      "category": "communication"
+    }
+  ],
+  "interface_types": [
+    {
+      "id": "gpio",
+      "name": "GPIO",
+      "name_vi": "Vào/ra số",
+      "aliases": []
+    },
+    {
+      "id": "uart",
+      "name": "UART",
+      "name_vi": "Nối tiếp không đồng bộ",
+      "aliases": [
+        "USART"
+      ]
+    },
+    {
+      "id": "spi",
+      "name": "SPI",
+      "name_vi": "Bus nối tiếp đồng bộ",
+      "aliases": []
+    },
+    {
+      "id": "i2c",
+      "name": "I²C",
+      "name_vi": "Bus hai dây",
+      "aliases": [
+        "TWI"
+      ]
+    },
+    {
+      "id": "can",
+      "name": "CAN",
+      "name_vi": "Mạng điều khiển",
+      "aliases": [
+        "CAN 2.0"
+      ]
+    },
+    {
+      "id": "lin",
+      "name": "LIN",
+      "name_vi": "Mạng nối tiếp LIN",
+      "aliases": []
+    },
+    {
+      "id": "usb",
+      "name": "USB",
+      "name_vi": "Universal Serial Bus",
+      "aliases": []
+    },
+    {
+      "id": "ethernet",
+      "name": "Ethernet",
+      "name_vi": "Mạng Ethernet",
+      "aliases": []
+    },
+    {
+      "id": "jtag",
+      "name": "JTAG",
+      "name_vi": "Giao tiếp gỡ lỗi/nạp",
+      "aliases": [
+        "IEEE 1149.1"
+      ]
+    },
+    {
+      "id": "swd",
+      "name": "SWD",
+      "name_vi": "Serial Wire Debug",
+      "aliases": []
+    },
+    {
+      "id": "isp",
+      "name": "ISP",
+      "name_vi": "Nạp trong mạch",
+      "aliases": [
+        "In-System Programming"
+      ]
+    },
+    {
+      "id": "icsp",
+      "name": "ICSP",
+      "name_vi": "Nạp nối tiếp trong mạch",
+      "aliases": []
+    },
+    {
+      "id": "updi",
+      "name": "UPDI",
+      "name_vi": "Giao diện nạp/gỡ lỗi một dây",
+      "aliases": []
+    }
+  ],
+  "pin_function_types": [
+    {
+      "id": "power",
+      "name": "Power",
+      "name_vi": "Nguồn cấp"
+    },
+    {
+      "id": "ground",
+      "name": "Ground",
+      "name_vi": "Mass/GND"
+    },
+    {
+      "id": "gpio",
+      "name": "GPIO",
+      "name_vi": "Vào/ra đa dụng"
+    },
+    {
+      "id": "analog_input",
+      "name": "Analog Input",
+      "name_vi": "Đầu vào analog"
+    },
+    {
+      "id": "clock",
+      "name": "Clock",
+      "name_vi": "Xung nhịp"
+    },
+    {
+      "id": "reset",
+      "name": "Reset",
+      "name_vi": "Khởi động lại"
+    },
+    {
+      "id": "interrupt",
+      "name": "Interrupt",
+      "name_vi": "Tín hiệu ngắt"
+    },
+    {
+      "id": "communication",
+      "name": "Communication",
+      "name_vi": "Truyền thông"
+    },
+    {
+      "id": "programming",
+      "name": "Programming",
+      "name_vi": "Nạp chương trình"
+    },
+    {
+      "id": "debug",
+      "name": "Debug",
+      "name_vi": "Gỡ lỗi"
+    },
+    {
+      "id": "memory_bus",
+      "name": "Memory Bus",
+      "name_vi": "Bus bộ nhớ"
+    },
+    {
+      "id": "chip_select",
+      "name": "Chip Select",
+      "name_vi": "Chọn thiết bị"
+    }
+  ],
+  "technical_keywords": [
+    {
+      "id": "active_high",
+      "term": "Active-high",
+      "term_vi": "Tác động mức cao",
+      "definition": "Tín hiệu được xem là đang tác động khi ở mức logic HIGH.",
+      "category": "logic"
+    },
+    {
+      "id": "active_low",
+      "term": "Active-low",
+      "term_vi": "Tác động mức thấp",
+      "definition": "Tín hiệu được xem là đang tác động khi ở mức logic LOW.",
+      "category": "logic"
+    },
+    {
+      "id": "pull_up",
+      "term": "Pull-up",
+      "term_vi": "Điện trở kéo lên",
+      "definition": "Kéo tín hiệu về mức logic cao khi không có nguồn điều khiển chủ động.",
+      "category": "electrical"
+    },
+    {
+      "id": "pull_down",
+      "term": "Pull-down",
+      "term_vi": "Điện trở kéo xuống",
+      "definition": "Kéo tín hiệu về mức logic thấp khi không có nguồn điều khiển chủ động.",
+      "category": "electrical"
+    },
+    {
+      "id": "open_drain",
+      "term": "Open-drain",
+      "term_vi": "Ngõ ra cực máng hở",
+      "definition": "Ngõ ra chỉ chủ động kéo xuống; thường cần điện trở kéo lên.",
+      "category": "electrical"
+    },
+    {
+      "id": "open_collector",
+      "term": "Open-collector",
+      "term_vi": "Ngõ ra cực góp hở",
+      "definition": "Ngõ ra transistor chỉ chủ động kéo xuống; thường cần điện trở kéo lên.",
+      "category": "electrical"
+    },
+    {
+      "id": "push_pull",
+      "term": "Push-pull",
+      "term_vi": "Ngõ ra đẩy-kéo",
+      "definition": "Ngõ ra có khả năng chủ động kéo lên và kéo xuống.",
+      "category": "electrical"
+    },
+    {
+      "id": "input_leakage",
+      "term": "Input Leakage Current",
+      "term_vi": "Dòng rò đầu vào",
+      "definition": "Dòng điện nhỏ tại chân đầu vào trong điều kiện quy định.",
+      "category": "electrical"
+    },
+    {
+      "id": "absolute_maximum_ratings",
+      "term": "Absolute Maximum Ratings",
+      "term_vi": "Giới hạn cực đại tuyệt đối",
+      "definition": "Các giới hạn không được vượt quá; không phải điều kiện vận hành bình thường.",
+      "category": "datasheet"
+    },
+    {
+      "id": "recommended_operating_conditions",
+      "term": "Recommended Operating Conditions",
+      "term_vi": "Điều kiện hoạt động khuyến nghị",
+      "definition": "Khoảng điều kiện nhà sản xuất khuyến nghị để vận hành.",
+      "category": "datasheet"
+    },
+    {
+      "id": "brown_out_reset",
+      "term": "Brown-out Reset",
+      "term_vi": "Reset khi sụt áp",
+      "definition": "Cơ chế reset khi điện áp nguồn giảm dưới ngưỡng quy định.",
+      "category": "system"
+    },
+    {
+      "id": "interrupt_latency",
+      "term": "Interrupt Latency",
+      "term_vi": "Độ trễ đáp ứng ngắt",
+      "definition": "Thời gian từ sự kiện ngắt đến khi CPU bắt đầu phục vụ ngắt.",
+      "category": "timing"
+    }
+  ],
+  "8051_pin_signals": [
+    {
+      "id": "p0",
+      "name": "P0.0–P0.7",
+      "function_type": "gpio",
+      "alternate_functions": [
+        "AD0–AD7"
+      ],
+      "description": "Port 0; có thể dùng làm bus địa chỉ/dữ liệu thấp khi truy cập bộ nhớ ngoài."
+    },
+    {
+      "id": "p1",
+      "name": "P1.0–P1.7",
+      "function_type": "gpio",
+      "alternate_functions": [],
+      "description": "Port 1; GPIO trên 8051 cổ điển, chức năng phụ tùy model."
+    },
+    {
+      "id": "p2",
+      "name": "P2.0–P2.7",
+      "function_type": "gpio",
+      "alternate_functions": [
+        "A8–A15"
+      ],
+      "description": "Port 2; có thể xuất bus địa chỉ cao khi truy cập bộ nhớ ngoài."
+    },
+    {
+      "id": "p3",
+      "name": "P3.0–P3.7",
+      "function_type": "gpio",
+      "alternate_functions": [
+        "RXD",
+        "TXD",
+        "INT0",
+        "INT1",
+        "T0",
+        "T1",
+        "WR",
+        "RD"
+      ],
+      "description": "Port 3; các chân có chức năng ngoại vi thay thế."
+    },
+    {
+      "id": "rst",
+      "name": "RST",
+      "function_type": "reset",
+      "alternate_functions": [],
+      "description": "Ngõ vào reset; yêu cầu tín hiệu tùy datasheet."
+    },
+    {
+      "id": "xtal1",
+      "name": "XTAL1",
+      "function_type": "clock",
+      "alternate_functions": [],
+      "description": "Ngõ vào mạch dao động/xung nhịp."
+    },
+    {
+      "id": "xtal2",
+      "name": "XTAL2",
+      "function_type": "clock",
+      "alternate_functions": [],
+      "description": "Ngõ ra mạch dao động trên biến thể dùng thạch anh."
+    },
+    {
+      "id": "ea",
+      "name": "EA",
+      "function_type": "programming",
+      "alternate_functions": [
+        "External Access"
+      ],
+      "description": "Chọn vùng chương trình nội/ngoại theo biến thể 8051."
+    },
+    {
+      "id": "ale",
+      "name": "ALE",
+      "function_type": "memory_bus",
+      "alternate_functions": [
+        "Address Latch Enable"
+      ],
+      "description": "Tín hiệu chốt byte địa chỉ thấp khi dùng bus bộ nhớ ngoài."
+    },
+    {
+      "id": "psen",
+      "name": "PSEN",
+      "function_type": "memory_bus",
+      "alternate_functions": [
+        "Program Store Enable"
+      ],
+      "description": "Tín hiệu cho phép đọc bộ nhớ chương trình ngoài."
+    },
+    {
+      "id": "vcc",
+      "name": "VCC",
+      "function_type": "power",
+      "alternate_functions": [],
+      "description": "Chân cấp nguồn dương; điện áp phụ thuộc mã linh kiện."
+    },
+    {
+      "id": "gnd",
+      "name": "GND",
+      "function_type": "ground",
+      "alternate_functions": [],
+      "description": "Chân mass/đất tham chiếu."
+    }
+  ]
+}
