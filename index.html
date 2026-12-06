@@ -218,7 +218,7 @@ async function loadCatalog(){
   }
 }
 var names={output:"Xuất tín hiệu",toggle:"Đảo trạng thái",delay:"Tạo thời gian trễ",pulse:"Tạo xung",timer:"Cấu hình Timer",interrupt:"Ngắt ngoài",loop:"Vòng lặp",comment:"Ghi chú"};
-var blocks=[],selected=null;function el(id){return document.getElementById(id)}function go(p){["home","builder","library","manager","proteus","pins","guide"].forEach(function(x){el(x).classList.toggle("hidden",x!==p)});document.querySelectorAll("[data-page]").forEach(function(b){b.classList.toggle("active",b.dataset.page===p)});el("sidebar").classList.remove("open");if(p==="pins")renderPins();if(p==="library")renderIC()}
+var blocks=[],selected=null;function el(id){return document.getElementById(id)}function go(p){["home","builder","library","manager","proteus","pins","guide"].forEach(function(x){el(x).classList.toggle("hidden",x!==p)});document.querySelectorAll("[data-page]").forEach(function(b){b.classList.toggle("active",b.dataset.page===p)});el("sidebar").classList.remove("open");if(p==="pins")renderPins();if(p==="library")renderIC();if(p==="proteus")proteusCheckAgent()}
 document.querySelectorAll("[data-page]").forEach(function(b){b.onclick=function(){go(b.dataset.page)}});document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});el("mobile").onclick=function(){el("sidebar").classList.toggle("open")};
 
 function escHTML(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
