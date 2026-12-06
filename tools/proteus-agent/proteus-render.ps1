@@ -22,6 +22,27 @@ public static class EasyMcuWin32 {
   [DllImport("user32.dll")] public static extern int GetDlgCtrlID(IntPtr hWnd);
   [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+  [DllImport("user32.dll")] public static extern IntPtr GetMenu(IntPtr hWnd);
+  [DllImport("user32.dll")] public static extern IntPtr GetSubMenu(IntPtr hMenu, int position);
+  [DllImport("user32.dll")] public static extern int GetMenuItemCount(IntPtr hMenu);
+  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetMenuString(IntPtr hMenu, uint item, StringBuilder text, int max, uint flags);
+  [DllImport("user32.dll")] public static extern uint GetMenuItemID(IntPtr hMenu, int position);
+  public static string MenuTree(IntPtr hMenu, int depth) {
+    if (hMenu == IntPtr.Zero || depth > 8) return "";
+    var lines = new StringBuilder();
+    int count = GetMenuItemCount(hMenu);
+    for (int i=0; i<count; i++) {
+      var label = new StringBuilder(512);
+      GetMenuString(hMenu, (uint)i, label, label.Capacity, 0x0400);
+      IntPtr sub = GetSubMenu(hMenu, i);
+      uint id = GetMenuItemID(hMenu, i);
+      lines.Append(new string(' ', depth * 2)).Append("Menu position=").Append(i)
+        .Append(" id=").Append(id == 0xFFFFFFFF ? -1 : (long)id)
+        .Append(" text='").Append(label.ToString()).AppendLine("'");
+      if (sub != IntPtr.Zero) lines.Append(MenuTree(sub, depth + 1));
+    }
+    return lines.ToString();
+  }
   public static string Text(IntPtr h) { var b=new StringBuilder(512); GetWindowText(h,b,b.Capacity); return b.ToString(); }
   public static string Class(IntPtr h) { var b=new StringBuilder(256); GetClassName(h,b,b.Capacity); return b.ToString(); }
   public static List<IntPtr> TopWindows(int pid) {
@@ -62,6 +83,15 @@ function Get-ProteusWindowDiagnostics([int]$ProcessId) {
     $title = [EasyMcuWin32]::Text($h)
     $class = [EasyMcuWin32]::Class($h)
     $lines.Add(("Window class='{0}' title='{1}'" -f $class, $title))
+    if ($class.StartsWith("LX_APPLN")) {
+      $menu = [EasyMcuWin32]::GetMenu($h)
+      if ($menu -ne [IntPtr]::Zero) {
+        $lines.Add("  Native menu tree:")
+        $lines.Add([EasyMcuWin32]::MenuTree($menu, 1))
+      } else {
+        $lines.Add("  Native menu: not exposed by GetMenu")
+      }
+    }
     foreach ($child in [EasyMcuWin32]::Children($h)) {
       $text = [EasyMcuWin32]::Text($child)
       if ($text) {
