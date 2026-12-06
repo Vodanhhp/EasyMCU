@@ -35,7 +35,7 @@
 
 .layer2-understood{border-left:4px solid #239b78;background:#eff9f5;border-radius:8px;padding:13px 15px;margin-bottom:14px}.layer2-understood p{margin:7px 0 0;color:#425b68;font-size:14px}
 .layer2-config{border:1px solid var(--line);border-radius:10px;padding:14px}.layer2-config h3{margin:0 0 10px;font-size:15px}.io-pin-row,.layer2-config-row label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}.io-pin-row select,.layer2-config-row select{min-width:120px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.layer2-config-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layer2-hint{font-size:12px;color:#637b8a;background:#f4f8fa;padding:9px 11px;border-radius:7px;margin:10px 0 0}.wiring-datasheet-label{font-size:12px;color:#536a7c;background:#f1f6f9;padding:7px 10px;border-radius:7px}
-</style></head><body>
+.layer-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.layer-heading-row h2{margin:0}.circuit-open{white-space:nowrap;color:#176b9e;border-color:#b8d7e8;background:#f4faff}.circuit-modal{position:fixed;inset:0;z-index:50;background:#102a4380;display:none;align-items:center;justify-content:center;padding:14px}.circuit-modal.open{display:flex}.circuit-dialog{width:min(100%,1050px);max-height:94vh;overflow:auto;background:white;border-radius:14px}.circuit-head{position:sticky;top:0;z-index:2;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.circuit-head h2{font-size:18px;margin:0}.circuit-body{padding:14px 18px}.circuit-toolbar{font-weight:700;color:#35566b;margin-bottom:10px}.circuit-drawing{border:1px solid #dce6ed;border-radius:10px;background:#fbfdff;overflow:auto}.circuit-drawing svg{display:block;width:100%;min-width:650px;height:auto}.circuit-note{font-size:12px;color:#607487;background:#f2f7fa;padding:10px 12px;border-radius:8px;margin:10px 0 0}@media(max-width:700px){.circuit-modal{padding:5px}.circuit-body{padding:9px}.circuit-head{padding:10px}}</style></head><body>
 <header class="top"><div class="brand"><span class="logo">E</span><span>EasyMCU<small>BUILD · LEARN · CONTROL</small></span></div><nav class="nav"><button class="active" data-page="home">Tổng quan</button><button data-page="builder">Thiết kế</button><button data-page="library">Thư viện IC</button><button data-page="manager">Quản lý dữ liệu</button></nav><span class="version">8051 · Prototype 0.1</span><button class="mobile" id="mobile">☰</button></header>
 <div class="layout"><aside id="sidebar"><div class="label">KHÔNG GIAN LÀM VIỆC</div><nav class="side"><button class="active" data-page="home">⌂　Tổng quan</button><button data-page="builder">▦　Thiết kế chương trình</button><button data-page="library">▤　Thư viện IC</button><button data-page="manager">⚙　Quản lý dữ liệu MCU</button><button data-page="pins">⌘　Sơ đồ chân</button><div class="label" style="margin-top:18px">TÀI LIỆU</div><button data-page="guide">ⓘ　Hướng dẫn sử dụng</button></nav><div class="note"><b>EasyMCU đang phát triển</b><p>Phiên bản đầu tập trung vào họ vi điều khiển 8051. Kho dữ liệu sẽ được chuẩn hóa và mở rộng.</p></div></aside>
 <main>
@@ -57,13 +57,13 @@
    <div class="layer-actions"><span class="layer-step-note">Bước đầu tiên chỉ cần mô tả đúng ý tưởng.</span><button class="btn primary" id="analyzeRequest">Phân tích yêu cầu →</button></div>
   </div>
   <div id="layer2" hidden>
-   <h2>Lớp 2 – Diễn đạt bằng tiếng Việt chuẩn hóa</h2><p class="explain">Yêu cầu được tách thành các hành động rõ ràng. Bạn có thể sửa từng hành động tại đây.</p>
+   <div class="layer-heading-row"><h2>Lớp 2 – Diễn đạt bằng tiếng Việt chuẩn hóa</h2><button class="btn circuit-open" data-open-circuit>⌁ Xem sơ đồ gợi ý</button></div><p class="explain">Yêu cầu được tách thành các hành động rõ ràng. Bạn có thể sửa từng hành động tại đây.</p>
    <div id="normalizedActions" class="layer-action-list"></div>
    <div class="layer-actions"><button class="btn" id="addNormalizedAction">＋ Thêm hành động</button><button class="btn primary" id="confirmLayer2">Chấp nhận lớp 2 →</button></div>
    <div class="layer-status" id="layer2Status" aria-live="polite"></div>
   </div>
   <div id="layer3" hidden>
-   <h2>Lớp 3 – Khai báo và cấu trúc điều khiển</h2><p class="explain">Các hành động được chuyển thành cấu trúc kỹ thuật: khai báo chân, vòng lặp và thứ tự thực hiện.</p>
+   <div class="layer-heading-row"><h2>Lớp 3 – Khai báo và cấu trúc điều khiển</h2><button class="btn circuit-open" data-open-circuit>⌁ Xem sơ đồ gợi ý</button></div><p class="explain">Các hành động được chuyển thành cấu trúc kỹ thuật: khai báo chân, vòng lặp và thứ tự thực hiện.</p>
    <div class="layer-summary" id="layer3Summary"></div>
    <div class="layer-structure" id="layer3Structure"></div>
    <div class="layer-edit">
@@ -75,7 +75,7 @@
    <div class="layer-status" id="layer3Status" aria-live="polite"></div>
   </div>
   <div id="layer4" hidden>
-   <h2>Lớp 4 – Mã nguồn</h2><p class="explain">Mã C được sinh từ cấu trúc lớp 3. Khi sửa lớp 3, mã nguồn sẽ được tạo lại.</p>
+   <div class="layer-heading-row"><h2>Lớp 4 – Mã nguồn</h2><button class="btn circuit-open" data-open-circuit>⌁ Xem sơ đồ gợi ý</button></div><p class="explain">Mã C được sinh từ cấu trúc lớp 3. Khi sửa lớp 3, mã nguồn sẽ được tạo lại.</p>
    <pre id="layer4Code" class="layer-code"></pre>
    <div class="layer-actions"><button class="btn" id="backLayer3">← Về lớp 3</button><div><button class="btn" id="copyLayer4">Sao chép mã</button> <button class="btn primary" id="downloadLayer4">↓ Tải mã C</button></div></div>
    <div class="layer-status" id="layer4Status" aria-live="polite"></div>
@@ -106,22 +106,7 @@
 <section id="pins" class="hidden"><div class="pagehead"><div><div class="eyebrow">PINOUT REFERENCE</div><h1>Sơ đồ chân 8051</h1><p class="sub">Sơ đồ tham chiếu DIP-40 cho họ 8051 tương thích.</p></div><select id="pinmcu" class="search" style="max-width:220px"><option>AT89S52</option><option>AT89S51</option><option>AT89C51</option></select></div><div class="grid cols"><div class="panel"><h3>Sơ đồ IC · DIP-40</h3><div class="view-switch" role="tablist" aria-label="Chế độ hiển thị"><button type="button" class="active" data-pin-view="datasheet" role="tab" aria-selected="true">Datasheet</button><button type="button" data-pin-view="real" role="tab" aria-selected="false">Hình thật</button></div><div id="realview" class="real-view" hidden><img id="realphoto" alt="Ảnh thật IC AT89S52 dạng PDIP-40"><div id="realnote" class="photo-note"></div></div><div id="pinview" class="pin-view"><div class="dip-board" aria-label="Sơ đồ chân IC dạng DIP 40"><div id="pinleft" class="pin-side"></div><div class="chip"><span class="chip-dot"></span><div class="chip-notch"></div><div class="chip-title" id="chipname">8051</div><div class="chip-sub">DIP · 40 PIN</div></div><div id="pinright" class="pin-side"></div></div><div class="pin-legend"><span><i></i> Nhấn vào chân để xem chức năng</span><span>Nhìn từ trên xuống · khuyết IC ở phía trên</span></div></div></div><div class="panel"><h3>Thông tin chân</h3><div id="pindetail" class="muted">Chọn một chân trong sơ đồ để xem mô tả.</div><p class="muted" style="margin-top:20px;font-size:12px">P0: GPIO / bus địa chỉ-dữ liệu. P1: GPIO. P2: GPIO / bus địa chỉ cao. P3: GPIO / chức năng ngoại vi.</p></div></div></section>
 <section id="guide" class="hidden"><div class="pagehead"><div><div class="eyebrow">GETTING STARTED</div><h1>Hướng dẫn sử dụng</h1><p class="sub">Ví dụ: nhấp nháy LED tại chân P1.0.</p></div></div><div class="panel" style="max-width:850px"><ol style="line-height:2.1;color:#536a7c"><li>Mở mục Thiết kế chương trình, chọn IC AT89S52.</li><li>Nhập tần số thạch anh theo mạch thực tế.</li><li>Thêm khối Xuất tín hiệu, chọn P1^0 và HIGH.</li><li>Thêm khối Tạo thời gian trễ, nhập 500 ms.</li><li>Thêm khối Xuất tín hiệu P1^0 ở mức LOW.</li><li>Thêm một khối trễ 500 ms và đặt chuỗi lệnh trong vòng lặp.</li><li>Mở tab Mã C để xem, sao chép hoặc tải mã nguồn.</li></ol><p class="muted">Lưu ý: delay phần mềm hiện chỉ gần đúng, không thay thế Timer chính xác. Cần hiệu chỉnh theo thạch anh và trình biên dịch. Phiên bản này là prototype học tập, chưa thay thế việc kiểm thử trên mạch thật.</p><button class="btn primary" data-go="builder">Thử tạo chương trình →</button></div></section>
 <div class="footer">EasyMCU · Công cụ hỗ trợ học tập và phát triển vi điều khiển · Open source</div>
-<button type="button" class="wiring-fab" id="openWiring" aria-haspopup="dialog">⌁ Sơ đồ đấu nối</button>
-<div class="wiring-modal" id="wiringModal" role="dialog" aria-modal="true" aria-labelledby="wiringTitle">
- <div class="wiring-dialog">
-  <div class="wiring-head"><div><h2 id="wiringTitle">Sơ đồ đấu nối tham khảo</h2><small class="muted">Có thể mở từ bất kỳ lớp nào trong EasyMCU</small></div><button class="btn" id="closeWiring" aria-label="Đóng">✕</button></div>
-  <div class="wiring-body">
-   <div class="wiring-tools"><label for="wiringMcu">Vi điều khiển</label><select id="wiringMcu"><option>AT89S52</option><option>AT89S51</option><option>AT89C51</option></select><span class="wiring-datasheet-label">Sơ đồ chân kiểu datasheet · DIP-40</span></div>
-   <div class="wiring-grid">
-    <div>
-     <div class="wiring-chip-wrap" id="wiringChipWrap"><div class="wiring-chip"><div class="wiring-side" id="wiringLeft"></div><div class="wiring-chip-core" id="wiringChipName">AT89S52<br>DIP-40</div><div class="wiring-side" id="wiringRight"></div></div><div class="pin-legend"><span><i></i> Chân đang được sử dụng trong chương trình</span><span>Nhìn từ trên xuống · khuyết IC ở phía trên</span></div></div>
-     
-    </div>
-    <div class="wiring-detail"><h3>Thông tin chân được chọn</h3><div id="wiringPinDetail" class="muted">Chọn một chân trên sơ đồ để xem chức năng.</div><div class="wiring-reminder"><b>Nhắc nhỏ:</b> kiểm tra nguồn VCC/GND, RESET và kết nối thạch anh theo đúng datasheet của MCU và mạch thực tế. Với AT89S52 dùng bộ nhớ chương trình trong chip, chân EA/VPP cần được nối mức phù hợp.</div></div>
-   </div>
-  </div>
- </div>
-</div></main></div>
+<div class="circuit-modal" id="circuitModal" role="dialog" aria-modal="true" aria-labelledby="circuitTitle"><div class="circuit-dialog"><div class="circuit-head"><div><h2 id="circuitTitle">Sơ đồ mạch điện gợi ý</h2><small class="muted">Sơ đồ nguyên lý theo cấu hình chương trình</small></div><button class="btn" id="closeCircuit">✕</button></div><div class="circuit-body"><div id="circuitMcuLabel" class="circuit-toolbar"></div><div id="circuitDrawing" class="circuit-drawing"></div><p id="circuitNote" class="circuit-note"></p></div></div></div></main></div>
 <script>
 var db=[],pins=[],catalogData=null,dictionaryData=null,editingDeviceId=null,managerEditorTab="form";
 async function loadCatalog(){
@@ -528,33 +513,26 @@ flowSetLayer(1);
 
 
 /* So do dau noi dung chung: hien thi tu moi lop, khong lam thay doi tien trinh */
-function wiringUsedPins(){
- var out=[];
- if(typeof easyFlow!=="undefined"){
-  if(easyFlow.steps)easyFlow.steps.forEach(function(step){if(step.pin)out.push(String(step.pin).replace("^","."))});
-  if(easyFlow.io){["onPin","offPin","ledPin"].forEach(function(k){if(easyFlow.io[k])out.push(easyFlow.io[k].replace("^","."))})}
- }
- return Array.from(new Set(out));
+function circuitRender(){
+ var io=easyFlow.io,mcu=easyFlow.mcu||"AT89S52",clock=easyFlow.clock||"11.0592";
+ var on=io?io.onPin.replace("^","."):"",off=io?io.offPin.replace("^","."):"",first=(easyFlow.steps||[]).find(function(x){return x.kind!=="delay"}),led=io?io.ledPin.replace("^","."):(first?first.pin.replace("^","."):"P1.0");
+ var active=io?io.buttonActive:"low",ledActive=io?io.ledActive:"high";
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Sơ đồ nguyên lý mạch vi điều khiển"><g font-family="Arial,sans-serif" fill="#29475a">';
+ svg+='<rect x="345" y="150" width="210" height="250" rx="12" fill="#19384d" stroke="#102a43" stroke-width="3"/><text x="450" y="225" text-anchor="middle" fill="white" font-size="23" font-weight="bold">'+mcu+'</text><text x="450" y="252" text-anchor="middle" fill="#c7dbe7" font-size="14">VI ĐIỀU KHIỂN 8051</text><text x="450" y="280" text-anchor="middle" fill="#a8d7ec" font-size="12">DIP-40 · PORT 1/2/3</text>';
+ svg+='<path d="M430 150 V105 H450" stroke="#d18a27" stroke-width="3" fill="none"/><text x="460" y="109" font-size="13">+5V · VCC chân 40</text><path d="M470 400 V445 M450 445 H490 M456 453 H484 M462 461 H478" stroke="#526b7b" stroke-width="2" fill="none"/><text x="500" y="451" font-size="12">GND chân 20</text>';
+ svg+='<rect x="335" y="22" width="230" height="62" rx="8" fill="#fff7e8" stroke="#e4c58d"/><text x="450" y="47" text-anchor="middle" font-size="13" font-weight="bold">THẠCH ANH '+clock+' MHz</text><text x="450" y="67" text-anchor="middle" font-size="11">XTAL1 chân 19 · XTAL2 chân 18</text><path d="M390 84 V120 H405 V150 M510 84 V120 H495 V150" stroke="#a78348" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
+ svg+='<rect x="630" y="25" width="230" height="60" rx="8" fill="#f3f7fa" stroke="#cbd9e3"/><text x="745" y="49" text-anchor="middle" font-size="13" font-weight="bold">RESET · chân 9</text><text x="745" y="68" text-anchor="middle" font-size="11">Mạch RC / nút reset</text><path d="M630 55 H590 V175 H555" stroke="#8ba0ad" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
+ function btn(x,y,name,pin){svg+='<rect x="'+x+'" y="'+y+'" width="175" height="90" rx="9" fill="white" stroke="#9fb4c2" stroke-width="1.5"/><text x="'+(x+87)+'" y="'+(y+21)+'" text-anchor="middle" font-size="14" font-weight="bold">'+name+'</text><circle cx="'+(x+87)+'" cy="'+(y+49)+'" r="10" fill="#eaf4fa" stroke="#176b9e" stroke-width="2"/><path d="M'+(x+87)+' '+(y+39)+' V'+(y+28)+' M'+(x+87)+' '+(y+59)+' V'+(y+69)+'" stroke="#176b9e" stroke-width="2"/><text x="'+(x+87)+'" y="'+(y+83)+'" text-anchor="middle" font-size="11">'+pin+' → '+(active==="low"?"GND":"mạch kéo xuống")+'</text><path d="M'+(x+175)+' '+(y+48)+' H345 V'+(y+130)+' H365" stroke="#1684b5" stroke-width="3" fill="none"/>'}
+ if(io){btn(35,155,"NÚT ON",on);btn(35,315,"NÚT OFF",off)}
+ svg+='<path d="M555 270 H650" stroke="#1684b5" stroke-width="3" fill="none"/><rect x="650" y="205" width="210" height="140" rx="9" fill="white" stroke="#9fb4c2" stroke-width="1.5"/><text x="755" y="231" text-anchor="middle" font-size="14" font-weight="bold">LED ĐƠN</text><path d="M700 267 L727 250 L727 284 Z M733 250 V284 M743 267 H777" fill="none" stroke="#176b9e" stroke-width="2.5"/><rect x="777" y="257" width="38" height="20" rx="3" fill="#fff4dc" stroke="#c28a2e" stroke-width="2"/><text x="755" y="310" text-anchor="middle" font-size="12">'+led+' → điện trở → LED</text><text x="755" y="329" text-anchor="middle" font-size="11">Sáng khi '+(ledActive==="high"?"HIGH":"LOW")+'</text>';
+ svg+='<text x="450" y="520" text-anchor="middle" font-size="12" fill="#718293">Sơ đồ nguyên lý minh họa · đối chiếu datasheet trước khi lắp mạch</text></g></svg>';
+ el("circuitDrawing").innerHTML=svg;el("circuitMcuLabel").textContent=mcu+" · Sơ đồ mạch điện gợi ý";
+ el("circuitNote").textContent="Nguồn +5V vào VCC chân 40, GND chân 20. Thạch anh nối XTAL1/XTAL2 và tụ xuống GND; RESET theo mạch phù hợp. Nút nhấn và LED hiển thị theo chân đã chọn. LED bắt buộc có điện trở hạn dòng. Đây là sơ đồ gợi ý, không xác nhận mạch thực tế đã đấu đúng.";
 }
-function wiringRender(){
- var model=el("wiringMcu").value,used=wiringUsedPins();
- el("wiringChipName").innerHTML=escHTML(model)+"<br>DIP-40";
- var left=pins.filter(function(p){return p[0]>=1&&p[0]<=20}).sort(function(a,b){return a[0]-b[0]});
- var right=pins.filter(function(p){return p[0]>=21&&p[0]<=40}).sort(function(a,b){return b[0]-a[0]});
- function makePin(p,side){
-  var b=document.createElement("button");b.type="button";b.className="wiring-pin"+(used.indexOf(p[1])>=0?" used":"");
-  b.innerHTML=side==="left"?"<small>"+p[0]+"</small><b>"+escHTML(p[1])+"</b>":"<b>"+escHTML(p[1])+"</b><small>"+p[0]+"</small>";
-  b.onclick=function(){document.querySelectorAll(".wiring-pin").forEach(function(x){x.classList.remove("selected")});b.classList.add("selected");el("wiringPinDetail").innerHTML="<b>Chân "+p[0]+": "+escHTML(p[1])+"</b><p>"+escHTML(p[2]||"Chưa có mô tả bổ sung.")+"</p>"+(used.indexOf(p[1])>=0?"<p>Chân này đang được sử dụng trong các bước chương trình.</p>":"")};
-  return b;
- }
- el("wiringLeft").replaceChildren.apply(el("wiringLeft"),left.map(function(p){return makePin(p,"left")}));
- el("wiringRight").replaceChildren.apply(el("wiringRight"),right.map(function(p){return makePin(p,"right")}));
-}
-function wiringOpen(){el("wiringMcu").value=(el("mcu")&&el("mcu").value)||"AT89S52";wiringRender();el("wiringModal").classList.add("open")}
-function wiringClose(){el("wiringModal").classList.remove("open")}
-el("openWiring").onclick=wiringOpen;el("closeWiring").onclick=wiringClose;
-el("wiringModal").addEventListener("click",function(e){if(e.target===el("wiringModal"))wiringClose()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")wiringClose()});
-el("wiringMcu").onchange=function(){if(el("mcu"))el("mcu").value=el("wiringMcu").value;if(el("pinmcu")){el("pinmcu").value=el("wiringMcu").value;renderPins()}if(typeof easyFlow!=="undefined")easyFlow.mcu=el("wiringMcu").value;wiringRender()};
-
+function circuitOpen(){circuitRender();el("circuitModal").classList.add("open")}
+function circuitClose(){el("circuitModal").classList.remove("open")}
+document.querySelectorAll("[data-open-circuit]").forEach(function(b){b.onclick=circuitOpen});
+el("closeCircuit").onclick=circuitClose;
+el("circuitModal").addEventListener("click",function(e){if(e.target===el("circuitModal"))circuitClose()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")circuitClose()});
 </script></body></html>
