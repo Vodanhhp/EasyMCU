@@ -29,7 +29,7 @@ function analyze(base64: string) {
   const previewBytes = previewName ? entries[previewName] : null;
   const previewText = previewBytes && previewBytes.length <= 8 * 1024 * 1024
     ? Buffer.from(previewBytes).toString("utf8") : null;
-  const previewSvg = previewText && /<svg(?:\\s|>)/i.test(previewText) ? previewText : null;
+  const previewSvg = previewText && /<svg(?:\s|>)/i.test(previewText) ? previewText : null;
   const find = (name: string) => {
     const key = names.find(n => n.toUpperCase() === name.toUpperCase());
     return key ? Buffer.from(entries[key]) : null;
