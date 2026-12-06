@@ -105,6 +105,9 @@
     <div class="request-analysis-body">
      <div class="request-analysis-label">Đề bài bạn đã nhập</div><p id="analysisOriginal" class="analysis-original"></p>
      <div class="request-analysis-label">Nội dung hệ thống nhận diện</div><p id="analysisUnderstanding" class="analysis-understanding"></p>
+     <div class="request-analysis-label">Thông tin được nêu rõ</div><p id="analysisFacts" class="analysis-understanding"></p>
+     <div class="request-analysis-label">Thông tin còn thiếu / cần xác nhận</div><p id="analysisUnknowns" class="analysis-understanding"></p>
+     <div class="request-analysis-label">Cảnh báo kỹ thuật sơ bộ</div><p id="analysisWarnings" class="analysis-understanding"></p>
      <p id="analysisNotice" class="analysis-notice"></p>
     </div>
     <div class="layer-actions"><button type="button" class="btn" id="editRequest">← Sửa đề bài</button><button type="button" class="btn primary" id="confirmRequest" disabled>Xác nhận và sang Cửa sổ 2 →</button></div>
@@ -171,6 +174,7 @@
 <section id="guide" class="hidden"><div class="pagehead"><div><div class="eyebrow">GETTING STARTED</div><h1>Hướng dẫn sử dụng</h1><p class="sub">Ví dụ: nhấp nháy LED tại chân P1.0.</p></div></div><div class="panel" style="max-width:850px"><ol style="line-height:2.1;color:#536a7c"><li>Mở mục Thiết kế chương trình, chọn IC AT89S52.</li><li>Nhập tần số thạch anh theo mạch thực tế.</li><li>Thêm khối Xuất tín hiệu, chọn P1^0 và HIGH.</li><li>Thêm khối Tạo thời gian trễ, nhập 500 ms.</li><li>Thêm khối Xuất tín hiệu P1^0 ở mức LOW.</li><li>Thêm một khối trễ 500 ms và đặt chuỗi lệnh trong vòng lặp.</li><li>Mở tab Mã C để xem, sao chép hoặc tải mã nguồn.</li></ol><p class="muted">Lưu ý: delay phần mềm hiện chỉ gần đúng, không thay thế Timer chính xác. Cần hiệu chỉnh theo thạch anh và trình biên dịch. Phiên bản này là prototype học tập, chưa thay thế việc kiểm thử trên mạch thật.</p><button class="btn primary" data-go="builder">Thử tạo chương trình →</button></div></section>
 <div class="footer">EasyMCU · Công cụ hỗ trợ học tập và phát triển vi điều khiển · Open source</div>
 <div class="circuit-modal" id="circuitModal" role="dialog" aria-modal="true" aria-labelledby="circuitTitle"><div class="circuit-dialog"><div class="circuit-head"><div><h2 id="circuitTitle">Sơ đồ mạch điện gợi ý</h2><small class="muted">Sơ đồ nguyên lý theo cấu hình chương trình</small></div><button class="btn" id="closeCircuit">✕</button></div><div class="circuit-body"><div id="circuitMcuLabel" class="circuit-toolbar"></div><div id="circuitDrawing" class="circuit-drawing"></div><p id="circuitNote" class="circuit-note"></p></div></div></div></main></div>
+<script src="./js/request-analyzer.js"></script>
 <script>
 var db=[],pins=[],catalogData=null,dictionaryData=null,editingDeviceId=null,managerEditorTab="form";
 async function loadCatalog(){
@@ -664,24 +668,34 @@ function flowParseRequest(){
   el("naturalRequest").focus();
   return;
  }
+ if(!window.EasyMCURequestAnalyzer){
+  el("layer2Status").textContent="Không tải được bộ phân tích đề bài. Hãy tải lại trang.";
+  el("layer2Status").className="layer-status error";
+  return;
+ }
  easyFlow.request=raw;
- var normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
- var items=[];
- if(/led|den/.test(normalized))items.push("Có yêu cầu liên quan đến đèn LED.");
- if(/nut|button|cong tac/.test(normalized))items.push("Có yêu cầu liên quan đến nút nhấn hoặc công tắc.");
- if(/nhap nhay|chop tat|blink/.test(normalized))items.push("Có hành vi nhấp nháy / bật-tắt lặp lại.");
- if(/bat|sang|high/.test(normalized))items.push("Có đề cập đến trạng thái bật hoặc mức HIGH.");
- if(/tat|low/.test(normalized))items.push("Có đề cập đến trạng thái tắt hoặc mức LOW.");
- var pinMatches=raw.match(/P\s*[0-3]\s*[.\^]\s*[0-7]/ig)||[];
- if(pinMatches.length)items.push("Chân được người dùng nêu: "+pinMatches.join(", ")+".");
+ easyFlow.analysis=window.EasyMCURequestAnalyzer.analyze(raw);
+ var a=easyFlow.analysis;
  el("analysisOriginal").textContent=raw;
- el("analysisUnderstanding").textContent=items.length?items.join("\n"):"Chưa nhận diện được chức năng cụ thể từ các quy tắc hiện có. Cần bổ sung mô tả rõ hơn trước khi chuyển bước.";
- el("analysisNotice").textContent="Lưu ý: đây là phân tích thử nghiệm bằng quy tắc nhận diện cục bộ, chưa kết nối mô hình AI. Hệ thống không tự suy đoán MCU, linh kiện hoặc chân kết nối.";
+ el("analysisUnderstanding").textContent=a.interpretations.length?a.interpretations.join("\n"):"Chưa nhận diện được ý định điều khiển cụ thể.";
+ var facts=el("analysisFacts"),unknowns=el("analysisUnknowns"),warnings=el("analysisWarnings");
+ facts.textContent=a.facts.length?a.facts.join("\n"):"Chưa có thông tin kỹ thuật nào được xác định chắc chắn.";
+ unknowns.textContent=a.unknowns.length?a.unknowns.join("\n"):"Chưa phát hiện thông tin bắt buộc còn thiếu trong phạm vi bộ phân tích.";
+ warnings.textContent=a.warnings.length?a.warnings.join("\n"):"Không có cảnh báo theo các quy tắc hiện tại.";
+ el("analysisNotice").textContent="Bộ phân tích cục bộ, không sử dụng AI/API. Chỉ các dữ kiện được nêu rõ mới được coi là thông tin xác định; phần diễn giải là suy luận cần người dùng xác nhận.";
  box.hidden=false;
- var supported=items.length>0 && (/led|den/.test(normalized)||/nut|button/.test(normalized));
+ var supported=a.recognized&&a.downstream_supported;
  el("confirmRequest").disabled=!supported;
- el("layer2Status").textContent=supported?"Hãy đọc lại nội dung nhận diện. Chỉ xác nhận khi đúng với yêu cầu của bạn.":"Chưa đủ thông tin để chuyển sang bước tiếp theo.";
- el("layer2Status").className=supported?"layer-status":"layer-status error";
+ if(!a.recognized){
+  el("layer2Status").textContent="Chưa hiểu được chức năng. Hãy diễn đạt thêm thiết bị và hành vi mong muốn.";
+  el("layer2Status").className="layer-status error";
+ }else if(!supported){
+  el("layer2Status").textContent="Đã nhận diện được yêu cầu, nhưng cấu hình phần cứng và sinh mã cho dạng chức năng này chưa được triển khai. Chưa thể chuyển bước để tránh tạo cấu hình sai.";
+  el("layer2Status").className="layer-status";
+ }else{
+  el("layer2Status").textContent="Đã nhận diện mẫu chức năng hiện được hỗ trợ. Hãy kiểm tra các dữ kiện và giả định trước khi xác nhận.";
+  el("layer2Status").className="layer-status";
+ }
 }
 el("analyzeRequest").onclick=flowParseRequest;
 el("editRequest").onclick=function(){el("requestAnalysis").hidden=true;el("naturalRequest").focus()};
