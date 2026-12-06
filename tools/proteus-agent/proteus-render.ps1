@@ -59,9 +59,10 @@ if (-not $pds) { throw "Không tìm thấy PDS.EXE. Cần cài Proteus 8/9 trên
 $proc = $null
 $main = [IntPtr]::Zero
 $oldClipboardText = $null
+$oldClipboardImage = $null
 try {
   $stem = [IO.Path]::GetFileNameWithoutExtension($ProjectPath)
-  $proc = Start-Process -FilePath $pds -ArgumentList ('"{0}"' -f $ProjectPath) -PassThru
+  $proc = Start-Process -FilePath $pds -WorkingDirectory (Split-Path -Parent $pds) -ArgumentList ('"{0}"' -f $ProjectPath) -PassThru
   for ($i=0; $i -lt 180 -and $main -eq [IntPtr]::Zero; $i++) {
     if ($proc.HasExited) { throw "Proteus đã thoát khi mở project (exit code $($proc.ExitCode))." }
     foreach ($h in [EasyMcuWin32]::TopWindows($proc.Id)) {
@@ -95,7 +96,7 @@ try {
   if ($controls.ContainsKey(3584) -and [EasyMcuWin32]::SendMessage($controls[3584],0x00F0,[IntPtr]::Zero,[IntPtr]::Zero).ToInt64() -ne 0) {
     [void][EasyMcuWin32]::SendMessage($controls[3584],0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)
   }
-  $ok = [EasyMcuWin32]::Children($dialog) | Where-Object { [EasyMcuWin32]::Class($_) -eq "Button" -and [EasyMcuWin32]::Text($_) -replace "&","" -eq "OK" } | Select-Object -First 1
+  $ok = [EasyMcuWin32]::Children($dialog) | Where-Object { [EasyMcuWin32]::Class($_) -eq "Button" -and (([EasyMcuWin32]::Text($_) -replace "&","") -eq "OK") } | Select-Object -First 1
   if (-not $ok) { throw "Không tìm thấy nút OK trong hộp thoại Export Bitmap." }
 
   if ([System.Windows.Forms.Clipboard]::ContainsImage()) { $oldClipboardImage=[System.Windows.Forms.Clipboard]::GetImage().Clone() }
