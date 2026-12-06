@@ -75,3 +75,27 @@
 - Chưa xây dựng giao diện quản trị từ điển.
 - Chưa triển khai cấu hình nhiều LED và ánh xạ thứ tự vật lý sang chân MCU.
 - Chưa có bộ chạy tự động các ca kiểm thử trên GitHub Actions.
+
+## 2026-12-06 — Điều chỉnh định hướng bộ phân tích: ưu tiên AI API (TẠM DỪNG)
+
+### Vấn đề ghi nhận
+- Khi thử trên website, bộ phân tích hiện tại nhận diện được một số mẫu liên quan đến LED đơn/LED chạy nhưng không nhận ra được đề bài thuộc nhóm khác, ví dụ LED 7 đoạn.
+- Cách mở rộng bằng cách liên tục thêm từ khóa, từ điển và các nhánh quy tắc thủ công sẽ tốn nhiều công sức, khó bao phủ các cách diễn đạt tự nhiên và dễ trở thành hệ thống chắp vá.
+
+### Quyết định định hướng
+- Ưu tiên nghiên cứu phương án dùng mô hình AI thông qua API để phân tích đề bài tiếng Việt.
+- AI chịu trách nhiệm hiểu ngôn ngữ tự nhiên, nhận diện mục tiêu/chức năng, trích xuất thông tin đã nêu, phân biệt giả định và dữ liệu còn thiếu, đồng thời tạo câu hỏi làm rõ.
+- AI trả kết quả theo cấu trúc dữ liệu thống nhất (dự kiến JSON/schema), không tự ý quyết định các thông số phần cứng chưa được người dùng xác nhận.
+- EasyMCU vẫn giữ kho dữ liệu kỹ thuật chuẩn về MCU, linh kiện, pinout, giới hạn điện và quy tắc kết nối; dùng kho này để tra cứu và kiểm tra kết quả AI.
+- Các bước cấu hình phần cứng, kiểm tra tính hợp lệ, thiết kế thuật toán, sinh mã C và biên dịch HEX vẫn thuộc trách nhiệm của EasyMCU và các bộ phận chuyên biệt, không giao phó hoàn toàn cho AI.
+- Thiết kế lớp kết nối theo hướng độc lập nhà cung cấp (provider-agnostic), để có thể thay đổi dịch vụ/model API mà không phải viết lại toàn bộ ứng dụng.
+- Nếu triển khai API, khóa bí mật phải nằm ở backend/proxy; tuyệt đối không nhúng API key vào JavaScript công khai trên GitHub Pages.
+- Tối ưu chi phí: chỉ gọi AI khi người dùng gửi đề bài hoặc chủ động yêu cầu phân tích lại; lưu kết quả đã phân tích; không gọi API cho các thay đổi cấu hình thông thường.
+- Chưa chọn nhà cung cấp, model, gói dịch vụ hoặc ngân sách; chưa tích hợp API trả phí ở thời điểm này.
+
+### Trạng thái và điểm dừng
+- Công việc mở rộng bộ từ điển/quy tắc phân tích cục bộ tạm dừng tại đây.
+- Giữ nguyên mã nguồn phân tích hiện tại làm trạng thái thử nghiệm/tham chiếu; chưa xóa hoặc thay thế.
+- Chưa bắt đầu sửa kiến trúc, chưa tích hợp backend/API và chưa phát sinh chi phí.
+- Khi tiếp tục, bước đầu tiên là nghiên cứu, so sánh các lựa chọn AI API, chi phí và phương án backend phù hợp với GitHub Pages; sau đó mới chốt thiết kế và xin xác nhận trước khi triển khai.
+- Tạm dừng toàn bộ công việc EasyMCU tại checkpoint này theo yêu cầu người dùng.
