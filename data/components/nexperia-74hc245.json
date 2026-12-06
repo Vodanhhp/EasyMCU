@@ -1,0 +1,1019 @@
+{
+  "schema_version": "1.0.0",
+  "id": "nexperia-74hc245",
+  "identity": {
+    "manufacturer": "Nexperia",
+    "part_number": "74HC245",
+    "family": "74HC/HCT logic",
+    "aliases": [
+      "74HC245D",
+      "74HC245PW",
+      "74HC245BQ",
+      "74HC245BZ"
+    ],
+    "identification_status": "exact",
+    "identification_notes": "Hồ sơ của dòng 74HC245 do Nexperia công bố. Không được tự động coi là đúng nhà sản xuất/biến thể của một linh kiện Proteus chỉ có nhãn chung '74HC245'."
+  },
+  "component_type": "logic_ic",
+  "description": "Octal bus transceiver, 3-state outputs; 8 kênh truyền dữ liệu hai chiều, có điều khiển hướng DIR và cho phép đầu ra OE.",
+  "packages": [
+    {
+      "id": "so20-sot163-1",
+      "name": "SO20",
+      "package_code": "SOT163-1",
+      "pin_count": 20,
+      "mounting": "surface_mount",
+      "pinout_ref": "so20-pinout"
+    },
+    {
+      "id": "tssop20-sot360-1",
+      "name": "TSSOP20",
+      "package_code": "SOT360-1",
+      "pin_count": 20,
+      "mounting": "surface_mount",
+      "pinout_ref": "tssop20-pinout"
+    },
+    {
+      "id": "dhvqfn20-sot764-1",
+      "name": "DHVQFN20",
+      "package_code": "SOT764-1",
+      "pin_count": 20,
+      "mounting": "surface_mount",
+      "pinout_ref": "dhvqfn20-pinout"
+    },
+    {
+      "id": "dhxqfn20-sot8020-1",
+      "name": "DHXQFN20",
+      "package_code": "SOT8020-1",
+      "pin_count": 20,
+      "mounting": "surface_mount",
+      "pinout_ref": "dhxqfn20-pinout"
+    }
+  ],
+  "pinouts": [
+    {
+      "id": "so20-pinout",
+      "package_ref": "so20-sot163-1",
+      "view": "top",
+      "pins": [
+        {
+          "number": 1,
+          "name": "DIR",
+          "description": "direction control",
+          "electrical_type": "input",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 2,
+          "name": "A0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 3,
+          "name": "A1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 4,
+          "name": "A2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 5,
+          "name": "A3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 6,
+          "name": "A4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 7,
+          "name": "A5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 8,
+          "name": "A6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 9,
+          "name": "A7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 10,
+          "name": "GND",
+          "description": "ground 0 V",
+          "electrical_type": "ground",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 11,
+          "name": "B7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 12,
+          "name": "B6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 13,
+          "name": "B5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 14,
+          "name": "B4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 15,
+          "name": "B3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 16,
+          "name": "B2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 17,
+          "name": "B1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 18,
+          "name": "B0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 19,
+          "name": "OE",
+          "description": "output enable",
+          "electrical_type": "input",
+          "active_level": "low",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 20,
+          "name": "VCC",
+          "description": "positive supply",
+          "electrical_type": "power",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        }
+      ],
+      "source_refs": [
+        "nexperia-ds-rev9-p3"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "tssop20-pinout",
+      "package_ref": "tssop20-sot360-1",
+      "view": "top",
+      "pins": [
+        {
+          "number": 1,
+          "name": "DIR",
+          "description": "direction control",
+          "electrical_type": "input",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 2,
+          "name": "A0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 3,
+          "name": "A1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 4,
+          "name": "A2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 5,
+          "name": "A3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 6,
+          "name": "A4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 7,
+          "name": "A5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 8,
+          "name": "A6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 9,
+          "name": "A7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 10,
+          "name": "GND",
+          "description": "ground 0 V",
+          "electrical_type": "ground",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 11,
+          "name": "B7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 12,
+          "name": "B6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 13,
+          "name": "B5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 14,
+          "name": "B4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 15,
+          "name": "B3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 16,
+          "name": "B2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 17,
+          "name": "B1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 18,
+          "name": "B0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 19,
+          "name": "OE",
+          "description": "output enable",
+          "electrical_type": "input",
+          "active_level": "low",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 20,
+          "name": "VCC",
+          "description": "positive supply",
+          "electrical_type": "power",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        }
+      ],
+      "source_refs": [
+        "nexperia-ds-rev9-p3"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "dhvqfn20-pinout",
+      "package_ref": "dhvqfn20-sot764-1",
+      "view": "top",
+      "pins": [
+        {
+          "number": 1,
+          "name": "DIR",
+          "description": "direction control",
+          "electrical_type": "input",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 2,
+          "name": "A0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 3,
+          "name": "A1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 4,
+          "name": "A2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 5,
+          "name": "A3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 6,
+          "name": "A4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 7,
+          "name": "A5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 8,
+          "name": "A6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 9,
+          "name": "A7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 10,
+          "name": "GND",
+          "description": "ground 0 V",
+          "electrical_type": "ground",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 11,
+          "name": "B7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 12,
+          "name": "B6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 13,
+          "name": "B5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 14,
+          "name": "B4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 15,
+          "name": "B3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 16,
+          "name": "B2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 17,
+          "name": "B1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 18,
+          "name": "B0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 19,
+          "name": "OE",
+          "description": "output enable",
+          "electrical_type": "input",
+          "active_level": "low",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 20,
+          "name": "VCC",
+          "description": "positive supply",
+          "electrical_type": "power",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        }
+      ],
+      "source_refs": [
+        "nexperia-ds-rev9-p3"
+      ],
+      "verification_status": "verified"
+    },
+    {
+      "id": "dhxqfn20-pinout",
+      "package_ref": "dhxqfn20-sot8020-1",
+      "view": "top",
+      "pins": [
+        {
+          "number": 1,
+          "name": "DIR",
+          "description": "direction control",
+          "electrical_type": "input",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 2,
+          "name": "A0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 3,
+          "name": "A1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 4,
+          "name": "A2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 5,
+          "name": "A3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 6,
+          "name": "A4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 7,
+          "name": "A5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 8,
+          "name": "A6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 9,
+          "name": "A7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 10,
+          "name": "GND",
+          "description": "ground 0 V",
+          "electrical_type": "ground",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 11,
+          "name": "B7",
+          "description": "data channel 7",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 12,
+          "name": "B6",
+          "description": "data channel 6",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 13,
+          "name": "B5",
+          "description": "data channel 5",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 14,
+          "name": "B4",
+          "description": "data channel 4",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 15,
+          "name": "B3",
+          "description": "data channel 3",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 16,
+          "name": "B2",
+          "description": "data channel 2",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 17,
+          "name": "B1",
+          "description": "data channel 1",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 18,
+          "name": "B0",
+          "description": "data channel 0",
+          "electrical_type": "bidirectional",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 19,
+          "name": "OE",
+          "description": "output enable",
+          "electrical_type": "input",
+          "active_level": "low",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        },
+        {
+          "number": 20,
+          "name": "VCC",
+          "description": "positive supply",
+          "electrical_type": "power",
+          "active_level": "not_applicable",
+          "source_refs": [
+            "nexperia-ds-rev9-p3"
+          ]
+        }
+      ],
+      "source_refs": [
+        "nexperia-ds-rev9-p3"
+      ],
+      "verification_status": "verified"
+    }
+  ],
+  "electrical": {
+    "absolute_maximum_ratings": [
+      {
+        "parameter": "VCC supply voltage",
+        "min": -0.5,
+        "max": 7,
+        "unit": "V",
+        "source_refs": [
+          "nexperia-ds-rev9-p4"
+        ]
+      },
+      {
+        "parameter": "Input clamping current",
+        "min": -20,
+        "max": 20,
+        "unit": "mA",
+        "condition": "VI < -0.5 V or VI > VCC + 0.5 V",
+        "source_refs": [
+          "nexperia-ds-rev9-p4"
+        ]
+      },
+      {
+        "parameter": "Output current",
+        "min": -35,
+        "max": 35,
+        "unit": "mA",
+        "condition": "-0.5 V < VO < VCC + 0.5 V",
+        "source_refs": [
+          "nexperia-ds-rev9-p4"
+        ]
+      }
+    ]
+  },
+  "truth_tables": [
+    {
+      "title": "74HC245 / 74HCT245 function table",
+      "columns": [
+        "OE",
+        "DIR",
+        "A-side",
+        "B-side"
+      ],
+      "rows": [
+        [
+          "LOW",
+          "LOW",
+          "A = B (output)",
+          "input"
+        ],
+        [
+          "LOW",
+          "HIGH",
+          "input",
+          "B = A (output)"
+        ],
+        [
+          "HIGH",
+          "X",
+          "Z (high impedance)",
+          "Z (high impedance)"
+        ]
+      ],
+      "source_refs": [
+        "nexperia-ds-rev9-p3"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "type": "datasheet",
+      "title": "74HC245; 74HCT245 — Octal bus transceiver; 3-state",
+      "url": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf",
+      "source": "Nexperia",
+      "revision": "Rev. 9",
+      "published_date": "2025-05-09",
+      "retrieved_at": "2026-12-06T00:00:00Z",
+      "language": "en",
+      "is_manufacturer_source": true
+    }
+  ],
+  "source_records": [
+    {
+      "source": "Nexperia official product datasheet",
+      "url": "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf",
+      "retrieved_at": "2026-12-06T00:00:00Z",
+      "purpose": "Pin configuration, pin descriptions, ordering/package variants, function table and electrical limits."
+    }
+  ],
+  "data_quality": {
+    "status": "partially_verified",
+    "last_reviewed": "2026-12-06",
+    "limitations": [
+      "Đây là dữ liệu dòng 74HC245/74HCT245 của Nexperia, không xác nhận U2/U3 trong Proteus là linh kiện Nexperia.",
+      "Không có mã đặt hàng/package cụ thể từ instance Proteus thì chưa được tự động ghép hồ sơ này vào U2 hoặc U3.",
+      "Absolute maximum ratings không phải điều kiện hoạt động khuyến nghị; không dùng chúng làm ngưỡng vận hành bình thường.",
+      "Dải nguồn khuyến nghị khác nhau giữa 74HC245 và 74HCT245; cần nhận dạng đúng nhánh HC/HCT trước khi kiểm tra điện áp."
+    ],
+    "field_sources": {
+      "identity.part_number": [
+        "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf"
+      ],
+      "packages": [
+        "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf"
+      ],
+      "pinouts": [
+        "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf"
+      ],
+      "truth_tables": [
+        "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf"
+      ],
+      "electrical.absolute_maximum_ratings": [
+        "https://assets.nexperia.com/documents/data-sheet/74HC_HCT245.pdf"
+      ]
+    }
+  },
+  "notes": [
+    "Pin 1 DIR ở mức HIGH và pin 19 OE ở mức LOW: dữ liệu truyền từ A sang B.",
+    "Pin 19 là OE active LOW; không đặt tên là /G trong hồ sơ chuẩn nếu tài liệu nguồn gọi là OE. Có thể lưu /G như bí danh của symbol Proteus sau khi xác minh.",
+    "74HC245 và 74HCT245 có ngưỡng logic đầu vào khác nhau; không gộp các thông số điện của hai biến thể."
+  ]
+}
