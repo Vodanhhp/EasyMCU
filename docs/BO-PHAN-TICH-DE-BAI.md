@@ -23,7 +23,7 @@
 - Từ đồng nghĩa mới cần được bổ sung và kiểm thử.
 - Các cụm từ có thể mơ hồ; kết quả suy luận phải được người dùng xác nhận.
 - Nhận diện đúng ý định không đồng nghĩa sơ đồ điện hoặc mã nguồn đã được xác minh.
-- Dữ liệu từ vựng hiện được nhúng trong bộ phân tích để hoạt động ổn định; tệp JSON là bộ dữ liệu quản trị/chuẩn hóa, cần đồng bộ khi mở rộng từ điển.
+- Bộ phân tích tải từ điển JSON khi mở trang; nếu tải lỗi, tự dùng từ điển mặc định nhúng trong JavaScript.
 
 ## Cách mở rộng
 1. Thêm cụm từ vào từ điển.
