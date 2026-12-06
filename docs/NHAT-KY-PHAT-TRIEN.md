@@ -40,3 +40,24 @@
 - Chờ GitHub Pages deploy thành công rồi xác nhận giao diện thực tế.
 - Kiểm tra sơ đồ pin theo datasheet chính thức từng biến thể và kiểu vỏ trước khi mở rộng sang package khác.
 - Mẫu phân tích ON/OFF hiện là bộ nhận diện theo mẫu; cần mở rộng dần cho các dạng bài tập khác.
+
+## 2026-12-06 — Cửa sổ thiết kế nổi và sơ đồ cập nhật trực tiếp
+
+### Thay đổi giao diện
+- Chuyển khu vực quy trình bốn lớp thành một cửa sổ làm việc nổi, cố định trong quá trình thiết kế.
+- Các bước 1–4 thay nội dung ngay trong cùng cửa sổ; không điều hướng sang trang thiết kế riêng.
+- Thêm thanh tiến trình bốn bước: Đề bài, Phần cứng, Thuật toán, Mã nguồn.
+- Bước 1 tiếp tục là biểu mẫu nhập đề bài dạng chữ; người dùng phân tích, sửa và chỉ xác nhận mới chuyển sang bước 2.
+- Đưa lựa chọn MCU và tần số thạch anh vào bước cấu hình phần cứng, không đặt ở bước nhập đề bài.
+- Giữ nguyên mô hình dữ liệu và các bước sinh mã hiện có trong phạm vi chỉnh giao diện này.
+
+### Sơ đồ phần cứng
+- Bổ sung khu vực sơ đồ nguyên lý ngay trong bước 2.
+- Với cấu hình hai nút ON/OFF và một LED, sơ đồ cập nhật khi đổi chân, mức tác động nút nhấn (LOW/HIGH) hoặc mức sáng LED (HIGH/LOW).
+- Với cấu hình đầu ra đơn, hiển thị sơ đồ tải LED tham chiếu theo mức logic đã chọn.
+- Sơ đồ đang là mô hình nguyên lý minh họa; giá trị điện trở, dòng tải và khả năng điện của chân MCU vẫn cần đối chiếu datasheet/tính toán trước khi lắp mạch.
+
+### Giới hạn cần tiếp tục phát triển
+- Bộ phân tích đề bài hiện vẫn là bộ quy tắc cục bộ và chỉ nhận diện được một số mẫu đơn giản; chưa phải AI và chưa phải bộ phân tích ngôn ngữ tổng quát.
+- Thư viện linh kiện độc lập, cấu hình nhiều đối tượng linh kiện tùy ý và mô hình netlist tổng quát chưa hoàn thành.
+- Cần kiểm tra trực tiếp trên GitHub Pages, kiểm tra responsive, kiểm thử từng lựa chọn HIGH/LOW và xác minh sơ đồ với nguyên lý điện chuẩn trước khi coi là hoàn tất.
