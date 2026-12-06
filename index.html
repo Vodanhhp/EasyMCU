@@ -3,6 +3,15 @@
 @media(max-width:1100px){.workspace{grid-template-columns:190px 1fr}.config{grid-column:1/-1}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.top{height:58px;padding:0 13px}.nav,.version{display:none}.mobile{display:block;margin-left:auto;background:#ffffff1c;color:white;border:0;padding:7px 10px;border-radius:7px}.layout{display:block}aside{display:none;position:fixed;z-index:4;top:58px;bottom:0;width:240px;box-shadow:8px 0 20px #0002}aside.open{display:block}main{padding:19px 13px}.pagehead h1{font-size:21px}.pagehead{flex-direction:column}.workspace{grid-template-columns:1fr}.tool .boxbody{display:grid;grid-template-columns:1fr 1fr;gap:7px}.blockitem{margin:0}.cols{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}}
 
+/* Window 1: analyze first, confirm before entering Window 2 */
+.request-analysis{margin-top:16px;border:1px solid #cbdde8;border-radius:10px;overflow:hidden;background:#fbfdff}
+.request-analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#edf6fb;border-bottom:1px solid #dce8ef}
+.request-analysis-body{padding:13px 14px}
+.request-analysis-label{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:#648094;font-weight:800;margin:4px 0 6px}
+.analysis-original,.analysis-understanding{white-space:pre-wrap;margin:0 0 13px;line-height:1.65}
+.analysis-understanding{padding:10px 12px;border-radius:8px;background:#f1f7fa;color:#284b60}
+.analysis-notice{font-size:12px;color:#7a5b23;margin:8px 0 0}
+@media(max-width:600px){.request-analysis-head{align-items:flex-start;flex-direction:column}}
 /* Four-layer programming workspace */
 .layer-workflow{margin:14px 0 18px}.layer-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}.layer-intro p{margin:4px 0;color:var(--muted)}.layer-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.layer-tab{border:1px solid var(--line);border-radius:9px;background:#fff;padding:11px 9px;text-align:left;color:var(--ink);cursor:pointer}.layer-tab strong{display:block;font-size:13px}.layer-tab small{display:block;color:var(--muted);margin-top:3px;font-size:11px}.layer-tab.active{border-color:#2588b9;background:#edf7fc;box-shadow:inset 0 0 0 1px #2588b9}.layer-tab:disabled{opacity:.45;cursor:not-allowed}.layer-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;min-height:300px}.layer-card h2{font-size:18px;margin:0 0 5px}.layer-card .explain{color:var(--muted);margin:0 0 16px}.layer-input{width:100%;min-height:125px;padding:12px;border:1px solid #d5e0e8;border-radius:9px;font:14px/1.6 system-ui, sans-serif;resize:vertical}.layer-actions{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:14px}.layer-action-list{display:grid;gap:9px}.layer-action{display:grid;grid-template-columns:32px minmax(120px,1fr) 115px 110px 36px;gap:8px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px}.layer-action .index{color:var(--muted);font-weight:700;text-align:center}.layer-action select,.layer-action input,.layer-edit select,.layer-edit input{width:100%;min-width:0;padding:8px;border:1px solid #d5e0e8;border-radius:7px;background:white}.layer-action .action-label{font-size:13px;font-weight:650}.layer-action .remove{border:0;background:#fff0f0;color:#a33;border-radius:7px;padding:7px;cursor:pointer}.layer-summary{padding:11px 13px;border-radius:8px;background:#f3f8fb;color:#536a7c;margin:12px 0;font-size:13px}.layer-structure{display:grid;gap:9px}.structure-row{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fbfdff}.structure-row code{color:#155e86}.structure-row small{color:var(--muted);margin-left:auto}.layer-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.layer-edit label{display:block;font-size:12px;font-weight:700;color:#536a7c;margin-bottom:4px}.layer-code{background:#10202d;color:#d8e6ed;border-radius:9px;padding:15px;overflow:auto;white-space:pre;font:12px/1.7 Consolas,monospace;min-height:260px}.layer-status{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.layer-status.error{color:#b42318}.layer-status.ok{color:#16805d}.layer-step-note{font-size:12px;color:var(--muted);margin-top:10px}.workspace{display:none!important}@media(max-width:700px){.layer-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.layer-action{grid-template-columns:25px minmax(0,1fr) 90px 85px 32px;padding:7px 5px;gap:5px}.layer-action .action-label{font-size:12px}.layer-action select,.layer-action input{padding:7px;font-size:12px}.layer-edit{grid-template-columns:1fr}.layer-card{padding:13px}}
 
@@ -65,8 +74,17 @@
   <div id="layer1">
    <h2>Lớp 1 – Bạn muốn vi điều khiển làm gì?</h2><p class="explain">Mô tả bằng lời của bạn. Chưa cần biết lệnh lập trình hay cú pháp C.</p>
    <textarea id="naturalRequest" class="layer-input" placeholder="Ví dụ: Tôi muốn đèn LED nối với chân P1.0 nhấp nháy, mỗi chu kỳ 1 giây."></textarea>
-   <div class="layer-summary">Ví dụ hiện tại: LED bật 500 ms, tắt 500 ms rồi lặp lại. Tổng một chu kỳ là 1 giây.</div>
-   <div class="layer-actions"><span class="layer-step-note">Bước đầu tiên chỉ cần mô tả đúng ý tưởng.</span><button class="btn primary" id="analyzeRequest">Phân tích yêu cầu →</button></div>
+   <div class="layer-summary">Nhập yêu cầu bằng ngôn ngữ tự nhiên. Chưa cần chọn MCU, linh kiện hay chân kết nối.</div>
+   <div class="layer-actions"><span class="layer-step-note">Phân tích xong, bạn kiểm tra nội dung trước khi xác nhận.</span><button class="btn primary" id="analyzeRequest">Phân tích đề bài</button></div>
+   <div id="requestAnalysis" class="request-analysis" hidden>
+    <div class="request-analysis-head"><b>Kết quả phân tích đề bài</b><span class="num">Bản phân tích thử nghiệm</span></div>
+    <div class="request-analysis-body">
+     <div class="request-analysis-label">Đề bài bạn đã nhập</div><p id="analysisOriginal" class="analysis-original"></p>
+     <div class="request-analysis-label">Nội dung hệ thống nhận diện</div><p id="analysisUnderstanding" class="analysis-understanding"></p>
+     <p id="analysisNotice" class="analysis-notice"></p>
+    </div>
+    <div class="layer-actions"><button type="button" class="btn" id="editRequest">← Sửa đề bài</button><button type="button" class="btn primary" id="confirmRequest" disabled>Xác nhận và sang Cửa sổ 2 →</button></div>
+   </div>
   </div>
   <div id="layer2" hidden>
    <div class="layer-heading-row"><h2>Lớp 2 – Diễn đạt bằng tiếng Việt chuẩn hóa</h2><button class="btn circuit-open" data-open-circuit>⌁ Xem sơ đồ gợi ý</button></div><p class="explain">Yêu cầu được tách thành các hành động rõ ràng. Bạn có thể sửa từng hành động tại đây.</p>
@@ -317,7 +335,7 @@ function flowSetLayer(n){
  if(n===4)flowRenderLayer4();
 }
 document.querySelectorAll("[data-layer]").forEach(function(b){b.onclick=function(){flowSetLayer(Number(b.dataset.layer))}});
-function flowParseRequest(){
+function flowBuildLayer2FromRequest(){
  var raw=el("naturalRequest").value.trim();
  if(!raw){el("layer4Status").textContent="";el("layer2Status").textContent="Bạn hãy mô tả yêu cầu trước.";el("layer2Status").className="layer-status error";return}
  easyFlow.request=raw;
@@ -561,7 +579,41 @@ function flowDownloadHex(){
  a.href=URL.createObjectURL(blob);a.download=(el("prog").value||"EasyMCU_Project")+".hex";a.click();URL.revokeObjectURL(a.href);
 }
 function flowRenderLayer4(){el("layer4Code").textContent=flowBuildCode()}
+function flowParseRequest(){
+ var raw=el("naturalRequest").value.trim();
+ var box=el("requestAnalysis");
+ if(!raw){
+  box.hidden=true;
+  el("layer2Status").textContent="Bạn hãy nhập nội dung đề bài trước khi phân tích.";
+  el("layer2Status").className="layer-status error";
+  el("naturalRequest").focus();
+  return;
+ }
+ easyFlow.request=raw;
+ var normalized=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+ var items=[];
+ if(/led|den/.test(normalized))items.push("Có yêu cầu liên quan đến đèn LED.");
+ if(/nut|button|cong tac/.test(normalized))items.push("Có yêu cầu liên quan đến nút nhấn hoặc công tắc.");
+ if(/nhap nhay|chop tat|blink/.test(normalized))items.push("Có hành vi nhấp nháy / bật-tắt lặp lại.");
+ if(/bat|sang|high/.test(normalized))items.push("Có đề cập đến trạng thái bật hoặc mức HIGH.");
+ if(/tat|low/.test(normalized))items.push("Có đề cập đến trạng thái tắt hoặc mức LOW.");
+ var pinMatches=raw.match(/P\\s*[0-3]\\s*[.\\^]\\s*[0-7]/ig)||[];
+ if(pinMatches.length)items.push("Chân được người dùng nêu: "+pinMatches.join(", ")+".");
+ el("analysisOriginal").textContent=raw;
+ el("analysisUnderstanding").textContent=items.length?items.join("\\n"):"Chưa nhận diện được chức năng cụ thể từ các quy tắc hiện có. Cần bổ sung mô tả rõ hơn trước khi chuyển bước.";
+ el("analysisNotice").textContent="Lưu ý: đây là phân tích thử nghiệm bằng quy tắc nhận diện cục bộ, chưa kết nối mô hình AI. Hệ thống không tự suy đoán MCU, linh kiện hoặc chân kết nối.";
+ box.hidden=false;
+ var supported=items.length>0 && (/led|den/.test(normalized)||/nut|button/.test(normalized));
+ el("confirmRequest").disabled=!supported;
+ el("layer2Status").textContent=supported?"Hãy đọc lại nội dung nhận diện. Chỉ xác nhận khi đúng với yêu cầu của bạn.":"Chưa đủ thông tin để chuyển sang bước tiếp theo.";
+ el("layer2Status").className=supported?"layer-status":"layer-status error";
+}
 el("analyzeRequest").onclick=flowParseRequest;
+el("editRequest").onclick=function(){el("requestAnalysis").hidden=true;el("naturalRequest").focus()};
+el("confirmRequest").onclick=function(){
+ if(!easyFlow.request)return;
+ flowBuildLayer2FromRequest();
+};
 el("addNormalizedAction").onclick=function(){easyFlow.steps.push({kind:"delay",pin:"P1^0",ms:500});easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)};
 el("confirmLayer2").onclick=flowSyncFromLayer2;
 el("backLayer2").onclick=function(){flowSetLayer(2)};
