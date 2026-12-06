@@ -208,7 +208,7 @@
   <div class="grid stats" id="proteusStats"></div>
   <div class="panel" id="proteusSchematic">
    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Sơ đồ mạch được dựng từ tệp Proteus</h3><span class="muted" style="font-size:12px">Dựng lại đường nối và chân linh kiện từ dữ liệu Proteus</span></div>
-   <div class="proteus-drawing-toolbar"><label for="proteusSheet"><b>Trang sơ đồ:</b></label><select id="proteusSheet" aria-label="Chọn trang sơ đồ"></select><span id="proteusSelectedPart" class="muted">Chọn một linh kiện trên sơ đồ để xem thông tin.</span></div>
+   <div class="proteus-drawing-toolbar"><label for="proteusSheet"><b>Trang sơ đồ:</b></label><select id="proteusSheet" aria-label="Chọn trang sơ đồ"></select><button type="button" class="btn primary" id="proteusNativeRender">Xuất hình chuẩn bằng Proteus</button><span id="proteusSelectedPart" class="muted">Chọn một linh kiện trên sơ đồ để xem thông tin.</span></div>
    <div id="proteusCanvas" class="proteus-canvas" role="img" aria-label="Sơ đồ nguyên lý Proteus được dựng lại"></div>
    <div id="proteusRenderNote" class="proteus-render-note">Ưu tiên ảnh sơ đồ nguyên bản nếu project có PREVIEW/ROOT.SVG.</div>
   </div>
@@ -908,7 +908,7 @@ el("circuitModal").addEventListener("click",function(e){if(e.target===el("circui
 document.addEventListener("keydown",function(e){if(e.key==="Escape")circuitClose()});
 
 /* EasyMCU Proteus Reader UI - local processing agent */
-var proteusLastReport=null;var proteusPreviewUrl=null;
+var proteusLastReport=null;var proteusPreviewUrl=null;var proteusLastPayload=null;
 function proteusSetStatus(message,kind){var x=document.getElementById("proteusStatus");if(x){x.textContent=message;x.className="statusline "+(kind||"")}}
 function proteusBadge(state,label){var x=document.getElementById("proteusAgentBadge");if(!x)return;x.textContent=label;x.className=state}
 async function proteusCheckAgent(){try{var r=await fetch("http://127.0.0.1:8765/api/health",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);var j=await r.json();if(!j.ok)throw new Error("Bộ đọc chưa sẵn sàng");proteusBadge("ok","Bộ đọc đã kết nối");proteusSetStatus("Đã kết nối bộ đọc Proteus trên máy tính. Bạn có thể chọn tệp .pdsprj.","ok");return true}catch(e){proteusBadge("error","Chưa kết nối bộ đọc");proteusSetStatus("Chưa kết nối được bộ đọc cục bộ. Hãy chạy tools/proteus-agent/start-proteus-agent.bat trên máy tính rồi tải lại trang. Chi tiết: "+e.message,"error");return false}}
@@ -1002,6 +1002,23 @@ function proteusRender(data){proteusLastReport=data;var result=data.result,stats
  document.getElementById("proteusNets").innerHTML=(result.nets||[]).map(function(n){var nodes=(n.nodes||[]).map(function(p){return '<span class="net-pin">'+proteusCell(p.ref)+"."+proteusCell(p.pin)+(p.number?" ("+proteusCell(p.number)+")":"")+(p.implicit?" · nguồn ẩn":"")+"</span>"}).join("");var terms=(n.terminals||[]).map(function(t){return proteusCell(t.kind)+(t.label?" · "+proteusCell(t.label):"")}).join(", ");return "<tr><td><b>"+proteusCell(n.name)+"</b>"+(n.aliases&&n.aliases.length?"<br><small>"+proteusCell(n.aliases.join(", "))+"</small>":"")+"</td><td>"+(nodes||"—")+"</td><td>"+(terms||"—")+"</td></tr>"}).join("")||'<tr><td colspan="3" class="empty-row">Chưa có Net nào được dựng.</td></tr>';
  document.getElementById("proteusUnconnected").innerHTML=(result.unconnected||[]).map(function(p){return "<tr><td>"+proteusCell(p.ref)+"</td><td>"+proteusCell(p.pin)+"</td><td>"+proteusCell(p.number)+"</td></tr>"}).join("")||'<tr><td colspan="3" class="empty-row">Không có chân hở được ghi nhận.</td></tr>';
  document.getElementById("proteusWarnings").innerHTML=(result.warnings||[]).map(function(w){return "<li>"+proteusCell(w)+"</li>"}).join("")||"<li>Không có cảnh báo từ bộ phân tích.</li>";document.getElementById("proteusNotes").innerHTML=(result.notes||[]).map(function(n){return "<p>"+proteusCell(n)+"</p>"}).join("");proteusSetStatus("Đã phân tích xong: "+stats.components+" linh kiện, "+stats.nets+" Net. Hãy kiểm tra bảng kết nối bên dưới.","ok")}
-document.getElementById("proteusAnalyze").addEventListener("click",async function(){var input=document.getElementById("proteusFile"),file=input.files&&input.files[0];if(!file){proteusSetStatus("Bạn chưa chọn tệp .pdsprj.","error");return}if(!/\.pdsprj$/i.test(file.name)){proteusSetStatus("Chỉ hỗ trợ tệp .pdsprj trong bản thử nghiệm.","error");return}var btn=this;btn.disabled=true;btn.textContent="Đang phân tích...";proteusSetStatus("Đang gửi tệp tới bộ đọc cục bộ và dựng lại kết nối chân...");try{var ok=await proteusCheckAgent();if(!ok)throw new Error("Bộ đọc cục bộ chưa chạy.");var payload={fileName:file.name,data:proteusBase64(await file.arrayBuffer())};var response=await fetch("http://127.0.0.1:8765/api/proteus/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});var body=await response.json();if(!response.ok||!body.ok)throw new Error(body.error||"Không phân tích được tệp.");proteusRender(body)}catch(e){proteusSetStatus("Phân tích thất bại: "+e.message,"error")}finally{btn.disabled=false;btn.textContent="Phân tích sơ đồ"}});
+document.getElementById("proteusAnalyze").addEventListener("click",async function(){var input=document.getElementById("proteusFile"),file=input.files&&input.files[0];if(!file){proteusSetStatus("Bạn chưa chọn tệp .pdsprj.","error");return}if(!/\.pdsprj$/i.test(file.name)){proteusSetStatus("Chỉ hỗ trợ tệp .pdsprj trong bản thử nghiệm.","error");return}var btn=this;btn.disabled=true;btn.textContent="Đang phân tích...";proteusSetStatus("Đang gửi tệp tới bộ đọc cục bộ và dựng lại kết nối chân...");try{var ok=await proteusCheckAgent();if(!ok)throw new Error("Bộ đọc cục bộ chưa chạy.");var payload={fileName:file.name,data:proteusBase64(await file.arrayBuffer())};proteusLastPayload=payload;var response=await fetch("http://127.0.0.1:8765/api/proteus/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});var body=await response.json();if(!response.ok||!body.ok)throw new Error(body.error||"Không phân tích được tệp.");proteusRender(body)}catch(e){proteusSetStatus("Phân tích thất bại: "+e.message,"error")}finally{btn.disabled=false;btn.textContent="Phân tích sơ đồ"}});
+document.getElementById("proteusNativeRender").addEventListener("click",async function(){
+ if(!proteusLastPayload){proteusSetStatus("Hãy phân tích một tệp Proteus trước.","error");return}
+ var btn=this;btn.disabled=true;btn.textContent="Đang xuất bằng Proteus...";
+ proteusSetStatus("Đang mở bản sao tạm trong Proteus và xuất ảnh sơ đồ ở độ phân giải cao. Project gốc không bị chỉnh sửa.");
+ try{
+  var response=await fetch("http://127.0.0.1:8765/api/proteus/render",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(proteusLastPayload)});
+  var body=await response.json();if(!response.ok||!body.ok)throw new Error(body.error||"Proteus không xuất được sơ đồ.");
+  var binary=atob(body.imageData),bytes=new Uint8Array(binary.length);for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  if(proteusPreviewUrl)URL.revokeObjectURL(proteusPreviewUrl);
+  proteusPreviewUrl=URL.createObjectURL(new Blob([bytes],{type:body.mimeType||"image/png"}));
+  var img=document.createElement("img");img.className="proteus-native-preview";img.alt="Sơ đồ nguyên bản do Proteus xuất";img.src=proteusPreviewUrl;
+  document.getElementById("proteusCanvas").replaceChildren(img);
+  document.getElementById("proteusRenderNote").textContent="Ảnh sơ đồ được xuất trực tiếp từ Proteus (300 DPI) trên bản sao tạm. Ký hiệu, bố cục và đường nối do Proteus hiển thị; tệp project gốc không bị thay đổi.";
+  proteusSetStatus("Đã xuất ảnh sơ đồ nguyên bản từ Proteus.","ok");
+ }catch(e){proteusSetStatus("Xuất hình bằng Proteus thất bại: "+e.message,"error")}
+ finally{btn.disabled=false;btn.textContent="Xuất hình chuẩn bằng Proteus"}
+});
 document.getElementById("proteusExport").addEventListener("click",function(){if(!proteusLastReport)return;var blob=new Blob([JSON.stringify(proteusLastReport,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="EasyMCU-Proteus-analysis.json";a.click();URL.revokeObjectURL(url)});
 </script></body></html>
