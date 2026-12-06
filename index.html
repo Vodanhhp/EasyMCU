@@ -33,6 +33,12 @@
 .wiring-photo.show{display:block}.wiring-chip-wrap.hide{display:none}
 @media(max-width:700px){.wiring-fab{right:12px;bottom:12px;padding:10px 13px}.wiring-modal{padding:7px}.wiring-dialog{max-height:96vh}.wiring-grid{grid-template-columns:1fr}.wiring-chip{grid-template-columns:minmax(80px,1fr) 76px minmax(80px,1fr)}.wiring-side{grid-template-rows:repeat(20,minmax(20px,auto))}.wiring-pin{font-size:9px;padding:2px}.wiring-body{padding:10px}}
 
+
+.layer2-clarify{margin:12px 0 16px}.clarify-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.clarify-option{display:block;text-align:left;padding:13px;border:1px solid #dce5ec;border-radius:9px;background:#fff;color:var(--ink);cursor:pointer;min-height:92px}
+.clarify-option b{display:block;font-size:13px;margin-bottom:5px}.clarify-option span{display:block;color:#637b8a;font-size:12px;line-height:1.45}
+.clarify-option:hover{border-color:#79b5d4;background:#f7fbfe}.clarify-option.selected{border:2px solid #2588b9;background:#edf7fc;padding:12px}
+@media(max-width:600px){.clarify-options{grid-template-columns:1fr}.clarify-option{min-height:0}}
 .layer2-understood{border-left:4px solid #239b78;background:#eff9f5;border-radius:8px;padding:13px 15px;margin-bottom:14px}.layer2-understood p{margin:7px 0 0;color:#425b68;font-size:14px}
 .layer2-config{border:1px solid var(--line);border-radius:10px;padding:14px}.layer2-config h3{margin:0 0 10px;font-size:15px}.io-pin-row,.layer2-config-row label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}.io-pin-row select,.layer2-config-row select{min-width:120px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.layer2-config-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layer2-hint{font-size:12px;color:#637b8a;background:#f4f8fa;padding:9px 11px;border-radius:7px;margin:10px 0 0}.wiring-datasheet-label{font-size:12px;color:#536a7c;background:#f1f6f9;padding:7px 10px;border-radius:7px}
 .layer-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.layer-heading-row h2{margin:0}.circuit-open{white-space:nowrap;color:#176b9e;border-color:#b8d7e8;background:#f4faff}.circuit-modal{position:fixed;inset:0;z-index:50;background:#102a4380;display:none;align-items:center;justify-content:center;padding:14px}.circuit-modal.open{display:flex}.circuit-dialog{width:min(100%,1050px);max-height:94vh;overflow:auto;background:white;border-radius:14px}.circuit-head{position:sticky;top:0;z-index:2;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.circuit-head h2{font-size:18px;margin:0}.circuit-body{padding:14px 18px}.circuit-toolbar{font-weight:700;color:#35566b;margin-bottom:10px}.circuit-drawing{border:1px solid #dce6ed;border-radius:10px;background:#fbfdff;overflow:auto}.circuit-drawing svg{display:block;width:100%;min-width:650px;height:auto}
@@ -59,6 +65,17 @@
   </div>
   <div id="layer2" hidden>
    <div class="layer-heading-row"><h2>Lớp 2 – Diễn đạt bằng tiếng Việt chuẩn hóa</h2><button class="btn circuit-open" data-open-circuit>⌁ Xem sơ đồ gợi ý</button></div><p class="explain">Yêu cầu được tách thành các hành động rõ ràng. Bạn có thể sửa từng hành động tại đây.</p>
+   <div id="layer2Clarify" class="layer2-clarify" hidden>
+    <div class="layer2-understood"><b>EasyMCU cần làm rõ ý định</b><p>Cùng một câu mô tả có thể nói về một đầu vào độc lập, hoặc một nút dùng để điều khiển thiết bị. Hãy chọn cách hiểu đúng trước khi cấu hình chân và sinh mã.</p></div>
+    <div class="clarify-options">
+     <button type="button" class="clarify-option" data-interpretation="input"><b>A · Nút nhấn là đầu vào độc lập</b><span>Chỉ đọc trạng thái nhấn/nhả của nút. Chưa gắn với LED hay thiết bị đầu ra nào.</span></button>
+     <button type="button" class="clarify-option" data-interpretation="toggle"><b>B · Một nút nhấn đảo trạng thái LED</b><span>Mỗi lần nhấn hợp lệ đổi LED từ tắt sang sáng hoặc từ sáng sang tắt.</span></button>
+     <button type="button" class="clarify-option" data-interpretation="two-button"><b>C · Hai nút ON và OFF riêng biệt</b><span>Nút ON bật LED, nút OFF tắt LED.</span></button>
+     <button type="button" class="clarify-option" data-interpretation="latching"><b>D · Công tắc duy trì trạng thái</b><span>Trạng thái đầu ra phụ thuộc vị trí ON/OFF đang được giữ của công tắc.</span></button>
+    </div>
+    <div id="clarifySelected" class="layer-summary">Chưa chọn cách hiểu. EasyMCU sẽ không tự giả định quan hệ giữa nút nhấn và LED.</div>
+    <p class="layer-step-note">Bản thử nghiệm này kiểm tra bước làm rõ ý định ở Lớp 2. Các lựa chọn sẽ được nối với cấu hình kỹ thuật và sinh mã ở bước hoàn thiện tiếp theo.</p>
+   </div>
    <div id="normalizedActions" class="layer-action-list"></div>
    <div class="layer-actions"><button class="btn" id="addNormalizedAction">＋ Thêm hành động</button><button class="btn primary" id="confirmLayer2">Chấp nhận lớp 2 →</button></div>
    <div class="layer-status" id="layer2Status" aria-live="polite"></div>
@@ -302,6 +319,42 @@ function flowParseRequest(){
  if(!raw){el("layer4Status").textContent="";el("layer2Status").textContent="Bạn hãy mô tả yêu cầu trước.";el("layer2Status").className="layer-status error";return}
  easyFlow.request=raw;
  var rawAscii=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
+ if(/nut\s*(?:nhan|bam|on|bat|off|tat)|cong tac/i.test(rawAscii)){
+  easyFlow.mode="clarify";
+  easyFlow.interpretation=null;
+  easyFlow.steps=[];
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=false;
+  el("layer2Clarify").hidden=false;
+  el("normalizedActions").innerHTML="";
+  el("addNormalizedAction").hidden=true;
+  el("confirmLayer2").disabled=true;
+  el("confirmLayer2").textContent="Chọn cách hiểu trước";
+  el("clarifySelected").textContent="Chưa chọn cách hiểu. EasyMCU sẽ không tự giả định quan hệ giữa nút nhấn và LED.";
+  document.querySelectorAll("[data-interpretation]").forEach(function(card){
+   card.classList.remove("selected");
+   card.onclick=function(){
+    easyFlow.interpretation=card.dataset.interpretation;
+    document.querySelectorAll("[data-interpretation]").forEach(function(other){other.classList.toggle("selected",other===card)});
+    var descriptions={
+     input:"Đã chọn: chỉ đọc nút nhấn như một tín hiệu đầu vào. Không tự thêm LED hoặc thiết bị đầu ra.",
+     toggle:"Đã chọn: một nút nhấn điều khiển LED theo kiểu đảo trạng thái; mỗi lần nhấn hợp lệ chỉ đổi trạng thái một lần.",
+     "two-button":"Đã chọn: hai nút riêng biệt, một nút bật và một nút tắt LED.",
+     latching:"Đã chọn: công tắc duy trì; đầu ra bám theo trạng thái ON/OFF đang được giữ."
+    };
+    el("clarifySelected").textContent=descriptions[easyFlow.interpretation];
+    el("layer2Status").textContent="Đã ghi nhận lựa chọn. Đây là bước xác nhận ý định, chưa tự sinh cấu hình phần cứng.";
+    el("layer2Status").className="layer-status ok";
+   };
+  });
+  flowSetLayer(2);
+  el("layer2Status").textContent="Có nhiều cách hiểu hợp lý. Hãy chọn đúng mục đích trước khi tiếp tục.";
+  el("layer2Status").className="layer-status";
+  return;
+ }
+ el("layer2Clarify").hidden=true;
+ el("addNormalizedAction").hidden=false;
+ el("confirmLayer2").disabled=false;
+ el("confirmLayer2").textContent="Chấp nhận lớp 2 →";
  if(/nut\s*(?:on|bat)/i.test(rawAscii)&&/nut\s*(?:off|tat)/i.test(rawAscii)&&/led/i.test(rawAscii)){
   easyFlow.mode="button-led";
   easyFlow.io={onPin:"P1^0",offPin:"P1^1",ledPin:"P2^0",buttonActive:"low",ledActive:"high",offPriority:true};
