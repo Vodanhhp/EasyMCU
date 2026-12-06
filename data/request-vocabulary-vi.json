@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "language": "vi",
+  "description": "Tu dien cach dien dat cho bo phan tich de bai EasyMCU khong dung API. Cac muc la tu dong nghia/phrase de nhan dien, khong phai bang chung ky thuat.",
+  "synonyms": {
+    "led": [
+      "LED",
+      "đèn LED",
+      "đèn",
+      "bóng LED"
+    ],
+    "sequential": [
+      "lần lượt",
+      "chạy đuổi",
+      "sáng lần lượt",
+      "từng LED",
+      "từng đèn"
+    ],
+    "pingpong": [
+      "đảo chiều",
+      "chạy qua lại",
+      "chạy ngược lại",
+      "quay ngược",
+      "đến cuối rồi quay lại"
+    ],
+    "blink": [
+      "nhấp nháy",
+      "chớp tắt",
+      "nháy liên tục",
+      "blink"
+    ],
+    "button": [
+      "nút nhấn",
+      "nút bấm",
+      "công tắc",
+      "button"
+    ],
+    "left": [
+      "từ trái sang phải",
+      "trái sang phải",
+      "sang phải"
+    ],
+    "right": [
+      "từ phải sang trái",
+      "phải sang trái",
+      "sang trái"
+    ],
+    "repeat": [
+      "lặp lại",
+      "lặp vô hạn",
+      "liên tục",
+      "không dừng"
+    ]
+  }
+}
