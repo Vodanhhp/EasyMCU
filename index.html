@@ -274,9 +274,9 @@ function flowRenderLayer2(){
  host.innerHTML=easyFlow.steps.map(function(s,i){
   return '<div class="layer-action"><span class="index">'+(i+1)+'</span><div class="action-label">'+escHTML(flowText(s))+'</div><select data-flow-kind="'+i+'" aria-label="Loại hành động"><option value="high" '+(s.kind==="high"?"selected":"")+'>Mức HIGH</option><option value="low" '+(s.kind==="low"?"selected":"")+'>Mức LOW</option><option value="delay" '+(s.kind==="delay"?"selected":"")+'>Chờ</option></select><input data-flow-ms="'+i+'" type="number" min="1" value="'+(s.kind==="delay"?s.ms:"")+'" placeholder="ms" aria-label="Thời gian ms"><button class="remove" data-flow-remove="'+i+'" title="Xóa hành động">×</button></div>';
  }).join("");
- host.querySelectorAll("[data-flow-kind]").forEach(function(x){x.onchange=function(){var s=easyFlow.steps[Number(x.dataset.flowKind)];s.kind=x.value;flowRenderLayer2()}});
- host.querySelectorAll("[data-flow-ms]").forEach(function(x){x.onchange=function(){var s=easyFlow.steps[Number(x.dataset.flowMs)];if(s.kind==="delay")s.ms=Math.max(1,Number(x.value)||1);flowRenderLayer2()}});
- host.querySelectorAll("[data-flow-remove]").forEach(function(x){x.onclick=function(){easyFlow.steps.splice(Number(x.dataset.flowRemove),1);flowRenderLayer2()}});
+ host.querySelectorAll("[data-flow-kind]").forEach(function(x){x.onchange=function(){var s=easyFlow.steps[Number(x.dataset.flowKind)];s.kind=x.value;easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
+ host.querySelectorAll("[data-flow-ms]").forEach(function(x){x.onchange=function(){var s=easyFlow.steps[Number(x.dataset.flowMs)];if(s.kind==="delay")s.ms=Math.max(1,Number(x.value)||1);easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
+ host.querySelectorAll("[data-flow-remove]").forEach(function(x){x.onclick=function(){easyFlow.steps.splice(Number(x.dataset.flowRemove),1);easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
 }
 function flowSyncFromLayer2(){
  if(!easyFlow.steps.length){el("layer2Status").textContent="Cần ít nhất một hành động.";el("layer2Status").className="layer-status error";return}
@@ -307,7 +307,7 @@ function flowBuildCode(){
 }
 function flowRenderLayer4(){el("layer4Code").textContent=flowBuildCode()}
 el("analyzeRequest").onclick=flowParseRequest;
-el("addNormalizedAction").onclick=function(){easyFlow.steps.push({kind:"delay",pin:"P1^0",ms:500});flowRenderLayer2()};
+el("addNormalizedAction").onclick=function(){easyFlow.steps.push({kind:"delay",pin:"P1^0",ms:500});easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)};
 el("confirmLayer2").onclick=flowSyncFromLayer2;
 el("backLayer2").onclick=function(){flowSetLayer(2)};
 el("confirmLayer3").onclick=function(){
