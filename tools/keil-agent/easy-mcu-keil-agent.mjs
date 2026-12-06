@@ -6,8 +6,8 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import fs from "node:fs/promises";
+import fsSync from "node:fs";
 import { spawn } from "node:child_process";
-import { randomUUID } from "node:crypto";
 
 const HOST = "127.0.0.1";
 const PORT = 17321;
@@ -24,7 +24,7 @@ function detectKeilBin() {
   return candidates.find(p => ["C51.EXE","BL51.EXE","OH51.EXE"].every(f => requireExists(path.join(p,f)))) || candidates[0];
 }
 function requireExists(p) {
-  try { return !!(globalThis.__easyMcuSyncExists && globalThis.__easyMcuSyncExists(p)); }
+  try { return fsSync.existsSync(p); }
   catch { return false; }
 }
 // Kiem tra file bang API bat dong bo de tuong thich Windows/Node.
