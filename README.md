@@ -65,6 +65,8 @@ Mục tiêu dài hạn là tách kho dữ liệu chuẩn khỏi giao diện đ�
 
 ## Chuẩn dữ liệu MCU dùng chung
 
+- Trình quản lý MCU sử dụng danh mục chuẩn tại `data/dictionaries.json` để chọn loại package và ngoại vi; tên package cụ thể và thông số theo datasheet vẫn được lưu riêng trên từng hồ sơ.
+- Danh sách ngoại vi trong biểu mẫu hỗ trợ thêm/xóa, chỉnh số lượng và giữ các thuộc tính mở rộng của từng ngoại vi khi lưu.
 - Hợp đồng dữ liệu: `data/mcu.schema.json` (JSON Schema Draft 2020-12).
 - Danh mục 8051: `data/8051-catalog.json`; giữ các trường cũ để giao diện prototype tiếp tục hoạt động.
 - Mỗi thiết bị có các nhóm chuẩn: `identity`, `architecture`, `packages`, `memory`, `electrical`, `peripherals`, `documents`, `images` và `data_quality`.
