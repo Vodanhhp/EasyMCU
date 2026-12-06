@@ -577,9 +577,15 @@ function circuitRender(){
  function buttonBlock(x,y,label,pin){
   var n=pinNo(pin),yy=n?yFor(n):null;
   tx(x,y-28,label,13,"start","bold","#176b9e");tx(x,y-11,pinName(pin)+" · chân "+(n||"?"),11);
-  path("M"+x+" "+y+" h22 v12","#176b9e");line(x+22,y+12,x+45,y-1,"#176b9e");line(x+49,y+12,x+70,y+12,"#176b9e");line(x+70,y+12,x+70,y+28,"#176b9e");ground(x+70,y+28);
-  path("M"+x+" "+y+" V"+(y-36)+" h-18","#176b9e");resistor(x-18,y-36,42,"10k");path("M"+(x-18)+" "+(y-36)+" V"+(y-58)+" H"+(x-18),"#b17a20");tx(x-18,y-65,"+5V",10,"middle","bold","#9a6718");
-  if(n){var targetY=yFor(n);var side=pinSide(n);if(side==="left"){path("M"+x+" "+y+" H385 V"+targetY+" H414","#176b9e")}else{path("M"+x+" "+y+" H720 V"+targetY+" H706","#176b9e")}}
+  if(active==="low"){
+   path("M"+x+" "+y+" h22 v12","#176b9e");line(x+22,y+12,x+45,y-1,"#176b9e");line(x+49,y+12,x+70,y+12,"#176b9e");line(x+70,y+12,x+70,y+28,"#176b9e");ground(x+70,y+28);
+   path("M"+x+" "+y+" V"+(y-36)+" h-18","#176b9e");resistor(x-18,y-36,42,"10k");path("M"+(x-18)+" "+(y-36)+" V"+(y-58),"#b17a20");tx(x-18,y-65,"+5V",10,"middle","bold","#9a6718");
+  }else{
+   path("M"+x+" "+y+" h22 v12","#176b9e");line(x+22,y+12,x+45,y-1,"#176b9e");line(x+49,y+12,x+70,y+12,"#176b9e");line(x+70,y+12,x+70,y+28,"#176b9e");path("M"+(x+70)+" "+(y+28)+" v10","#176b9e");ground(x+70,y+38);
+   path("M"+x+" "+y+" V"+(y-36)+" h-18","#176b9e");resistor(x-18,y-36,42,"10k");path("M"+(x-18)+" "+(y-36)+" V"+(y-58),"#333");ground(x-18,y-58);
+   path("M"+(x+45)+" "+(y-1)+" V"+(y-24)+" H"+(x+90),"#b17a20");tx(x+94,y-20,"+5V",10,"start","bold","#9a6718");
+  }
+  if(n){var targetY=yFor(n),side=pinSide(n);if(side==="left"){path("M"+x+" "+y+" H385 V"+targetY+" H414","#176b9e")}else{path("M"+x+" "+y+" H720 V"+targetY+" H706","#176b9e")}}
  }
  if(io){
   buttonBlock(65,205,"S1 · NÚT ON",on);
@@ -591,8 +597,9 @@ function circuitRender(){
  // LED branch with correct polarity for selected active level.
  var ln=pinNo(led),ly=ln?yFor(ln):null;
  if(ln){
+  var ledPinX=pinSide(ln)==="left"?414:706;
   if(ledActive==="high"){
-   path("M706 "+ly+" H785 V430 H835","#16805d");resistor(835,430,42,"R1 330Ω");
+   path("M"+ledPinX+" "+ly+" H785 V430 H835","#16805d");resistor(835,430,42,"R1 330Ω");
    path("M835 430 V500 H875","#16805d");
    path("M875 487 L875 513 L900 500 Z M904 487 V513 M904 500 H930","#16805d");
    path("M930 500 V535","#16805d");ground(930,535);
@@ -602,7 +609,7 @@ function circuitRender(){
    path("M810 125 H1010 V430 H965","#b17a20");resistor(965,430,42,"R1 330Ω");
    path("M965 430 V500 H940","#16805d");
    path("M940 487 L940 513 L915 500 Z M911 487 V513 M911 500 H885","#16805d");
-   path("M885 500 H706 V"+ly,"#16805d");dot(706,ly);
+   path("M885 500 H"+ledPinX+" V"+ly,"#16805d");dot(ledPinX,ly);
    tx(970,402,"R1 · 330Ω",11,"start","bold","#16805d");tx(925,470,"D1",12,"middle","bold","#16805d");
    tx(840,565,"LED sáng khi chân ở LOW",11,"start","normal","#52616b");
   }
