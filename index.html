@@ -116,6 +116,8 @@ function validateDeviceRecord(d){
  return errors;
 }
 el("managerSearch").oninput=renderManager;
+el("addPeripheral").onclick=addPeripheralFromDictionary;
+el("mfPackageType").onchange=function(){var selected=(dictionaryData&&dictionaryData.package_types||[]).find(function(x){return x.id===el("mfPackageType").value});if(selected){el("mfPackageCode").value=selected.aliases&&selected.aliases.length?selected.aliases[0]:selected.name;el("mfMount").value=selected.mounting||"unknown"}};
 el("newDevice").onclick=function(){var d=newDeviceTemplate();editingDeviceId=null;el("deviceJson").value=JSON.stringify(d,null,2);el("editorMode").textContent="Tạo IC mới";loadManagerForm(d);setManagerTab("form");managerMessage("Mẫu mới đã tạo. Điền thông số thực tế trước khi lưu.","")};
 el("formatDevice").onclick=function(){try{if(managerEditorTab==="form")syncManagerFormToJson();el("deviceJson").value=JSON.stringify(JSON.parse(el("deviceJson").value),null,2);managerMessage("JSON hợp lệ về cú pháp.","ok")}catch(e){managerMessage("Không thể định dạng: "+e.message,"error")}};
 el("saveDevice").onclick=function(){
