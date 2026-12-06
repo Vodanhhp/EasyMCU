@@ -590,17 +590,17 @@ function flowParseRequest(){
   return;
  }
  easyFlow.request=raw;
- var normalized=raw.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+ var normalized=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
  var items=[];
  if(/led|den/.test(normalized))items.push("Có yêu cầu liên quan đến đèn LED.");
  if(/nut|button|cong tac/.test(normalized))items.push("Có yêu cầu liên quan đến nút nhấn hoặc công tắc.");
  if(/nhap nhay|chop tat|blink/.test(normalized))items.push("Có hành vi nhấp nháy / bật-tắt lặp lại.");
  if(/bat|sang|high/.test(normalized))items.push("Có đề cập đến trạng thái bật hoặc mức HIGH.");
  if(/tat|low/.test(normalized))items.push("Có đề cập đến trạng thái tắt hoặc mức LOW.");
- var pinMatches=raw.match(/P\\s*[0-3]\\s*[.\\^]\\s*[0-7]/ig)||[];
+ var pinMatches=raw.match(/P\s*[0-3]\s*[.\^]\s*[0-7]/ig)||[];
  if(pinMatches.length)items.push("Chân được người dùng nêu: "+pinMatches.join(", ")+".");
  el("analysisOriginal").textContent=raw;
- el("analysisUnderstanding").textContent=items.length?items.join("\\n"):"Chưa nhận diện được chức năng cụ thể từ các quy tắc hiện có. Cần bổ sung mô tả rõ hơn trước khi chuyển bước.";
+ el("analysisUnderstanding").textContent=items.length?items.join("\n"):"Chưa nhận diện được chức năng cụ thể từ các quy tắc hiện có. Cần bổ sung mô tả rõ hơn trước khi chuyển bước.";
  el("analysisNotice").textContent="Lưu ý: đây là phân tích thử nghiệm bằng quy tắc nhận diện cục bộ, chưa kết nối mô hình AI. Hệ thống không tự suy đoán MCU, linh kiện hoặc chân kết nối.";
  box.hidden=false;
  var supported=items.length>0 && (/led|den/.test(normalized)||/nut|button/.test(normalized));
