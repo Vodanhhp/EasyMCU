@@ -89,7 +89,7 @@
 .proteus-drawing-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .proteus-drawing-toolbar select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
 .proteus-canvas{height:min(72vh,760px);min-height:420px;overflow:auto;border:1px solid #d7e1e8;border-radius:9px;background-color:#fbfcfd;background-image:linear-gradient(#e8eef3 1px,transparent 1px),linear-gradient(90deg,#e8eef3 1px,transparent 1px);background-size:20px 20px}
-.proteus-canvas svg{display:block;width:100%;height:100%;min-width:720px}
+.proteus-canvas svg{display:block;width:100%;height:100%;min-width:720px}.proteus-native-preview{display:block;width:100%;height:100%;min-width:0;object-fit:contain;background:#fff}.proteus-native-preview-note{padding:8px 12px;background:#edf7f2;border-top:1px solid #cfe7dc;color:#28634d;font-size:12px}
 .proteus-wire{fill:none;stroke:#2476b8;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .proteus-bus{stroke:#a16b24;stroke-width:4;stroke-dasharray:8 5}
 .proteus-junction{fill:#2476b8;stroke:#fff;stroke-width:12}
@@ -210,7 +210,7 @@
    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Sơ đồ mạch được dựng từ tệp Proteus</h3><span class="muted" style="font-size:12px">Dựng lại đường nối và chân linh kiện từ dữ liệu Proteus</span></div>
    <div class="proteus-drawing-toolbar"><label for="proteusSheet"><b>Trang sơ đồ:</b></label><select id="proteusSheet" aria-label="Chọn trang sơ đồ"></select><span id="proteusSelectedPart" class="muted">Chọn một linh kiện trên sơ đồ để xem thông tin.</span></div>
    <div id="proteusCanvas" class="proteus-canvas" role="img" aria-label="Sơ đồ nguyên lý Proteus được dựng lại"></div>
-   <div class="proteus-render-note">Sơ đồ sử dụng tọa độ dây và tọa độ chân lấy từ project Proteus; hình ký hiệu được dựng lại theo loại linh kiện. Chọn linh kiện để xem thông tin chi tiết.</div>
+   <div id="proteusRenderNote" class="proteus-render-note">Ưu tiên ảnh sơ đồ nguyên bản nếu project có PREVIEW/ROOT.SVG.</div><div class="proteus-render-note hidden">Sơ đồ sử dụng tọa độ dây và tọa độ chân lấy từ project Proteus; hình ký hiệu được dựng lại theo loại linh kiện. Chọn linh kiện để xem thông tin chi tiết.</div>
   </div>
   <div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Linh kiện nhận diện được</h3><button class="btn" id="proteusExport">Tải báo cáo JSON</button></div><div class="tablewrap" style="margin-top:12px"><table class="table"><thead><tr><th>Tham chiếu</th><th>Giá trị / mã</th><th>Device</th><th>Package</th><th>Số chân</th><th>Chân và trạng thái kết nối</th></tr></thead><tbody id="proteusComponents"></tbody></table></div></div>
   <div class="panel" style="margin-bottom:14px"><h3>3. Các đường kết nối (Netlist)</h3><div class="tablewrap"><table class="table"><thead><tr><th>Tên Net</th><th>Các chân được nối chung</th><th>Terminal / nhãn</th></tr></thead><tbody id="proteusNets"></tbody></table></div></div>
@@ -908,7 +908,7 @@ el("circuitModal").addEventListener("click",function(e){if(e.target===el("circui
 document.addEventListener("keydown",function(e){if(e.key==="Escape")circuitClose()});
 
 /* EasyMCU Proteus Reader UI - local processing agent */
-var proteusLastReport=null;
+var proteusLastReport=null;\nvar proteusPreviewUrl=null;
 function proteusSetStatus(message,kind){var x=document.getElementById("proteusStatus");if(x){x.textContent=message;x.className="statusline "+(kind||"")}}
 function proteusBadge(state,label){var x=document.getElementById("proteusAgentBadge");if(!x)return;x.textContent=label;x.className=state}
 async function proteusCheckAgent(){try{var r=await fetch("http://127.0.0.1:8765/api/health",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);var j=await r.json();if(!j.ok)throw new Error("Bộ đọc chưa sẵn sàng");proteusBadge("ok","Bộ đọc đã kết nối");proteusSetStatus("Đã kết nối bộ đọc Proteus trên máy tính. Bạn có thể chọn tệp .pdsprj.","ok");return true}catch(e){proteusBadge("error","Chưa kết nối bộ đọc");proteusSetStatus("Chưa kết nối được bộ đọc cục bộ. Hãy chạy tools/proteus-agent/start-proteus-agent.bat trên máy tính rồi tải lại trang. Chi tiết: "+e.message,"error");return false}}
@@ -917,6 +917,19 @@ function proteusCell(v){return escHTML(v==null?"":v)}
 var proteusSelectedRef=null;
 function proteusDrawSheet(sheetIndex){
  var r=proteusLastReport&&proteusLastReport.result;if(!r)return;
+ var canvas=document.getElementById("proteusCanvas");
+ var rootSheet=(r.sheets&&r.sheets.length)?r.sheets[0].index:0;
+ if(r.previewSvg && sheetIndex===rootSheet){
+  if(proteusPreviewUrl)URL.revokeObjectURL(proteusPreviewUrl);
+  proteusPreviewUrl=URL.createObjectURL(new Blob([r.previewSvg],{type:"image/svg+xml;charset=utf-8"}));
+  var original=document.createElement("img");original.className="proteus-native-preview";original.alt="Sơ đồ nguyên bản được Proteus xuất từ project";original.src=proteusPreviewUrl;
+  canvas.replaceChildren(original);
+  document.getElementById("proteusRenderNote").textContent="Đang hiển thị PREVIEW/ROOT.SVG do Proteus tạo và lưu trong project — giữ nguyên ký hiệu, bố cục và đường nối gốc. Đây không phải hình vẽ ước lượng của EasyMCU.";
+  return;
+ }
+ if(!r.previewSvg && sheetIndex===rootSheet){
+  document.getElementById("proteusRenderNote").textContent="Project không có PREVIEW/ROOT.SVG. Hình bên dưới chỉ là bản dựng kỹ thuật từ tọa độ và kết nối; chưa thể coi là bản sao nguyên bản Proteus.";
+ }
  var wires=(r.wires||[]).filter(function(w){return w.sheet===sheetIndex&&w.points&&w.points.length>1}),parts=(r.components||[]).filter(function(c){return c.sheet===sheetIndex}),terms=(r.terminals||[]).filter(function(t){return t.sheet===sheetIndex}),joints=(r.junctions||[]).filter(function(j){return j.sheet===sheetIndex});
  var xs=[],ys=[];
  wires.forEach(function(w){w.points.forEach(function(p){xs.push(Number(p.x));ys.push(Number(p.y))})});
@@ -977,6 +990,7 @@ function proteusSetupDrawing(result){
  select.innerHTML=sheets.map(function(s){return '<option value="'+s.index+'">'+proteusCell(s.name||("Sheet "+(s.index+1)))+'</option>'}).join("");
  if(!sheets.length)select.innerHTML='<option value="0">Sheet 1</option>';
  var best=sheets.length?sheets[0].index:0,bestScore=-1;
+ if(result.previewSvg && sheets.length) best=sheets[0].index;
  sheets.forEach(function(s){var count=(result.components||[]).filter(function(c){return c.sheet===s.index}).length,wireCount=(result.wires||[]).filter(function(w){return w.sheet===s.index}).length,score=count*1000+wireCount;if(score>bestScore){bestScore=score;best=s.index}});
  select.value=String(best);
  select.onchange=function(){proteusSelectedRef=null;proteusDrawSheet(Number(select.value))};
