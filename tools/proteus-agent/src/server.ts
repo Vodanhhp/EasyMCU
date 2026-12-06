@@ -60,7 +60,13 @@ function analyze(base64: string) {
       terminals: model.terminals.length, junctions: model.junctions.length,
       nets: netlist.nets.length, unconnectedPins: netlist.unconnected.length
     },
-    components, nets: netlist.nets, unconnected: netlist.unconnected,
+    components,
+    // Giữ nguyên tọa độ hình học đọc từ ROOT.DSN để trình duyệt dựng lại sơ đồ.
+    sheets: model.sections.map(s => ({ index: s.index, name: s.name ?? `Sheet ${s.index + 1}` })),
+    wires: model.wires.map(w => ({ sheet: w.sheet, offset: w.offset, bus: w.bus, label: w.label?.text ?? null, points: w.points })),
+    junctions: model.junctions.map(j => ({ sheet: j.sheet, x: j.x, y: j.y })),
+    terminals: model.terminals.map(t => ({ sheet: t.sheet, kind: t.kind, label: t.label.text, x: t.x, y: t.y, rotation: t.rotation })),
+    nets: netlist.nets, unconnected: netlist.unconnected,
     warnings: [...new Set([...model.warnings, ...netlist.warnings])],
     notes: [
       "Kết nối được dựng từ các tham chiếu dây trong dữ liệu Proteus và bảng chân ROOT.CDB.",
