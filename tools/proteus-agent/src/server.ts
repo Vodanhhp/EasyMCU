@@ -1,0 +1,100 @@
+import { createServer } from "node:http";
+import { unzipSync } from "fflate";
+import { parseDsn, type DsnComponent } from "./format/dsn.js";
+import { cdbPart, cdbPins } from "./format/cdb.js";
+import { buildNetlist, componentLabel } from "./format/netlist.js";
+
+const PORT = Number(process.env.PORT || 8765);
+const MAX_BODY = 32 * 1024 * 1024;
+
+function send(res: import("node:http").ServerResponse, status: number, body: unknown) {
+  res.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Cache-Control": "no-store"
+  });
+  res.end(JSON.stringify(body));
+}
+
+function analyze(base64: string) {
+  const file = Buffer.from(base64, "base64");
+  if (file.length < 4 || file[0] !== 0x50 || file[1] !== 0x4b)
+    throw new Error("Tệp không có cấu trúc project Proteus 8 hợp lệ (không nhận diện được chữ ký ZIP).");
+
+  const entries = unzipSync(new Uint8Array(file.buffer, file.byteOffset, file.byteLength));
+  const names = Object.keys(entries);
+  const find = (name: string) => {
+    const key = names.find(n => n.toUpperCase() === name.toUpperCase());
+    return key ? Buffer.from(entries[key]) : null;
+  };
+  const dsn = find("ROOT.DSN");
+  const cdb = find("ROOT.CDB");
+  if (!dsn) throw new Error("Không tìm thấy ROOT.DSN trong project.");
+  const magic = dsn.subarray(0, 19).toString("latin1");
+  if (!magic.startsWith("ISIS SCHEMATIC FILE"))
+    throw new Error("ROOT.DSN không có chữ ký ISIS SCHEMATIC FILE; phiên bản này chưa được bộ đọc hỗ trợ.");
+
+  const model = parseDsn(dsn);
+  const pinResolver = (c: DsnComponent) =>
+    cdb ? cdbPins(cdb, c.objectIndex, c.ref ?? "", c.pinRefs.length) : null;
+  const components = model.components.map(c => {
+    const ref = componentLabel(c);
+    const pins = pinResolver(c);
+    const part = cdb && c.ref && c.value !== null ? cdbPart(cdb, c.ref, c.value, c.device) : null;
+    return {
+      ref, value: c.value, device: c.device, package: c.properties.PACKAGE ?? part?.package ?? null,
+      x: c.x, y: c.y, rotation: c.rotation, sheet: c.sheet, pinCount: c.pinRefs.length,
+      properties: c.properties,
+      pins: (pins ?? []).map((p, index) => ({ index: index + 1, name: p.name, number: p.number,
+        connected: Boolean(c.pinRefs[index]) }))
+    };
+  });
+  const netlist = buildNetlist(model, pinResolver);
+  return {
+    format: "Proteus 8 project",
+    archiveEntries: names.map(name => ({ name, size: entries[name].length })),
+    summary: {
+      sheets: model.sections.length, components: components.length, wires: model.wires.length,
+      terminals: model.terminals.length, junctions: model.junctions.length,
+      nets: netlist.nets.length, unconnectedPins: netlist.unconnected.length
+    },
+    components, nets: netlist.nets, unconnected: netlist.unconnected,
+    warnings: [...new Set([...model.warnings, ...netlist.warnings])],
+    notes: [
+      "Kết nối được dựng từ các tham chiếu dây trong dữ liệu Proteus và bảng chân ROOT.CDB.",
+      "Chân nguồn ẩn có thể được ghép theo tên nguồn (VCC/GND...).",
+      "Bus wire được thống kê nhưng chưa bung thành từng net tín hiệu."
+    ]
+  };
+}
+
+const server = createServer(async (req, res) => {
+  if (req.method === "OPTIONS") { send(res, 204, {}); return; }
+  if (req.method === "GET" && req.url === "/api/health") {
+    send(res, 200, { ok: true, service: "EasyMCU Proteus Reader", version: "0.1.0" }); return;
+  }
+  if (req.method === "POST" && req.url === "/api/proteus/analyze") {
+    try {
+      let raw = "";
+      for await (const chunk of req) {
+        raw += chunk.toString();
+        if (raw.length > MAX_BODY) throw new Error("Tệp vượt giới hạn 24 MB của bản thử nghiệm.");
+      }
+      const payload = JSON.parse(raw) as { fileName?: string; data?: string };
+      if (!payload.data) throw new Error("Thiếu dữ liệu tệp Proteus.");
+      const result = analyze(payload.data);
+      send(res, 200, { ok: true, fileName: payload.fileName ?? "project.pdsprj", result });
+    } catch (error) {
+      send(res, 400, { ok: false, error: error instanceof Error ? error.message : String(error) });
+    }
+    return;
+  }
+  send(res, 404, { ok: false, error: "Not found" });
+});
+
+server.listen(PORT, "127.0.0.1", () => {
+  console.log(`EasyMCU Proteus Reader đang chạy tại http://127.0.0.1:${PORT}`);
+  console.log("Giữ cửa sổ này mở khi dùng chức năng Đọc sơ đồ Proteus.");
+});
