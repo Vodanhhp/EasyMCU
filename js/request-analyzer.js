@@ -76,6 +76,7 @@
       interpretations.push("Đề xuất cách hiểu: mỗi thời điểm chỉ có một LED sáng. Đây là giả định chức năng, cần người dùng xác nhận.");
       unknowns.push("Chưa xác định thứ tự LED vật lý từ trái sang phải tương ứng với các chân MCU.");
       unknowns.push("Chưa xác định có lặp lại LED ở hai đầu khi đổi hướng hay không.");
+      if (!explicitRepeat) unknowns.push("Chưa rõ chu trình có lặp liên tục sau khi quay về đầu hay chỉ chạy một lượt.");
       unknowns.push("Chưa xác định LED tác động mức HIGH hay LOW.");
       if (delay === null) unknowns.push("Chưa xác định thời gian chuyển từ LED này sang LED tiếp theo.");
     } else if (isLed && blink) {
@@ -120,7 +121,7 @@
         mode: kind === "led_ping_pong" ? "ping_pong" : kind === "led_blink" ? "blink" : null,
         led_count: count,
         one_led_at_a_time: kind === "led_ping_pong" ? null : null,
-        direction: pingpong ? "left_to_right_then_reverse" : null,
+        direction: pingpong ? (hasAny(text, DEFAULT_VOCAB.left) ? "left_to_right_then_reverse" : hasAny(text, DEFAULT_VOCAB.right) ? "right_to_left_then_reverse" : null) : null,
         delay_ms: delay,
         repeat: explicitRepeat ? true : (pingpong || blink ? null : null)
       },
