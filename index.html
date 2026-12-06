@@ -23,7 +23,7 @@
 .wiring-pin{border:1px solid #d9e3eb;background:#fff;border-radius:4px;padding:3px 5px;font:10px Consolas,monospace;display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0}
 .wiring-pin b{color:#176b9e}.wiring-pin small{color:#8293a1}
 .wiring-pin.used{background:#d9f4ed;border-color:#22a895;box-shadow:inset 0 0 0 1px #22a895}
-.wiring-chip-core{background:linear-gradient(90deg,#172d3c,#29475a,#172d3c);color:#fff;border:2px solid #0c1c28;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;letter-spacing:.5px;padding:8px;position:relative}
+.wiring-chip-core{background:linear-gradient(90deg,#172d3c,#29475a,#172d3c);color:#fff;border:2px solid #0c1c28;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;letter-spacing:.5px;padding:8px;position:relative}.wiring-chip-core{grid-row:1 / span 20;min-height:100%;font-size:13px}.wiring-pin.selected{outline:2px solid #176b9e;outline-offset:1px}
 .wiring-chip-core:before{content:"";position:absolute;top:0;width:34px;height:12px;border:2px solid #b8cbd9;border-top:0;border-radius:0 0 18px 18px}
 .wiring-detail{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}
 .wiring-detail h3{margin:0 0 8px;font-size:14px}.wiring-detail p{font-size:13px;color:#536a7c;margin:7px 0}
@@ -32,6 +32,9 @@
 .wiring-photo img{max-width:100%;max-height:430px;object-fit:contain}
 .wiring-photo.show{display:block}.wiring-chip-wrap.hide{display:none}
 @media(max-width:700px){.wiring-fab{right:12px;bottom:12px;padding:10px 13px}.wiring-modal{padding:7px}.wiring-dialog{max-height:96vh}.wiring-grid{grid-template-columns:1fr}.wiring-chip{grid-template-columns:minmax(80px,1fr) 76px minmax(80px,1fr)}.wiring-side{grid-template-rows:repeat(20,minmax(20px,auto))}.wiring-pin{font-size:9px;padding:2px}.wiring-body{padding:10px}}
+
+.layer2-understood{border-left:4px solid #239b78;background:#eff9f5;border-radius:8px;padding:13px 15px;margin-bottom:14px}.layer2-understood p{margin:7px 0 0;color:#425b68;font-size:14px}
+.layer2-config{border:1px solid var(--line);border-radius:10px;padding:14px}.layer2-config h3{margin:0 0 10px;font-size:15px}.io-pin-row,.layer2-config-row label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}.io-pin-row select,.layer2-config-row select{min-width:120px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.layer2-config-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layer2-hint{font-size:12px;color:#637b8a;background:#f4f8fa;padding:9px 11px;border-radius:7px;margin:10px 0 0}.wiring-datasheet-label{font-size:12px;color:#536a7c;background:#f1f6f9;padding:7px 10px;border-radius:7px}
 </style></head><body>
 <header class="top"><div class="brand"><span class="logo">E</span><span>EasyMCU<small>BUILD · LEARN · CONTROL</small></span></div><nav class="nav"><button class="active" data-page="home">Tổng quan</button><button data-page="builder">Thiết kế</button><button data-page="library">Thư viện IC</button><button data-page="manager">Quản lý dữ liệu</button></nav><span class="version">8051 · Prototype 0.1</span><button class="mobile" id="mobile">☰</button></header>
 <div class="layout"><aside id="sidebar"><div class="label">KHÔNG GIAN LÀM VIỆC</div><nav class="side"><button class="active" data-page="home">⌂　Tổng quan</button><button data-page="builder">▦　Thiết kế chương trình</button><button data-page="library">▤　Thư viện IC</button><button data-page="manager">⚙　Quản lý dữ liệu MCU</button><button data-page="pins">⌘　Sơ đồ chân</button><div class="label" style="margin-top:18px">TÀI LIỆU</div><button data-page="guide">ⓘ　Hướng dẫn sử dụng</button></nav><div class="note"><b>EasyMCU đang phát triển</b><p>Phiên bản đầu tập trung vào họ vi điều khiển 8051. Kho dữ liệu sẽ được chuẩn hóa và mở rộng.</p></div></aside>
@@ -108,11 +111,11 @@
  <div class="wiring-dialog">
   <div class="wiring-head"><div><h2 id="wiringTitle">Sơ đồ đấu nối tham khảo</h2><small class="muted">Có thể mở từ bất kỳ lớp nào trong EasyMCU</small></div><button class="btn" id="closeWiring" aria-label="Đóng">✕</button></div>
   <div class="wiring-body">
-   <div class="wiring-tools"><label for="wiringMcu">Vi điều khiển</label><select id="wiringMcu"><option>AT89S52</option><option>AT89S51</option><option>AT89C51</option></select><button type="button" class="active" data-wiring-view="datasheet">Sơ đồ datasheet</button><button type="button" data-wiring-view="real">Hình ảnh thực tế</button></div>
+   <div class="wiring-tools"><label for="wiringMcu">Vi điều khiển</label><select id="wiringMcu"><option>AT89S52</option><option>AT89S51</option><option>AT89C51</option></select><span class="wiring-datasheet-label">Sơ đồ chân kiểu datasheet · DIP-40</span></div>
    <div class="wiring-grid">
     <div>
      <div class="wiring-chip-wrap" id="wiringChipWrap"><div class="wiring-chip"><div class="wiring-side" id="wiringLeft"></div><div class="wiring-chip-core" id="wiringChipName">AT89S52<br>DIP-40</div><div class="wiring-side" id="wiringRight"></div></div><div class="pin-legend"><span><i></i> Chân đang được sử dụng trong chương trình</span><span>Nhìn từ trên xuống · khuyết IC ở phía trên</span></div></div>
-     <div class="wiring-photo" id="wiringPhoto"><img id="wiringPhotoImg" alt="Hình ảnh thực tế vi điều khiển"><p class="muted" id="wiringPhotoNote"></p></div>
+     
     </div>
     <div class="wiring-detail"><h3>Thông tin chân được chọn</h3><div id="wiringPinDetail" class="muted">Chọn một chân trên sơ đồ để xem chức năng.</div><div class="wiring-reminder"><b>Nhắc nhỏ:</b> kiểm tra nguồn VCC/GND, RESET và kết nối thạch anh theo đúng datasheet của MCU và mạch thực tế. Với AT89S52 dùng bộ nhớ chương trình trong chip, chân EA/VPP cần được nối mức phù hợp.</div></div>
    </div>
@@ -312,6 +315,17 @@ function flowParseRequest(){
  var raw=el("naturalRequest").value.trim();
  if(!raw){el("layer4Status").textContent="";el("layer2Status").textContent="Bạn hãy mô tả yêu cầu trước.";el("layer2Status").className="layer-status error";return}
  easyFlow.request=raw;
+ if(/nut\s*(?:on|bat)/i.test(raw)&&/nut\s*(?:off|tat)/i.test(raw)&&/led/i.test(raw)){
+  easyFlow.mode="button-led";
+  easyFlow.io={onPin:"P1^0",offPin:"P1^1",ledPin:"P2^0",buttonActive:"low",ledActive:"high",offPriority:true};
+  easyFlow.steps=[];
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=false;
+  flowRenderLayer2();flowSetLayer(2);
+  el("layer2Status").textContent="Đã nhận diện 2 nút nhấn và 1 LED. Hãy xem gợi ý chân và cách đấu nối; bạn có thể thay đổi trước khi tiếp tục.";
+  el("layer2Status").className="layer-status ok";
+  return;
+ }
+ easyFlow.mode="simple";
  var pinMatch=raw.match(/P\s*([0-3])\s*[.\^]\s*([0-7])/i);
  var pin=pinMatch?"P"+pinMatch[1]+"^"+pinMatch[2]:"P1^0";
  var sec=raw.match(/(?:mỗi|chu kỳ|chu ki)\s*(\d+(?:[.,]\d+)?)\s*(giây|giay|s|ms|mili giây)?/i);
@@ -332,6 +346,16 @@ function flowParseRequest(){
 }
 function flowRenderLayer2(){
  var host=el("normalizedActions");
+ if(easyFlow.mode==="button-led"){
+  var io=easyFlow.io;
+  var pinOptions=["P1^0","P1^1","P1^2","P1^3","P1^4","P1^5","P1^6","P1^7","P2^0","P2^1","P2^2","P2^3","P2^4","P2^5","P2^6","P2^7","P3^0","P3^1","P3^2","P3^3","P3^4","P3^5","P3^6","P3^7"];
+  function pinSelect(key,label){return '<label class="io-pin-row"><span>'+label+'</span><select data-io-pin="'+key+'">'+pinOptions.map(function(p){return '<option value="'+p+'" '+(io[key]===p?'selected':'')+'>'+p.replace("^",".")+'</option>'}).join("")+'</select></label>'}
+  host.innerHTML='<div class="layer2-understood"><b>EasyMCU đã hiểu bài tập</b><p>Hai nút nhấn điều khiển một LED đơn. Nút ON bật LED, nút OFF tắt LED. Không nhấn nút nào thì LED giữ nguyên trạng thái.</p><p>Nếu nhấn đồng thời cả hai nút, ưu tiên OFF.</p></div><div class="layer2-config"><h3>Gợi ý kết nối chân (có thể thay đổi)</h3>'+pinSelect("onPin","Nút ON")+pinSelect("offPin","Nút OFF")+pinSelect("ledPin","LED")+'<div class="layer2-config-row"><label>Nút nhấn<select id="ioButtonActive"><option value="low" '+(io.buttonActive==="low"?"selected":"")+'>Nhấn = LOW (kéo lên)</option><option value="high" '+(io.buttonActive==="high"?"selected":"")+'>Nhấn = HIGH (kéo xuống)</option></select></label><label>LED<select id="ioLedActive"><option value="high" '+(io.ledActive==="high"?"selected":"")+'>Sáng = HIGH</option><option value="low" '+(io.ledActive==="low"?"selected":"")+'>Sáng = LOW</option></select></label></div><p class="layer2-hint">Gợi ý ban đầu: ON=P1.0, OFF=P1.1, LED=P2.0. Kiểm tra sơ đồ đấu nối và điện trở hạn dòng cho LED.</p></div>';
+  host.querySelectorAll("[data-io-pin]").forEach(function(x){x.onchange=function(){easyFlow.io[x.dataset.ioPin]=x.value;easyFlow.layer3Ready=false}});
+  el("ioButtonActive").onchange=function(){io.buttonActive=this.value;easyFlow.layer3Ready=false};
+  el("ioLedActive").onchange=function(){io.ledActive=this.value;easyFlow.layer3Ready=false};
+  return;
+ }
  host.innerHTML=easyFlow.steps.map(function(s,i){
   return '<div class="layer-action"><span class="index">'+(i+1)+'</span><div class="action-label">'+escHTML(flowText(s))+'</div><select data-flow-kind="'+i+'" aria-label="Loại hành động"><option value="high" '+(s.kind==="high"?"selected":"")+'>Mức HIGH</option><option value="low" '+(s.kind==="low"?"selected":"")+'>Mức LOW</option><option value="delay" '+(s.kind==="delay"?"selected":"")+'>Chờ</option></select><input data-flow-ms="'+i+'" type="number" min="1" value="'+(s.kind==="delay"?s.ms:"")+'" placeholder="ms" aria-label="Thời gian ms"><button class="remove" data-flow-remove="'+i+'" title="Xóa hành động">×</button></div>';
  }).join("");
@@ -340,6 +364,14 @@ function flowRenderLayer2(){
  host.querySelectorAll("[data-flow-remove]").forEach(function(x){x.onclick=function(){easyFlow.steps.splice(Number(x.dataset.flowRemove),1);easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
 }
 function flowSyncFromLayer2(){
+ if(easyFlow.mode==="button-led"){
+  var io=easyFlow.io;
+  if(io.onPin===io.offPin||io.onPin===io.ledPin||io.offPin===io.ledPin){el("layer2Status").textContent="Mỗi chức năng cần một chân riêng. Hãy chọn ba chân khác nhau.";el("layer2Status").className="layer-status error";return}
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=true;
+  easyFlow.mcu=el("mcu").value;easyFlow.clock=el("clock").value||"11.0592";
+  el("layerMcu").value=easyFlow.mcu;el("layerClock").value=easyFlow.clock;
+  flowRenderLayer3();flowSetLayer(3);return;
+ }
  if(!easyFlow.steps.length){el("layer2Status").textContent="Cần ít nhất một hành động.";el("layer2Status").className="layer-status error";return}
  var rows=Array.from(el("normalizedActions").querySelectorAll(".layer-action"));
  rows.forEach(function(row,i){var kind=row.querySelector("[data-flow-kind]").value,ms=row.querySelector("[data-flow-ms]").value;easyFlow.steps[i].kind=kind;if(kind==="delay")easyFlow.steps[i].ms=Math.max(1,Number(ms)||1)});
@@ -349,6 +381,18 @@ function flowSyncFromLayer2(){
  flowRenderLayer3();flowSetLayer(3);
 }
 function flowRenderLayer3(){
+ if(easyFlow.mode==="button-led"){
+  var io=easyFlow.io;
+  el("layer3Summary").textContent="MCU "+easyFlow.mcu+" · Thạch anh "+easyFlow.clock+" MHz · Hai nút nhấn và một LED · OFF ưu tiên";
+  el("layer3Structure").innerHTML=[
+   '<div class="structure-row"><b>01</b><span>Vi điều khiển</span><code>'+escHTML(easyFlow.mcu)+'</code><small>MCU</small></div>',
+   '<div class="structure-row"><b>02</b><span>Nút ON</span><code>'+io.onPin.replace("^","_")+'</code><small>Đầu vào · nhấn '+io.buttonActive.toUpperCase()+'</small></div>',
+   '<div class="structure-row"><b>03</b><span>Nút OFF</span><code>'+io.offPin.replace("^","_")+'</code><small>Đầu vào · nhấn '+io.buttonActive.toUpperCase()+'</small></div>',
+   '<div class="structure-row"><b>04</b><span>LED đơn</span><code>'+io.ledPin.replace("^","_")+'</code><small>Đầu ra · sáng '+io.ledActive.toUpperCase()+'</small></div>',
+   '<div class="structure-row"><b>05</b><span>Vòng lặp kiểm tra</span><code>while(1)</code><small>OFF ưu tiên; không nhấn thì giữ trạng thái</small></div>'
+  ].join("");
+  return;
+ }
  var pinsUsed=Array.from(new Set(easyFlow.steps.filter(function(s){return s.kind!=="delay"}).map(function(s){return s.pin})));
  var summary="MCU "+easyFlow.mcu+" · Thạch anh "+easyFlow.clock+" MHz · "+(easyFlow.loop==="forever"?"Vòng lặp vô hạn":"Chạy một lần");
  el("layer3Summary").textContent=summary;
@@ -385,6 +429,29 @@ function flowBuildCode(){
   "void main(void)",
   "{"
  ];
+ if(easyFlow.mode==="button-led"){
+  var io=easyFlow.io,pressed=io.buttonActive==="low"?"0":"1",ledOn=io.ledActive==="high"?"1":"0",ledOff=io.ledActive==="high"?"0":"1";
+  out.push("    /* Khai bao chan nut nhan va LED theo cau hinh lop 2 */",
+   "    "+io.onPin.replace("^","_")+" = 1; /* Cho phep doc nut ON */",
+   "    "+io.offPin.replace("^","_")+" = 1; /* Cho phep doc nut OFF */",
+   "    "+io.ledPin.replace("^","_")+" = "+ledOff+"; /* Ban dau tat LED */",
+   "    while(1)",
+   "    {",
+   "        /* Uu tien nut OFF neu hai nut cung duoc nhan */",
+   "        if("+io.offPin.replace("^","_")+" == "+pressed+")",
+   "        {",
+   "            "+io.ledPin.replace("^","_")+" = "+ledOff+"; /* Tat LED */",
+   "        }",
+   "        else if("+io.onPin.replace("^","_")+" == "+pressed+")",
+   "        {",
+   "            "+io.ledPin.replace("^","_")+" = "+ledOn+"; /* Bat LED */",
+   "        }",
+   "        /* Khong nhan nut: khong thay doi trang thai LED */",
+   "    }",
+   "}",
+   "");
+  return out.join("\n");
+ }
  var body=easyFlow.steps.map(function(s,i){
   var noteText=flowText(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/\*\//g,"* /").replace(/[^\x20-\x7E]/g," ");
   var note="        // Buoc "+(i+1)+": "+noteText.replace(/\r?\n/g," ");
@@ -460,11 +527,6 @@ flowSetLayer(1);
 
 
 /* So do dau noi dung chung: hien thi tu moi lop, khong lam thay doi tien trinh */
-var wiringPhotos={
- "AT89S52":"https://www.satistronics.com/web/image/product.template/3525/image_1024?unique=3487516",
- "AT89S51":"https://synacorp.my/v3/5417-large_default/at89s51-24pu-8-bit-mcu-8051-family-at89s51-series-microcontrollers-8051-24-mhz-4-kb-40-pins-dip.jpg",
- "AT89C51":"https://www.flyrobo.in/image/cache/catalog/at89c51-microcontroller-ic-ics-integrated-circuits-chips-core-electronics/at89c51-microcontroller-ic-ics-integrated-circuits-chips-core-electronics1-1100x1100.jpg"
-};
 function wiringUsedPins(){
  var out=[];
  if(typeof easyFlow!=="undefined"&&easyFlow.steps)easyFlow.steps.forEach(function(step){if(step.pin)out.push(String(step.pin).replace("^","."))});
@@ -484,17 +546,11 @@ function wiringRender(){
  el("wiringLeft").replaceChildren.apply(el("wiringLeft"),left.map(function(p){return makePin(p,"left")}));
  el("wiringRight").replaceChildren.apply(el("wiringRight"),right.map(function(p){return makePin(p,"right")}));
 }
-function wiringSetView(view){
- document.querySelectorAll("[data-wiring-view]").forEach(function(b){b.classList.toggle("active",b.dataset.wiringView===view)});
- var photo=view==="real",model=el("wiringMcu").value;
- el("wiringChipWrap").classList.toggle("hide",photo);el("wiringPhoto").classList.toggle("show",photo);
- if(photo){el("wiringPhotoImg").src=wiringPhotos[model]||"";el("wiringPhotoNote").textContent="Ảnh tham khảo "+model+". Nếu ảnh không tải được, hãy chuyển sang sơ đồ datasheet."}
-}
-function wiringOpen(){el("wiringMcu").value=(el("mcu")&&el("mcu").value)||"AT89S52";wiringRender();wiringSetView("datasheet");el("wiringModal").classList.add("open")}
+function wiringOpen(){el("wiringMcu").value=(el("mcu")&&el("mcu").value)||"AT89S52";wiringRender();el("wiringModal").classList.add("open")}
 function wiringClose(){el("wiringModal").classList.remove("open")}
 el("openWiring").onclick=wiringOpen;el("closeWiring").onclick=wiringClose;
 el("wiringModal").addEventListener("click",function(e){if(e.target===el("wiringModal"))wiringClose()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")wiringClose()});
-el("wiringMcu").onchange=function(){if(el("mcu"))el("mcu").value=el("wiringMcu").value;if(el("pinmcu")){el("pinmcu").value=el("wiringMcu").value;renderPins()}if(typeof easyFlow!=="undefined")easyFlow.mcu=el("wiringMcu").value;wiringRender();wiringSetView("datasheet")};
-document.querySelectorAll("[data-wiring-view]").forEach(function(b){b.onclick=function(){wiringSetView(b.dataset.wiringView)}});
+el("wiringMcu").onchange=function(){if(el("mcu"))el("mcu").value=el("wiringMcu").value;if(el("pinmcu")){el("pinmcu").value=el("wiringMcu").value;renderPins()}if(typeof easyFlow!=="undefined")easyFlow.mcu=el("wiringMcu").value;wiringRender()};
+
 </script></body></html>
