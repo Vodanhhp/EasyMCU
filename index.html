@@ -510,6 +510,7 @@ function flowRenderLayer2(){
  host.querySelectorAll("[data-flow-kind]").forEach(function(x){x.onchange=function(){var s=easyFlow.steps[Number(x.dataset.flowKind)];s.kind=x.value;easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
  host.querySelectorAll("[data-flow-ms]").forEach(function(x){x.onchange=function(){var s=easyFlow.steps[Number(x.dataset.flowMs)];if(s.kind==="delay")s.ms=Math.max(1,Number(x.value)||1);easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
  host.querySelectorAll("[data-flow-remove]").forEach(function(x){x.onclick=function(){easyFlow.steps.splice(Number(x.dataset.flowRemove),1);easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)}});
+ flowRenderLiveSchematic();
 }
 function flowSyncFromLayer2(){
  if(easyFlow.mode==="button-led"){
