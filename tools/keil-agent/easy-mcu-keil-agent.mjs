@@ -84,7 +84,7 @@ const server = http.createServer(async (req,res) => {
     const code = String(body.code || "");
     const mcu = String(body.mcu || "");
     if (!["AT89S52","AT89S51","AT89C51"].includes(mcu)) return send(res,400,{ok:false,error:"Vi dieu khien chua duoc ho tro."},ALLOWED_ORIGIN);
-    if (!code || code.length > 120_000 || !/\\bvoid\\s+main\\s*\\(/.test(code)) return send(res,400,{ok:false,error:"Ma C khong hop le hoac thieu ham main()."},ALLOWED_ORIGIN);
+    if (!code || code.length > 120_000 || !/\bvoid\s+main\s*\(/.test(code)) return send(res,400,{ok:false,error:"Ma C khong hop le hoac thieu ham main()."},ALLOWED_ORIGIN);
 
     const compiler = path.join(ROOT,"C51.EXE");
     const linker = path.join(ROOT,"BL51.EXE");
