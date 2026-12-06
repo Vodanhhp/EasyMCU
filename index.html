@@ -658,7 +658,7 @@ function flowDownloadHex(){
  a.href=URL.createObjectURL(blob);a.download=(el("prog").value||"EasyMCU_Project")+".hex";a.click();URL.revokeObjectURL(a.href);
 }
 function flowRenderLayer4(){el("layer4Code").textContent=flowBuildCode()}
-function flowParseRequest(){
+async function flowParseRequest(){
  var raw=el("naturalRequest").value.trim();
  var box=el("requestAnalysis");
  if(!raw){
@@ -674,6 +674,7 @@ function flowParseRequest(){
   return;
  }
  easyFlow.request=raw;
+ await window.EasyMCURequestAnalyzer.ready;
  easyFlow.analysis=window.EasyMCURequestAnalyzer.analyze(raw);
  var a=easyFlow.analysis;
  el("analysisOriginal").textContent=raw;
