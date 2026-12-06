@@ -37,7 +37,7 @@ public static class EasyMcuWin32 {
 }
 "@
 
-if (-not (Test-Path -LiteralPath $ProjectPath)) { throw "Không tìm thấy project tạm: $ProjectPath" }
+if (-not (Test-Path -LiteralPath $ProjectPath)) { throw "Temporary Proteus project file was not found: $ProjectPath" }
 
 $candidates = @(
   (Join-Path $env:ProgramFiles "Labcenter Electronics\Proteus 8 Professional\BIN\PDS.EXE"),
@@ -54,7 +54,7 @@ if (-not $pds) {
     }
   }
 }
-if (-not $pds) { throw "Không tìm thấy PDS.EXE. Cần cài Proteus 8/9 trên máy này." }
+if (-not $pds) { throw "PDS.EXE was not found. Install Proteus 8 or 9 on this computer." }
 
 $proc = $null
 $main = [IntPtr]::Zero
@@ -64,7 +64,7 @@ try {
   $stem = [IO.Path]::GetFileNameWithoutExtension($ProjectPath)
   $proc = Start-Process -FilePath $pds -WorkingDirectory (Split-Path -Parent $pds) -ArgumentList ('"{0}"' -f $ProjectPath) -PassThru
   for ($i=0; $i -lt 180 -and $main -eq [IntPtr]::Zero; $i++) {
-    if ($proc.HasExited) { throw "Proteus đã thoát khi mở project (exit code $($proc.ExitCode))." }
+    if ($proc.HasExited) { throw "Proteus closed while opening the project (exit code $($proc.ExitCode))." }
     foreach ($h in [EasyMcuWin32]::TopWindows($proc.Id)) {
       $title = [EasyMcuWin32]::Text($h)
       $class = [EasyMcuWin32]::Class($h)
@@ -72,7 +72,7 @@ try {
     }
     if ($main -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 500 }
   }
-  if ($main -eq [IntPtr]::Zero) { throw "Không tìm thấy cửa sổ sơ đồ Proteus sau 90 giây. Kiểm tra hộp thoại đang chờ trong Proteus." }
+  if ($main -eq [IntPtr]::Zero) { throw "Could not find the Proteus schematic window after 90 seconds. Check for a dialog waiting for input." }
 
   # Proteus 8/9: File > Export Graphics > Export Bitmap (WM_COMMAND ID 22).
   [void][EasyMcuWin32]::PostMessage($main,0x0111,[IntPtr]22,[IntPtr]::Zero)
@@ -83,12 +83,12 @@ try {
     }
     if ($dialog -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 250 }
   }
-  if ($dialog -eq [IntPtr]::Zero) { throw "Proteus không mở được hộp thoại Export Bitmap. Có thể project đang chờ xác nhận thư viện hoặc phiên bản không tương thích." }
+  if ($dialog -eq [IntPtr]::Zero) { throw "Proteus did not open the Export Bitmap dialog. A library confirmation or version mismatch may be blocking it." }
 
   $controls = @{}
   foreach ($h in [EasyMcuWin32]::Children($dialog)) { $controls[[EasyMcuWin32]::GetDlgCtrlID($h)] = $h }
   foreach ($id in @(514,1026,1539)) {
-    if (-not $controls.ContainsKey($id)) { throw "Hộp thoại Export Bitmap không có điều khiển cần thiết (ID $id)." }
+    if (-not $controls.ContainsKey($id)) { throw "The Export Bitmap dialog is missing required control ID $id." }
     if ([EasyMcuWin32]::SendMessage($controls[$id],0x00F0,[IntPtr]::Zero,[IntPtr]::Zero).ToInt64() -eq 0) {
       [void][EasyMcuWin32]::SendMessage($controls[$id],0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)
     }
@@ -96,8 +96,8 @@ try {
   if ($controls.ContainsKey(3584) -and [EasyMcuWin32]::SendMessage($controls[3584],0x00F0,[IntPtr]::Zero,[IntPtr]::Zero).ToInt64() -ne 0) {
     [void][EasyMcuWin32]::SendMessage($controls[3584],0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)
   }
-  $ok = [EasyMcuWin32]::Children($dialog) | Where-Object { [EasyMcuWin32]::Class($_) -eq "Button" -and (([EasyMcuWin32]::Text($_) -replace "&","") -eq "OK") } | Select-Object -First 1
-  if (-not $ok) { throw "Không tìm thấy nút OK trong hộp thoại Export Bitmap." }
+  $ok = [EasyMcuWin32]::Children($dialog) | Where-Object { [EasyMcuWin32]::Class($_) -eq "Button" -and (([EasyMcuWin32]::Text($_)).Replace([string][char]38, [string]::Empty).Trim() -eq "OK") } | Select-Object -First 1
+  if (-not $ok) { throw "Could not find the OK button in the Export Bitmap dialog." }
 
   if ([System.Windows.Forms.Clipboard]::ContainsImage()) { $oldClipboardImage=[System.Windows.Forms.Clipboard]::GetImage().Clone() }
   elseif ([System.Windows.Forms.Clipboard]::ContainsText()) { $oldClipboardText=[System.Windows.Forms.Clipboard]::GetText() }
@@ -109,7 +109,7 @@ try {
     Start-Sleep -Milliseconds 300
     try { $image = [System.Windows.Forms.Clipboard]::GetImage() } catch { $image = $null }
   }
-  if (-not $image) { throw "Proteus không đưa ảnh sơ đồ vào clipboard sau khi xuất." }
+  if (-not $image) { throw "Proteus did not copy the exported schematic image to the clipboard." }
   $stream = New-Object IO.MemoryStream
   $image.Save($stream,[System.Drawing.Imaging.ImageFormat]::Png)
   [Convert]::ToBase64String($stream.ToArray())
