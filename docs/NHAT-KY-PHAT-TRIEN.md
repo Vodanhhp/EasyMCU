@@ -61,3 +61,17 @@
 - Bộ phân tích đề bài hiện vẫn là bộ quy tắc cục bộ và chỉ nhận diện được một số mẫu đơn giản; chưa phải AI và chưa phải bộ phân tích ngôn ngữ tổng quát.
 - Thư viện linh kiện độc lập, cấu hình nhiều đối tượng linh kiện tùy ý và mô hình netlist tổng quát chưa hoàn thành.
 - Cần kiểm tra trực tiếp trên GitHub Pages, kiểm tra responsive, kiểm thử từng lựa chọn HIGH/LOW và xác minh sơ đồ với nguyên lý điện chuẩn trước khi coi là hoàn tất.
+
+## 2026-12-06 — Xây dựng bộ phân tích đề bài cục bộ
+
+### Đã thực hiện
+- Thêm `js/request-analyzer.js`: chuẩn hóa tiếng Việt và nhận diện ý định theo từ điển/quy tắc, không gọi API.
+- Thêm `data/request-vocabulary-vi.json` và bộ câu kiểm thử `tests/request-analyzer-cases.json`.
+- Tích hợp kết quả phân tích vào Cửa sổ 1, tách thông tin nêu rõ, diễn giải, nội dung cần xác nhận và cảnh báo.
+- Đề bài 8 LED chạy đảo chiều được nhận diện thành `led_ping_pong`; hiện chưa cho chuyển bước vì phần cấu hình phần cứng và sinh mã nhiều LED chưa hoàn thiện.
+- Ghi rõ giới hạn: đây là bộ nhận diện theo quy tắc, không phải AI và không hiểu mọi cách diễn đạt.
+
+### Chưa thực hiện
+- Chưa xây dựng giao diện quản trị từ điển.
+- Chưa triển khai cấu hình nhiều LED và ánh xạ thứ tự vật lý sang chân MCU.
+- Chưa có bộ chạy tự động các ca kiểm thử trên GitHub Actions.
