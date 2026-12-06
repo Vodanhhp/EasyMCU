@@ -35,7 +35,8 @@
 
 .layer2-understood{border-left:4px solid #239b78;background:#eff9f5;border-radius:8px;padding:13px 15px;margin-bottom:14px}.layer2-understood p{margin:7px 0 0;color:#425b68;font-size:14px}
 .layer2-config{border:1px solid var(--line);border-radius:10px;padding:14px}.layer2-config h3{margin:0 0 10px;font-size:15px}.io-pin-row,.layer2-config-row label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px}.io-pin-row select,.layer2-config-row select{min-width:120px;padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}.layer2-config-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.layer2-hint{font-size:12px;color:#637b8a;background:#f4f8fa;padding:9px 11px;border-radius:7px;margin:10px 0 0}.wiring-datasheet-label{font-size:12px;color:#536a7c;background:#f1f6f9;padding:7px 10px;border-radius:7px}
-.layer-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.layer-heading-row h2{margin:0}.circuit-open{white-space:nowrap;color:#176b9e;border-color:#b8d7e8;background:#f4faff}.circuit-modal{position:fixed;inset:0;z-index:50;background:#102a4380;display:none;align-items:center;justify-content:center;padding:14px}.circuit-modal.open{display:flex}.circuit-dialog{width:min(100%,1050px);max-height:94vh;overflow:auto;background:white;border-radius:14px}.circuit-head{position:sticky;top:0;z-index:2;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.circuit-head h2{font-size:18px;margin:0}.circuit-body{padding:14px 18px}.circuit-toolbar{font-weight:700;color:#35566b;margin-bottom:10px}.circuit-drawing{border:1px solid #dce6ed;border-radius:10px;background:#fbfdff;overflow:auto}.circuit-drawing svg{display:block;width:100%;min-width:650px;height:auto}.circuit-note{font-size:12px;color:#607487;background:#f2f7fa;padding:10px 12px;border-radius:8px;margin:10px 0 0}@media(max-width:700px){.circuit-modal{padding:5px}.circuit-body{padding:9px}.circuit-head{padding:10px}}</style></head><body>
+.layer-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.layer-heading-row h2{margin:0}.circuit-open{white-space:nowrap;color:#176b9e;border-color:#b8d7e8;background:#f4faff}.circuit-modal{position:fixed;inset:0;z-index:50;background:#102a4380;display:none;align-items:center;justify-content:center;padding:14px}.circuit-modal.open{display:flex}.circuit-dialog{width:min(100%,1050px);max-height:94vh;overflow:auto;background:white;border-radius:14px}.circuit-head{position:sticky;top:0;z-index:2;background:white;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.circuit-head h2{font-size:18px;margin:0}.circuit-body{padding:14px 18px}.circuit-toolbar{font-weight:700;color:#35566b;margin-bottom:10px}.circuit-drawing{border:1px solid #dce6ed;border-radius:10px;background:#fbfdff;overflow:auto}.circuit-drawing svg{display:block;width:100%;min-width:650px;height:auto}
+.circuit-toolbar-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.circuit-zoom{display:flex;gap:5px}.circuit-zoom button{border:1px solid #cbd9e3;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;color:#29475a}.circuit-zoom button:hover{background:#edf7fc;border-color:#79b5d4}.circuit-drawing{background:#fff}.circuit-drawing svg{min-height:560px}@media(max-width:700px){.circuit-toolbar-row{align-items:flex-start;flex-direction:column}.circuit-drawing svg{min-height:500px}}.circuit-note{font-size:12px;color:#607487;background:#f2f7fa;padding:10px 12px;border-radius:8px;margin:10px 0 0}@media(max-width:700px){.circuit-modal{padding:5px}.circuit-body{padding:9px}.circuit-head{padding:10px}}</style></head><body>
 <header class="top"><div class="brand"><span class="logo">E</span><span>EasyMCU<small>BUILD · LEARN · CONTROL</small></span></div><nav class="nav"><button class="active" data-page="home">Tổng quan</button><button data-page="builder">Thiết kế</button><button data-page="library">Thư viện IC</button><button data-page="manager">Quản lý dữ liệu</button></nav><span class="version">8051 · Prototype 0.1</span><button class="mobile" id="mobile">☰</button></header>
 <div class="layout"><aside id="sidebar"><div class="label">KHÔNG GIAN LÀM VIỆC</div><nav class="side"><button class="active" data-page="home">⌂　Tổng quan</button><button data-page="builder">▦　Thiết kế chương trình</button><button data-page="library">▤　Thư viện IC</button><button data-page="manager">⚙　Quản lý dữ liệu MCU</button><button data-page="pins">⌘　Sơ đồ chân</button><div class="label" style="margin-top:18px">TÀI LIỆU</div><button data-page="guide">ⓘ　Hướng dẫn sử dụng</button></nav><div class="note"><b>EasyMCU đang phát triển</b><p>Phiên bản đầu tập trung vào họ vi điều khiển 8051. Kho dữ liệu sẽ được chuẩn hóa và mở rộng.</p></div></aside>
 <main>
@@ -515,19 +516,122 @@ flowSetLayer(1);
 /* So do dau noi dung chung: hien thi tu moi lop, khong lam thay doi tien trinh */
 function circuitRender(){
  var io=easyFlow.io,mcu=easyFlow.mcu||"AT89S52",clock=easyFlow.clock||"11.0592";
- var on=io?io.onPin.replace("^","."):"",off=io?io.offPin.replace("^","."):"",first=(easyFlow.steps||[]).find(function(x){return x.kind!=="delay"}),led=io?io.ledPin.replace("^","."):(first?first.pin.replace("^","."):"P1.0");
+ var first=(easyFlow.steps||[]).find(function(x){return x.kind!=="delay"});
+ var led=io?io.ledPin:(first?first.pin:"P1^0");
+ var on=io?io.onPin:null,off=io?io.offPin:null;
  var active=io?io.buttonActive:"low",ledActive=io?io.ledActive:"high";
- var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Sơ đồ nguyên lý mạch vi điều khiển"><g font-family="Arial,sans-serif" fill="#29475a">';
- svg+='<rect x="345" y="150" width="210" height="250" rx="12" fill="#19384d" stroke="#102a43" stroke-width="3"/><text x="450" y="225" text-anchor="middle" fill="white" font-size="23" font-weight="bold">'+mcu+'</text><text x="450" y="252" text-anchor="middle" fill="#c7dbe7" font-size="14">VI ĐIỀU KHIỂN 8051</text><text x="450" y="280" text-anchor="middle" fill="#a8d7ec" font-size="12">DIP-40 · PORT 1/2/3</text>';
- svg+='<path d="M430 150 V105 H450" stroke="#d18a27" stroke-width="3" fill="none"/><text x="460" y="109" font-size="13">+5V · VCC chân 40</text><path d="M470 400 V445 M450 445 H490 M456 453 H484 M462 461 H478" stroke="#526b7b" stroke-width="2" fill="none"/><text x="500" y="451" font-size="12">GND chân 20</text>';
- svg+='<rect x="335" y="22" width="230" height="62" rx="8" fill="#fff7e8" stroke="#e4c58d"/><text x="450" y="47" text-anchor="middle" font-size="13" font-weight="bold">THẠCH ANH '+clock+' MHz</text><text x="450" y="67" text-anchor="middle" font-size="11">XTAL1 chân 19 · XTAL2 chân 18</text><path d="M390 84 V120 H405 V150 M510 84 V120 H495 V150" stroke="#a78348" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
- svg+='<rect x="630" y="25" width="230" height="60" rx="8" fill="#f3f7fa" stroke="#cbd9e3"/><text x="745" y="49" text-anchor="middle" font-size="13" font-weight="bold">RESET · chân 9</text><text x="745" y="68" text-anchor="middle" font-size="11">Mạch RC / nút reset</text><path d="M630 55 H590 V175 H555" stroke="#8ba0ad" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
- function btn(x,y,name,pin){svg+='<rect x="'+x+'" y="'+y+'" width="175" height="90" rx="9" fill="white" stroke="#9fb4c2" stroke-width="1.5"/><text x="'+(x+87)+'" y="'+(y+21)+'" text-anchor="middle" font-size="14" font-weight="bold">'+name+'</text><circle cx="'+(x+87)+'" cy="'+(y+49)+'" r="10" fill="#eaf4fa" stroke="#176b9e" stroke-width="2"/><path d="M'+(x+87)+' '+(y+39)+' V'+(y+28)+' M'+(x+87)+' '+(y+59)+' V'+(y+69)+'" stroke="#176b9e" stroke-width="2"/><text x="'+(x+87)+'" y="'+(y+83)+'" text-anchor="middle" font-size="11">'+pin+' → '+(active==="low"?"GND":"mạch kéo xuống")+'</text><path d="M'+(x+175)+' '+(y+48)+' H345 V'+(y+130)+' H365" stroke="#1684b5" stroke-width="3" fill="none"/>'}
- if(io){btn(35,155,"NÚT ON",on);btn(35,315,"NÚT OFF",off)}
- svg+='<path d="M555 270 H650" stroke="#1684b5" stroke-width="3" fill="none"/><rect x="650" y="205" width="210" height="140" rx="9" fill="white" stroke="#9fb4c2" stroke-width="1.5"/><text x="755" y="231" text-anchor="middle" font-size="14" font-weight="bold">LED ĐƠN</text><path d="M700 267 L727 250 L727 284 Z M733 250 V284 M743 267 H777" fill="none" stroke="#176b9e" stroke-width="2.5"/><rect x="777" y="257" width="38" height="20" rx="3" fill="#fff4dc" stroke="#c28a2e" stroke-width="2"/><text x="755" y="310" text-anchor="middle" font-size="12">'+led+' → điện trở → LED</text><text x="755" y="329" text-anchor="middle" font-size="11">Sáng khi '+(ledActive==="high"?"HIGH":"LOW")+'</text>';
- svg+='<text x="450" y="520" text-anchor="middle" font-size="12" fill="#718293">Sơ đồ nguyên lý minh họa · đối chiếu datasheet trước khi lắp mạch</text></g></svg>';
- el("circuitDrawing").innerHTML=svg;el("circuitMcuLabel").textContent=mcu+" · Sơ đồ mạch điện gợi ý";
- el("circuitNote").textContent="Nguồn +5V vào VCC chân 40, GND chân 20. Thạch anh nối XTAL1/XTAL2 và tụ xuống GND; RESET theo mạch phù hợp. Nút nhấn và LED hiển thị theo chân đã chọn. LED bắt buộc có điện trở hạn dòng. Đây là sơ đồ gợi ý, không xác nhận mạch thực tế đã đấu đúng.";
+ var esc=function(v){return String(v).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+ var pinMap={
+  "P1^0":1,"P1^1":2,"P1^2":3,"P1^3":4,"P1^4":5,"P1^5":6,"P1^6":7,"P1^7":8,
+  "P3^0":10,"P3^1":11,"P3^2":12,"P3^3":13,"P3^4":14,"P3^5":15,"P3^6":16,"P3^7":17,
+  "P0^0":39,"P0^1":38,"P0^2":37,"P0^3":36,"P0^4":35,"P0^5":34,"P0^6":33,"P0^7":32,
+  "P2^0":21,"P2^1":22,"P2^2":23,"P2^3":24,"P2^4":25,"P2^5":26,"P2^6":27,"P2^7":28
+ };
+ var pinName=function(p){return String(p||"").replace("^",".")};
+ var pinNo=function(p){return pinMap[p]||null};
+ var pinSide=function(n){return n&&n<=20?"left":n?"right":""};
+ var yFor=function(n){return 190+((n<=20?n:41-n)-1)*17};
+ var W=1120,H=760,svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Sơ đồ nguyên lý 8051 với linh kiện và đường nối thực tế"><defs><marker id="gndArrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#333" stroke-width="1"/></marker></defs><g font-family="Arial,sans-serif" fill="#202a33" stroke-linecap="round" stroke-linejoin="round">';
+ var line=function(x1,y1,x2,y2,color){svg+='<path d="M'+x1+' '+y1+' L'+x2+' '+y2+'" fill="none" stroke="'+(color||"#222")+'" stroke-width="2.2"/>'};
+ var path=function(d,color,width){svg+='<path d="'+d+'" fill="none" stroke="'+(color||"#222")+'" stroke-width="'+(width||2.2)+'" stroke-linecap="round" stroke-linejoin="round"/>'};
+ var tx=function(x,y,t,size,anchor,weight,color){svg+='<text x="'+x+'" y="'+y+'" font-size="'+(size||13)+'" text-anchor="'+(anchor||"start")+'" font-weight="'+(weight||"normal")+'" fill="'+(color||"#202a33")+'" stroke="none">'+esc(t)+'</text>'};
+ var dot=function(x,y){svg+='<circle cx="'+x+'" cy="'+y+'" r="3.5" fill="#222" stroke="none"/>'};
+ var ground=function(x,y){path('M'+x+' '+y+' v8 m-13 0 h26 m-9 5 h-8 m-5 5 h18',"#222",1.8)};
+ var resistor=function(x,y,h,label){path('M'+x+' '+y+' v7 l-6 5 l12 7 l-12 7 l12 7 l-12 7 l6 5 v7');tx(x+15,y+h/2,label,11,"start","normal","#45545f")};
+ // Main MCU symbol: pin numbers and names follow standard 8051 DIP-40 layout.
+ var chipX=430,chipY=165,chipW=260,chipH=370;
+ svg+='<rect x="'+chipX+'" y="'+chipY+'" width="'+chipW+'" height="'+chipH+'" fill="#fff" stroke="#202a33" stroke-width="2.5"/>';
+ svg+='<path d="M520 165 a40 24 0 0 0 80 0" fill="none" stroke="#202a33" stroke-width="2"/>';
+ tx(560,330,mcu,25,"middle","bold");tx(560,354,"8051 MCU · DIP-40",13,"middle","normal","#52616b");
+ tx(560,382,"U1",14,"middle","bold","#176b9e");
+ var leftPins=["P1.0","P1.1","P1.2","P1.3","P1.4","P1.5","P1.6","P1.7","RST","P3.0/RXD","P3.1/TXD","P3.2/INT0","P3.3/INT1","P3.4/T0","P3.5/T1","P3.6/WR","P3.7/RD","XTAL2","XTAL1","GND"];
+ var rightPins=["VCC","P0.0/AD0","P0.1/AD1","P0.2/AD2","P0.3/AD3","P0.4/AD4","P0.5/AD5","P0.6/AD6","P0.7/AD7","EA/VPP","ALE/PROG","PSEN","P2.7/A15","P2.6/A14","P2.5/A13","P2.4/A12","P2.3/A11","P2.2/A10","P2.1/A9","P2.0/A8"];
+ for(var i=0;i<20;i++){
+  var yy=190+i*17,ly=i+1,ry=40-i;
+  line(chipX-16,yy,chipX,yy);line(chipX+chipW,yy,chipX+chipW+16,yy);
+  tx(chipX-22,yy+4,String(ly),10,"end","normal","#687783");
+  tx(chipX-31,yy+4,leftPins[i],10,"end",([on,off,led].indexOf("P1^"+i)>=0?"bold":"normal"),([on,off,led].indexOf("P1^"+i)>=0?"#087e68":"#202a33"));
+  tx(chipX+chipW+22,yy+4,String(ry),10,"start","normal","#687783");
+  tx(chipX+chipW+31,yy+4,rightPins[i],10,"start","normal","normal","#202a33");
+ }
+ // Power rails and crystal network.
+ line(560,110,560,145,"#b17a20");tx(560,92,"+5V",14,"middle","bold","#9a6718");tx(560,108,"VCC · chân 40",10,"middle");
+ path("M690 190 H755 V125 H810","#b17a20");tx(815,128,"+5V",12,"start","bold","#9a6718");
+ path("M430 513 H395 V570","#333");ground(395,570);tx(375,555,"GND · chân 20",11,"end");
+ // Crystal between XTAL2 (18) and XTAL1 (19), with two 30 pF capacitors to ground.
+ var xt2=190+17*17,xt1=190+18*17;
+ path("M430 "+xt2+" H345 V610 H490 V"+xt1+" H430","#176b9e");
+ line(345,610,345,635);line(490,610,490,635);
+ line(330,635,360,635);line(475,635,505,635);
+ line(330,643,360,643);line(475,643,505,643);
+ line(345,643,345,660);line(490,643,490,660);ground(345,660);ground(490,660);
+ // Crystal symbol sits in series between the two oscillator nodes.
+ path("M345 610 V585 H390 M445 585 H490 V610","#176b9e");
+ line(390,574,390,596);line(398,574,398,596);line(437,574,437,596);line(445,574,445,596);
+ line(398,585,437,585);tx(418,562,"Y1 · "+clock+" MHz",12,"middle","bold","#176b9e");
+ tx(345,684,"C1 30 pF",11,"middle");tx(490,684,"C2 30 pF",11,"middle");
+ // Reset pin reference, shown as an unpopulated interface so no fictitious RC wiring is implied.
+ var resetY=190+8*17;path("M430 "+resetY+" H345 V365 H300","#8a6b45");tx(294,360,"RST · chân 9",11,"end","bold","#8a6b45");
+ tx(295,382,"Mạch reset",10,"end","normal","#65737d");tx(295,396,"theo thiết kế phần cứng",10,"end","normal","#65737d");
+ // Configured active-low push buttons: pull-up to +5 V, contact to ground.
+ function buttonBlock(x,y,label,pin){
+  var n=pinNo(pin),yy=n?yFor(n):null;
+  tx(x,y-28,label,13,"start","bold","#176b9e");tx(x,y-11,pinName(pin)+" · chân "+(n||"?"),11);
+  path("M"+x+" "+y+" h22 v12","#176b9e");line(x+22,y+12,x+45,y-1,"#176b9e");line(x+49,y+12,x+70,y+12,"#176b9e");line(x+70,y+12,x+70,y+28,"#176b9e");ground(x+70,y+28);
+  path("M"+x+" "+y+" V"+(y-36)+" h-18","#176b9e");resistor(x-18,y-36,42,"10k");path("M"+(x-18)+" "+(y-36)+" V"+(y-58)+" H"+(x-18),"#b17a20");tx(x-18,y-65,"+5V",10,"middle","bold","#9a6718");
+  if(n){var targetY=yFor(n);var side=pinSide(n);if(side==="left"){path("M"+x+" "+y+" H385 V"+targetY+" H414","#176b9e")}else{path("M"+x+" "+y+" H720 V"+targetY+" H706","#176b9e")}}
+ }
+ if(io){
+  buttonBlock(65,205,"S1 · NÚT ON",on);
+  buttonBlock(65,365,"S2 · NÚT OFF",off);
+ }else{
+  tx(65,215,"Chưa khai báo nút nhấn",12,"start","normal","#75838d");
+  tx(65,235,"Các chân chưa được gán",11,"start","normal","#75838d");
+ }
+ // LED branch with correct polarity for selected active level.
+ var ln=pinNo(led),ly=ln?yFor(ln):null;
+ if(ln){
+  if(ledActive==="high"){
+   path("M706 "+ly+" H785 V430 H835","#16805d");resistor(835,430,42,"R1 330Ω");
+   path("M835 430 V500 H875","#16805d");
+   path("M875 487 L875 513 L900 500 Z M904 487 V513 M904 500 H930","#16805d");
+   path("M930 500 V535","#16805d");ground(930,535);
+   tx(850,402,"R1 · 330Ω",11,"start","bold","#16805d");tx(900,470,"D1",12,"middle","bold","#16805d");
+   tx(835,565,"LED sáng khi chân ở HIGH",11,"start","normal","#52616b");
+  }else{
+   path("M810 125 H1010 V430 H965","#b17a20");resistor(965,430,42,"R1 330Ω");
+   path("M965 430 V500 H940","#16805d");
+   path("M940 487 L940 513 L915 500 Z M911 487 V513 M911 500 H885","#16805d");
+   path("M885 500 H706 V"+ly,"#16805d");dot(706,ly);
+   tx(970,402,"R1 · 330Ω",11,"start","bold","#16805d");tx(925,470,"D1",12,"middle","bold","#16805d");
+   tx(840,565,"LED sáng khi chân ở LOW",11,"start","normal","#52616b");
+  }
+  tx(730,ly-12,"LED "+pinName(led)+" · chân "+ln,11,"start","bold","#16805d");
+ }else{
+  tx(735,430,"Chọn chân LED hợp lệ",12,"start","normal","#75838d");
+ }
+ // Legend and safety note inside the drawing.
+ line(65,715,1055,715,"#d5dde3",1);
+ tx(65,738,"Đường xanh: tín hiệu · Nâu: nguồn · Ký hiệu GND: mass chung",11,"start","normal","#52616b");
+ svg+="</g></svg>";
+ el("circuitDrawing").innerHTML=svg;
+ el("circuitMcuLabel").innerHTML='<div class="circuit-toolbar-row"><b>'+esc(mcu)+' · Sơ đồ nguyên lý DIP-40</b><div class="circuit-zoom"><button type="button" data-circuit-zoom="out" aria-label="Thu nhỏ">−</button><button type="button" data-circuit-zoom="reset">100%</button><button type="button" data-circuit-zoom="in" aria-label="Phóng to">＋</button></div></div>';
+ el("circuitNote").textContent="Sơ đồ dùng ký hiệu điện tử thông dụng. Thạch anh nối giữa XTAL1 (chân 19) và XTAL2 (chân 18), mỗi đầu có tụ 30 pF xuống GND. Nút nhấn đang minh họa kiểu tác động LOW với điện trở kéo lên; LED có điện trở hạn dòng và chiều mắc thay đổi theo mức tác động. Mạch RESET được ghi chú riêng, chưa tự giả định giá trị linh kiện. Hãy đối chiếu datasheet đúng mã IC và nguồn cấp trước khi lắp mạch.";
+ var drawing=el("circuitDrawing"),scale=1;
+ drawing.style.setProperty("--circuit-scale",scale);
+ drawing.querySelector("svg").style.width="100%";
+ drawing.querySelector("svg").style.minWidth="900px";
+ el("circuitMcuLabel").querySelectorAll("[data-circuit-zoom]").forEach(function(b){
+  b.onclick=function(){
+   if(b.dataset.circuitZoom==="in")scale=Math.min(1.8,scale+0.2);
+   if(b.dataset.circuitZoom==="out")scale=Math.max(0.6,scale-0.2);
+   if(b.dataset.circuitZoom==="reset")scale=1;
+   drawing.querySelector("svg").style.width=(scale*100)+"%";
+   drawing.querySelector("svg").style.minWidth=(900*scale)+"px";
+   var resetButton=el("circuitMcuLabel").querySelector('[data-circuit-zoom="reset"]');
+   if(resetButton)resetButton.textContent=Math.round(scale*100)+"%";
+  };
+ });
 }
 function circuitOpen(){circuitRender();el("circuitModal").classList.add("open")}
 function circuitClose(){el("circuitModal").classList.remove("open")}
