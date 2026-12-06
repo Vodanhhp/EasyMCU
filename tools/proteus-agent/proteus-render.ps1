@@ -42,12 +42,12 @@ if (-not (Test-Path -LiteralPath $ProjectPath)) { throw "Không tìm thấy proj
 $candidates = @(
   (Join-Path $env:ProgramFiles "Labcenter Electronics\Proteus 8 Professional\BIN\PDS.EXE"),
   (Join-Path $env:ProgramFiles "Labcenter Electronics\Proteus 9 Professional\BIN\PDS.EXE"),
-  (Join-Path $env:ProgramFiles(x86) "Labcenter Electronics\Proteus 8 Professional\BIN\PDS.EXE"),
-  (Join-Path $env:ProgramFiles(x86) "Labcenter Electronics\Proteus 9 Professional\BIN\PDS.EXE")
+  (Join-Path ${env:ProgramFiles(x86)} "Labcenter Electronics\Proteus 8 Professional\BIN\PDS.EXE"),
+  (Join-Path ${env:ProgramFiles(x86)} "Labcenter Electronics\Proteus 9 Professional\BIN\PDS.EXE")
 )
 $pds = $candidates | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
 if (-not $pds) {
-  foreach ($root in @((Join-Path $env:ProgramFiles(x86) "Labcenter Electronics"),(Join-Path $env:ProgramFiles "Labcenter Electronics"))) {
+  foreach ($root in @((Join-Path ${env:ProgramFiles(x86)} "Labcenter Electronics"),(Join-Path $env:ProgramFiles "Labcenter Electronics"))) {
     if (Test-Path -LiteralPath $root) {
       $found = Get-ChildItem -LiteralPath $root -Filter PDS.EXE -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
       if ($found) { $pds = $found.FullName; break }
