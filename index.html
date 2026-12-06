@@ -560,8 +560,9 @@ function circuitRender(){
  path("M430 513 H395 V570","#333");ground(395,570);tx(375,555,"GND · chân 20",11,"end");
  // Crystal between XTAL2 (18) and XTAL1 (19), with two 30 pF capacitors to ground.
  var xt2=190+17*17,xt1=190+18*17;
- path("M430 "+xt2+" H345 V610 H490 V"+xt1+" H430","#176b9e");
- line(345,610,345,635);line(490,610,490,635);
+ path("M430 "+xt2+" H345 V585 H390","#176b9e");
+ path("M445 585 H490 V"+xt1+" H430","#176b9e");
+ line(345,585,345,635);line(490,585,490,635);
  line(330,635,360,635);line(475,635,505,635);
  line(330,643,360,643);line(475,643,505,643);
  line(345,643,345,660);line(490,643,490,660);ground(345,660);ground(490,660);
