@@ -15,9 +15,9 @@ Bộ đọc chạy trên máy Windows của người dùng. Website GitHub Pages
 2. Chờ thông báo `EasyMCU Proteus Reader đang chạy tại http://127.0.0.1:8765`.
 3. Giữ cửa sổ terminal mở và mở website EasyMCU.
 4. Vào **Đọc sơ đồ Proteus**, chọn tệp `.pdsprj`, bấm **Phân tích sơ đồ**.
-5. Bấm **Xuất hình chuẩn bằng Proteus**. Bộ đọc sẽ mở một bản sao tạm của project bằng Proteus, dùng chức năng Export Bitmap ở 300 DPI rồi trả ảnh về EasyMCU. Tệp gốc không bị chỉnh sửa.
+5. Khi bấm **Phân tích sơ đồ**, EasyMCU tự động yêu cầu Proteus xuất ảnh gốc. Bộ đọc mở một bản sao tạm của project bằng Proteus, dùng chức năng Export Bitmap rồi trả ảnh về EasyMCU. Tệp gốc không bị chỉnh sửa.
 
-Lần xuất hình, cửa sổ Proteus có thể xuất hiện trong chốc lát. Sau khi xuất xong, bộ đọc tự đóng phiên Proteus mà nó đã mở. Nếu Proteus hiện hộp thoại lạ hoặc không tìm thấy thư viện linh kiện, thao tác sẽ báo lỗi thay vì tự ý chọn câu trả lời.
+Lần xuất hình, cửa sổ Proteus có thể xuất hiện trong chốc lát. Sau khi xuất xong, bộ đọc tự đóng phiên Proteus mà nó đã mở. Nếu Proteus hiện hộp thoại lạ hoặc không tìm thấy thư viện linh kiện, thao tác sẽ báo lỗi kèm tên cửa sổ và nội dung các điều khiển để xác định chính xác hộp thoại đang chặn. Không tự ý chọn câu trả lời thay người dùng.
 
 ## API
 
