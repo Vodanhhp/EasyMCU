@@ -25,6 +25,11 @@ function analyze(base64: string) {
 
   const entries = unzipSync(new Uint8Array(file.buffer, file.byteOffset, file.byteLength));
   const names = Object.keys(entries);
+  const previewName = names.find(name => name.replace(/\\/g, "/").toUpperCase() === "PREVIEW/ROOT.SVG");
+  const previewBytes = previewName ? entries[previewName] : null;
+  const previewText = previewBytes && previewBytes.length <= 8 * 1024 * 1024
+    ? Buffer.from(previewBytes).toString("utf8") : null;
+  const previewSvg = previewText && /<svg(?:\\s|>)/i.test(previewText) ? previewText : null;
   const find = (name: string) => {
     const key = names.find(n => n.toUpperCase() === name.toUpperCase());
     return key ? Buffer.from(entries[key]) : null;
@@ -70,6 +75,10 @@ function analyze(base64: string) {
   return {
     format: "Proteus 8 project",
     archiveEntries: names.map(name => ({ name, size: entries[name].length })),
+    // Ưu tiên bản xem trước SVG do chính Proteus xuất trong project; đây là hình gốc,
+    // không phải hình được EasyMCU tự ước lượng lại từ netlist.
+    previewSvg,
+    previewSource: previewSvg ? "PREVIEW/ROOT.SVG" : null,
     summary: {
       sheets: model.sections.length, components: components.length, wires: model.wires.length,
       terminals: model.terminals.length, junctions: model.junctions.length,
