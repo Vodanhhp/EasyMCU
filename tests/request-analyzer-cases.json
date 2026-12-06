@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Bo de bai mau de kiem thu nhan dien; ket qua mong doi chi la y dinh, khong khang dinh tinh dung dien.",
+  "cases": [
+    {
+      "id": "led-8-pingpong-explicit",
+      "input": "Điều khiển 8 LED nối vào Port 1 chạy lần lượt từ trái sang phải, sau đó đảo chiều",
+      "expected_intent": "led_ping_pong",
+      "expected_led_count": 8,
+      "expected_port": "P1",
+      "must_report_unknowns": ["thứ tự LED vật lý", "mức HIGH hay LOW", "thời gian chuyển", "lặp liên tục"]
+    },
+    {
+      "id": "led-8-pingpong-paraphrase",
+      "input": "Cho 8 đèn sáng từng chiếc từ trái qua phải, đến cuối thì chạy ngược lại",
+      "expected_intent": "led_ping_pong",
+      "expected_led_count": 8,
+      "expected_port": null
+    },
+    {
+      "id": "led-blink",
+      "input": "LED nối P1.0 nhấp nháy mỗi 500 ms",
+      "expected_intent": "led_blink",
+      "expected_pin": "P1.0"
+    },
+    {
+      "id": "button-led-ambiguous",
+      "input": "Dùng nút nhấn điều khiển đèn LED",
+      "expected_intent": "button_led",
+      "must_ask": true
+    },
+    {
+      "id": "unknown-request",
+      "input": "Làm cho hệ thống hoạt động thông minh hơn",
+      "expected_intent": "unknown",
+      "must_not_confirm": true
+    }
+  ]
+}
