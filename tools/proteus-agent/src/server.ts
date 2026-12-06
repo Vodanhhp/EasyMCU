@@ -73,21 +73,6 @@ function analyze(base64: string) {
   const model = parseDsn(dsn);
   const pinResolver = (c: DsnComponent) =>
     cdb ? cdbPins(cdb, c.objectIndex, c.ref ?? "", c.pinRefs.length) : null;
-  const wireByOffset = new Map(model.wires.map(w => [w.offset, w]));
-  const pinPosition = (c: DsnComponent, wireRef: number) => {
-    if (!wireRef) return null;
-    const wire = wireByOffset.get(wireRef);
-    if (!wire?.points?.length) return null;
-    // A pin reference points to the wire attached to that pin. The closest
-    // vertex to the component origin is the symbol-side connection point.
-    let best = wire.points[0];
-    let bestDistance = Number.POSITIVE_INFINITY;
-    for (const point of wire.points) {
-      const distance = Math.hypot(point.x - c.x, point.y - c.y);
-      if (distance < bestDistance) { best = point; bestDistance = distance; }
-    }
-    return { x: best.x, y: best.y };
-  };
   const components = model.components.map(c => {
     const ref = componentLabel(c);
     const pins = pinResolver(c);
@@ -97,7 +82,7 @@ function analyze(base64: string) {
       x: c.x, y: c.y, rotation: c.rotation, sheet: c.sheet, pinCount: c.pinRefs.length,
       properties: c.properties,
       pins: (pins ?? []).map((p, index) => ({ index: index + 1, name: p.name, number: p.number,
-        connected: Boolean(c.pinRefs[index]), position: pinPosition(c, c.pinRefs[index]) }))
+        connected: Boolean(c.pinRefs[index]) }))
     };
   });
   const netlist = buildNetlist(model, pinResolver);
