@@ -343,7 +343,7 @@ function flowBuildCode(){
   "{"
  ];
  var body=easyFlow.steps.map(function(s,i){
-  var noteText=flowText(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
+  var noteText=flowText(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/\*\//g,"* /").replace(/[^\x20-\x7E]/g," ");
   var note="        // Buoc "+(i+1)+": "+noteText.replace(/\r?\n/g," ");
   if(s.kind==="delay")return note+"\n        delay_ms("+Math.max(1,Number(s.ms)||1)+");";
   var bit=s.pin.replace("P","P").replace("^","_");
