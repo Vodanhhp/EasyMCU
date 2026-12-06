@@ -4,7 +4,7 @@ import { parseDsn } from "../dist/format/dsn.js";
 import { cdbPins } from "../dist/format/cdb.js";
 import { buildNetlist, componentLabel } from "../dist/format/netlist.js";
 
-const encoded = (await readFile(new URL("./8led.pdsprj.base64.txt", import.meta.url), "utf8")).trim();
+const encoded = (await readFile(new URL("../test-fixtures/8led.pdsprj.base64.txt", import.meta.url), "utf8")).trim();
 const archive = unzipSync(Buffer.from(encoded, "base64"));
 const names = Object.keys(archive);
 const dsnName = names.find(n => n.toUpperCase() === "ROOT.DSN");
