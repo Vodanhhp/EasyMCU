@@ -84,6 +84,8 @@
 /* Proteus reader page */
 #proteusAgentBadge{display:inline-flex;padding:6px 10px;border-radius:20px;background:#fff4df;color:#8a5a13;font-size:11px;font-weight:700}#proteusAgentBadge.ok{background:#e5f6ef;color:#16704f}#proteusAgentBadge.error{background:#fff0f0;color:#a33}#proteusResults .stat strong{font-size:22px}#proteus .table td{white-space:normal;vertical-align:top;min-width:90px}#proteus .table td:last-child{min-width:210px}#proteus .net-pin{display:inline-block;margin:2px 4px 2px 0;padding:3px 6px;border-radius:5px;background:#edf5fa;color:#245b79;font:11px Consolas,monospace}#proteus .pin-free{color:#a33}#proteus .empty-row{color:#8a98a4;text-align:center;padding:18px}@media(max-width:600px){#proteus .pagehead{align-items:flex-start}#proteusFile{max-width:100%!important;width:100%}#proteus .table{font-size:12px}}
 
+#proteusKnowledgePanel{margin-top:12px}#proteusKnowledgePanel .knowledge-status{padding:8px 10px;border-radius:7px;background:#fff6e8;color:#825313;font-size:12px;margin-bottom:10px}#proteusKnowledgePanel .knowledge-meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;font-size:12px;color:#536a7c}#proteusKnowledgePanel .knowledge-meta span{background:#f1f5f8;padding:4px 7px;border-radius:5px}#proteusKnowledgePanel .knowledge-table{width:100%;border-collapse:collapse;font-size:12px}#proteusKnowledgePanel .knowledge-table th,#proteusKnowledgePanel .knowledge-table td{padding:7px 8px;border-bottom:1px solid #e7edf1;text-align:left;vertical-align:top}#proteusKnowledgePanel .knowledge-table th{background:#f6f9fb}#proteusKnowledgePanel a{color:#176b9e;font-weight:600}
+
 /* Proteus schematic reconstruction */
 #proteusSchematic{margin-bottom:14px}
 .proteus-drawing-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}
@@ -213,6 +215,7 @@
    <div id="proteusCanvas" class="proteus-canvas" role="region" aria-label="Hình sơ đồ Proteus, có thể phóng to và cuộn để xem"></div>
    <div id="proteusRenderNote" class="proteus-render-note">Sau khi đọc project, EasyMCU sẽ tự động yêu cầu Proteus xuất ảnh gốc. Nếu không xuất được, hệ thống sẽ báo rõ nguyên nhân và không thay bằng hình dựng sai lệch.</div>
    <div class="proteus-inspector"><div class="proteus-inspector-head"><b>Phân tích kết nối linh kiện</b><span class="muted">Dựa trên bảng chân CDB và tham chiếu dây trong DSN</span></div><div id="proteusComponentDetail" class="proteus-inspector-body">Chọn một linh kiện để xem từng chân đang nối với những linh kiện nào.</div></div>
+   <div class="proteus-inspector" id="proteusKnowledgePanel"><div class="proteus-inspector-head"><b>Dữ liệu kỹ thuật linh kiện</b><span class="muted">Datasheet và hồ sơ tham khảo có nguồn</span></div><div id="proteusKnowledgeDetail" class="proteus-inspector-body">Chọn IC để tra cứu dữ liệu kỹ thuật.</div></div>
   </div>
   <div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Linh kiện nhận diện được</h3><button class="btn" id="proteusExport">Tải báo cáo JSON</button></div><div class="tablewrap" style="margin-top:12px"><table class="table"><thead><tr><th>Tham chiếu</th><th>Giá trị / mã</th><th>Device</th><th>Package</th><th>Số chân</th><th>Chân và trạng thái kết nối</th></tr></thead><tbody id="proteusComponents"></tbody></table></div></div>
   <div class="panel" style="margin-bottom:14px"><h3>3. Các đường kết nối (Netlist)</h3><div class="tablewrap"><table class="table"><thead><tr><th>Tên Net</th><th>Các chân được nối chung</th><th>Terminal / nhãn</th></tr></thead><tbody id="proteusNets"></tbody></table></div></div>
@@ -919,7 +922,38 @@ function proteusCell(v){return escHTML(v==null?"":v)}
 var proteusSelectedRef=null;
 function proteusApplyZoom(){var canvas=document.getElementById("proteusCanvas"),content=canvas&&canvas.firstElementChild;if(content){content.style.width=(100*proteusZoom)+"%";content.style.height="auto";content.style.maxWidth="none"}var label=document.getElementById("proteusZoomLabel");if(label)label.textContent=Math.round(proteusZoom*100)+"%";var reset=document.getElementById("proteusZoomReset");if(reset)reset.textContent=Math.round(proteusZoom*100)+"%"}
 function proteusZoomBy(delta){proteusZoom=Math.max(.35,Math.min(3,Math.round((proteusZoom+delta)*100)/100));proteusApplyZoom()}
-function proteusSelectComponent(ref){var r=proteusLastReport&&proteusLastReport.result;if(!r)return;var c=(r.components||[]).find(function(x){return x.ref===ref});if(!c)return;proteusSelectedRef=ref;document.getElementById("proteusSelectedPart").textContent=c.ref+" · "+(c.value||c.device)+" · "+c.pinCount+" chân";document.querySelectorAll(".proteus-component-row").forEach(function(row){row.classList.toggle("proteus-table-row-selected",row.getAttribute("data-proteus-component")===ref)});var netByPin={};(r.nets||[]).forEach(function(n){(n.nodes||[]).forEach(function(p){netByPin[c.ref+"|"+p.pin]=n;if(p.number)netByPin[c.ref+"|"+p.number]=n})});var html='<div class="proteus-pin-grid">'+(c.pins||[]).map(function(p){var net=netByPin[c.ref+"|"+p.name]||netByPin[c.ref+"|"+p.number],peers=net?(net.nodes||[]).filter(function(n){return n.ref!==c.ref}).map(function(n){return n.ref+"."+n.pin+(n.number?" ("+n.number+")":"")}):[];var status=net?(peers.length?peers.join(", "):"Có Net; chưa thấy linh kiện khác trong cùng Net"):(p.connected?"Đã có tham chiếu dây nhưng chưa xác định được Net (có thể là BUS)":"Không có tham chiếu dây trong ROOT.DSN");return '<div class="proteus-pin-card"><b>'+proteusCell(p.name||("Chân "+p.index))+(p.number?" · số "+proteusCell(p.number):"")+'</b><small>'+(net?"Net "+proteusCell(net.name):"Chưa nối")+'</small><div>'+(net?'<span class="proteus-connection-peer">'+proteusCell(status)+'</span>':'<span class="pin-free">'+proteusCell(status)+'</span>')+'</div></div>'}).join("")+'</div>';document.getElementById("proteusComponentDetail").innerHTML=html}
+function proteusSelectComponent(ref){var r=proteusLastReport&&proteusLastReport.result;if(!r)return;var c=(r.components||[]).find(function(x){return x.ref===ref});if(!c)return;proteusSelectedRef=ref;document.getElementById("proteusSelectedPart").textContent=c.ref+" · "+(c.value||c.device)+" · "+c.pinCount+" chân";document.querySelectorAll(".proteus-component-row").forEach(function(row){row.classList.toggle("proteus-table-row-selected",row.getAttribute("data-proteus-component")===ref)});var netByPin={};(r.nets||[]).forEach(function(n){(n.nodes||[]).forEach(function(p){netByPin[c.ref+"|"+p.pin]=n;if(p.number)netByPin[c.ref+"|"+p.number]=n})});var html='<div class="proteus-pin-grid">'+(c.pins||[]).map(function(p){var net=netByPin[c.ref+"|"+p.name]||netByPin[c.ref+"|"+p.number],peers=net?(net.nodes||[]).filter(function(n){return n.ref!==c.ref}).map(function(n){return n.ref+"."+n.pin+(n.number?" ("+n.number+")":"")}):[];var status=net?(peers.length?peers.join(", "):"Có Net; chưa thấy linh kiện khác trong cùng Net"):(p.connected?"Đã có tham chiếu dây nhưng chưa xác định được Net (có thể là BUS)":"Không có tham chiếu dây trong ROOT.DSN");return '<div class="proteus-pin-card"><b>'+proteusCell(p.name||("Chân "+p.index))+(p.number?" · số "+proteusCell(p.number):"")+'</b><small>'+(net?"Net "+proteusCell(net.name):"Chưa nối")+'</small><div>'+(net?'<span class="proteus-connection-peer">'+proteusCell(status)+'</span>':'<span class="pin-free">'+proteusCell(status)+'</span>')+'</div></div>'}).join("")+'</div>';document.getElementById("proteusComponentDetail").innerHTML=html;proteusRenderComponentKnowledge(c)}
+async function proteusRenderComponentKnowledge(component){
+ var host=document.getElementById("proteusKnowledgeDetail");if(!host)return;
+ var token=component.ref;var label=((component.value||"")+" "+(component.device||"")).toLowerCase();
+ if(!/74\\s*h?c?t?\\s*245|74hc245|74hct245/.test(label)){
+  host.textContent="Chưa có hồ sơ dữ liệu phù hợp trong kho tra cứu hiện tại. EasyMCU chưa tự suy đoán mã linh kiện.";
+  return;
+ }
+ host.textContent="Đang tải hồ sơ kỹ thuật 74HC245...";
+ try{
+  var response=await fetch("./data/components/nexperia-74hc245.json",{cache:"no-cache"});
+  if(!response.ok)throw new Error("Không tải được hồ sơ ("+response.status+")");
+  var record=await response.json();
+  if(proteusSelectedRef!==token)return;
+  var report=proteusLastReport&&proteusLastReport.result;
+  var netByPin={};
+  (report&&report.nets||[]).forEach(function(net){(net.nodes||[]).forEach(function(node){
+   if(node.ref===token){if(node.number!=null)netByPin[String(node.number)]=net;if(node.pin)netByPin[String(node.pin)]=net}
+  })});
+  var rows=(record.pinouts&&record.pinouts[0]&&record.pinouts[0].pins||[]).map(function(pin){
+   var net=netByPin[String(pin.number)]||netByPin[pin.name];
+   return '<tr><td><b>'+proteusCell(pin.number)+'</b></td><td>'+proteusCell(pin.name)+'</td><td>'+proteusCell(pin.description)+'</td><td>'+proteusCell(pin.electrical_type)+'</td><td>'+(net?proteusCell(net.name):'<span class="muted">Chưa xác định Net</span>')+'</td></tr>';
+  }).join("");
+  var doc=(record.documents||[]).find(function(x){return x.type==="datasheet"});
+  host.innerHTML='<div class="knowledge-status"><b>Hồ sơ tham khảo — chưa xác nhận đúng hãng/biến thể của '+proteusCell(token)+'.</b> Nhãn Proteus chỉ ghi mã chung; dữ liệu bên dưới lấy từ Nexperia và không được coi là kết luận linh kiện trên sơ đồ chắc chắn là hàng Nexperia.</div>'+
+   '<div class="knowledge-meta"><span>'+proteusCell(record.identity.manufacturer)+'</span><span>'+proteusCell(record.identity.part_number)+'</span><span>'+proteusCell(record.description)+'</span><span>Hồ sơ: '+proteusCell(record.data_quality.status)+'</span></div>'+
+   '<p style="font-size:12px;color:#536a7c">Package trong Proteus: '+proteusCell(component.package||"chưa đọc được")+' · Hồ sơ có các biến thể SO20, TSSOP20, DHVQFN20 và DHXQFN20. Chưa tự ghép package khi chưa đủ thông tin.</p>'+
+   '<div class="tablewrap"><table class="knowledge-table"><thead><tr><th>Chân</th><th>Tên</th><th>Chức năng</th><th>Loại</th><th>Net trong Proteus</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+   '<p style="font-size:12px;margin:10px 0 0">Datasheet: '+(doc?'<a href="'+proteusCell(doc.url)+'" target="_blank" rel="noopener">Mở '+proteusCell(doc.title)+' · '+proteusCell(doc.revision)+' · '+proteusCell(doc.published_date)+'</a>':"Chưa có tài liệu")+' · Bảng chân trang 3; bảng chức năng trang 3; giới hạn điện trang 4.</p>'+
+   '<p style="font-size:12px;color:#536a7c;margin:7px 0 0">Lưu ý: 74HC245 và 74HCT245 có ngưỡng logic đầu vào khác nhau. Chỉ pinout/chức năng logic chung đang được hiển thị; chưa đánh giá tương thích điện áp khi chưa xác định đúng biến thể.</p>';
+ }catch(error){if(proteusSelectedRef===token)host.textContent="Không thể tải hồ sơ linh kiện: "+error.message}
+}
 function proteusDrawSheet(sheetIndex){
  var r=proteusLastReport&&proteusLastReport.result;if(!r)return;
  var canvas=document.getElementById("proteusCanvas");
