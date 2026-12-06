@@ -24,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Build and validate local Proteus reader
-        run: npm install && npm run build
+        run: npm install && npm test
         working-directory: tools/proteus-agent
       - name: Configure Pages
         uses: actions/configure-pages@v5
