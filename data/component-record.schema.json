@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vodanhhp.github.io/EasyMCU/data/component-record.schema.json",
+  "title": "EasyMCU Component Knowledge Record",
+  "description": "Structured, source-traceable technical knowledge for an identified electronic component. This record describes the part, not its placement or wiring in a Proteus project.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "identity",
+    "component_type",
+    "packages",
+    "documents",
+    "data_quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manufacturer",
+        "part_number",
+        "identification_status"
+      ],
+      "properties": {
+        "manufacturer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part_number": {
+          "type": "string",
+          "minLength": 1
+        },
+        "family": {
+          "type": "string"
+        },
+        "series": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "marking_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "identification_status": {
+          "enum": [
+            "exact",
+            "probable",
+            "ambiguous",
+            "unconfirmed"
+          ]
+        },
+        "identification_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "component_type": {
+      "enum": [
+        "mcu",
+        "logic_ic",
+        "memory",
+        "interface_ic",
+        "analog_ic",
+        "power_ic",
+        "sensor",
+        "driver",
+        "passive",
+        "connector",
+        "switch",
+        "display",
+        "other"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "pin_count"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "package_code": {
+            "type": "string"
+          },
+          "pin_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mounting": {
+            "enum": [
+              "through_hole",
+              "surface_mount",
+              "other",
+              "unknown"
+            ]
+          },
+          "pinout_ref": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pinouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "package_ref",
+          "pins",
+          "verification_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "package_ref": {
+            "type": "string"
+          },
+          "view": {
+            "enum": [
+              "top",
+              "bottom",
+              "unknown"
+            ]
+          },
+          "pins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "number",
+                "name"
+              ],
+              "properties": {
+                "number": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "name": {
+                  "type": "string"
+                },
+                "alternate_names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "functions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "electrical_type": {
+                  "enum": [
+                    "input",
+                    "output",
+                    "bidirectional",
+                    "open_drain",
+                    "tri_state",
+                    "power",
+                    "ground",
+                    "analog_input",
+                    "analog_output",
+                    "clock",
+                    "reset",
+                    "passive",
+                    "no_connect",
+                    "other",
+                    "unknown"
+                  ]
+                },
+                "active_level": {
+                  "enum": [
+                    "high",
+                    "low",
+                    "not_applicable",
+                    "unknown"
+                  ]
+                },
+                "voltage_domain": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "source_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "verification_status": {
+            "enum": [
+              "verified",
+              "partially_verified",
+              "unverified"
+            ]
+          }
+        }
+      }
+    },
+    "electrical": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "supply_voltage_v": {
+          "$ref": "#/$defs/range"
+        },
+        "recommended_supply_voltage_v": {
+          "$ref": "#/$defs/range"
+        },
+        "input_voltage_v": {
+          "$ref": "#/$defs/range"
+        },
+        "output_voltage_v": {
+          "$ref": "#/$defs/range"
+        },
+        "operating_temperature_c": {
+          "$ref": "#/$defs/range"
+        },
+        "absolute_maximum_ratings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "parameter",
+              "min",
+              "max",
+              "unit"
+            ],
+            "properties": {
+              "parameter": {
+                "type": "string"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "condition": {
+                "type": "string"
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "truth_tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "columns",
+          "rows"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "columns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "source_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "title",
+          "url",
+          "source"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "datasheet",
+              "reference_manual",
+              "errata",
+              "application_note",
+              "package_drawing",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "published_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "language": {
+            "type": "string"
+          },
+          "license_or_terms_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "is_manufacturer_source": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "source_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "url",
+          "retrieved_at",
+          "purpose"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "retrieved_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "license_or_terms_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "data_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "last_reviewed",
+        "limitations"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "partially_verified",
+            "unverified",
+            "draft"
+          ]
+        },
+        "last_reviewed": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewed_by": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "field_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min",
+        "max"
+      ],
+      "properties": {
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}
