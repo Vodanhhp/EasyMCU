@@ -529,7 +529,10 @@ flowSetLayer(1);
 /* So do dau noi dung chung: hien thi tu moi lop, khong lam thay doi tien trinh */
 function wiringUsedPins(){
  var out=[];
- if(typeof easyFlow!=="undefined"&&easyFlow.steps)easyFlow.steps.forEach(function(step){if(step.pin)out.push(String(step.pin).replace("^","."))});
+ if(typeof easyFlow!=="undefined"){
+  if(easyFlow.steps)easyFlow.steps.forEach(function(step){if(step.pin)out.push(String(step.pin).replace("^","."))});
+  if(easyFlow.io){["onPin","offPin","ledPin"].forEach(function(k){if(easyFlow.io[k])out.push(easyFlow.io[k].replace("^","."))})}
+ }
  return Array.from(new Set(out));
 }
 function wiringRender(){
