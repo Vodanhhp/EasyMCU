@@ -89,7 +89,7 @@
 .proteus-drawing-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .proteus-drawing-toolbar select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff}
 .proteus-canvas{height:min(72vh,760px);min-height:420px;overflow:auto;border:1px solid #d7e1e8;border-radius:9px;background-color:#fbfcfd;background-image:linear-gradient(#e8eef3 1px,transparent 1px),linear-gradient(90deg,#e8eef3 1px,transparent 1px);background-size:20px 20px}
-.proteus-canvas svg{display:block;width:100%;height:100%;min-width:720px}
+.proteus-canvas svg{display:block;width:100%;height:100%;min-width:720px}.proteus-native-preview{display:block;width:100%;height:100%;min-width:0;object-fit:contain;background:#fff}.proteus-native-preview-note{padding:8px 12px;background:#edf7f2;border-top:1px solid #cfe7dc;color:#28634d;font-size:12px}
 .proteus-wire{fill:none;stroke:#2476b8;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .proteus-bus{stroke:#a16b24;stroke-width:4;stroke-dasharray:8 5}
 .proteus-junction{fill:#2476b8;stroke:#fff;stroke-width:12}
@@ -100,7 +100,7 @@
 .proteus-part .value{font-size:205px;fill:#607487}
 .proteus-part{cursor:pointer}
 .proteus-part.selected rect{fill:#fff4d6;stroke:#d18b22;stroke-width:42}
-.proteus-render-note{font-size:12px;color:#7a5b23;background:#fff8e9;padding:9px 11px;border-radius:7px;margin-top:10px}
+.proteus-render-note{font-size:12px;color:#7a5b23;background:#fff8e9;padding:9px 11px;border-radius:7px;margin-top:10px}.proteus-lead{stroke:#2476b8;stroke-width:28;fill:none;vector-effect:non-scaling-stroke}.proteus-symbol-line{stroke:#1c526d;stroke-width:34;fill:none;stroke-linejoin:round;stroke-linecap:round}.proteus-symbol-fill{fill:#eaf4f8;stroke:#1c526d;stroke-width:34}.proteus-symbol-box{fill:#f8fbfd;stroke:#1c526d;stroke-width:30}.proteus-ref,.proteus-value,.proteus-chip-ref,.proteus-chip-value,.proteus-pin-label,.proteus-net-label{font-family:Consolas,monospace;pointer-events:none}.proteus-ref,.proteus-chip-ref{font-size:190px;font-weight:800;fill:#18394d;text-anchor:middle}.proteus-value,.proteus-chip-value{font-size:145px;fill:#607487;text-anchor:middle}.proteus-chip-body{fill:#f7fafc;stroke:#244b61;stroke-width:34}.proteus-pin-label{font-size:92px;fill:#476579}.proteus-net-label{font-size:145px;fill:#176b9e}.proteus-part{cursor:pointer}.proteus-part.selected .proteus-chip-body,.proteus-part.selected .proteus-symbol-box{fill:#fff2d4;stroke:#c17c16;stroke-width:48}
 @media(max-width:600px){.proteus-canvas{min-height:360px;height:58vh}}
 </style></head><body>
 <header class="top"><div class="brand"><span class="logo">E</span><span>EasyMCU<small>BUILD · LEARN · CONTROL</small></span></div><nav class="nav"><button class="active" data-page="home">Tổng quan</button><button data-page="builder">Thiết kế</button><button data-page="library">Thư viện IC</button><button data-page="manager">Quản lý dữ liệu</button><button data-page="proteus">Đọc Proteus</button></nav><span class="version">8051 · Prototype 0.1</span><button class="mobile" id="mobile">☰</button></header>
@@ -199,7 +199,7 @@
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
    <div style="flex:1;min-width:220px"><b>1. Chọn tệp project Proteus (.pdsprj)</b><div class="muted" style="font-size:12px;margin-top:4px">Tệp được xử lý trên máy tính của bạn thông qua bộ đọc cục bộ, không tải lên website.</div></div>
    <input type="file" id="proteusFile" accept=".pdsprj" style="max-width:330px">
-   <button class="btn primary" id="proteusAnalyze">Phân tích sơ đồ</button>
+   <button type="button" class="btn primary" id="proteusAnalyze">Phân tích sơ đồ</button>
   </div>
   <div id="proteusStatus" class="statusline" role="status" aria-live="polite">Đang kiểm tra kết nối tới bộ đọc trên máy tính...</div>
   <div class="muted" style="font-size:12px;margin-top:5px">Nếu bộ đọc chưa chạy: mở thư mục tools/proteus-agent trong mã nguồn EasyMCU và chạy start-proteus-agent.bat.</div>
@@ -207,10 +207,10 @@
  <div id="proteusResults" class="hidden">
   <div class="grid stats" id="proteusStats"></div>
   <div class="panel" id="proteusSchematic">
-   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Sơ đồ mạch được dựng từ tệp Proteus</h3><span class="muted" style="font-size:12px">Hiển thị tọa độ dây và vị trí linh kiện</span></div>
-   <div class="proteus-drawing-toolbar"><label for="proteusSheet"><b>Trang sơ đồ:</b></label><select id="proteusSheet" aria-label="Chọn trang sơ đồ"></select><span id="proteusSelectedPart" class="muted">Chọn một linh kiện trên sơ đồ để xem thông tin.</span></div>
+   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Sơ đồ mạch được dựng từ tệp Proteus</h3><span class="muted" style="font-size:12px">Dựng lại đường nối và chân linh kiện từ dữ liệu Proteus</span></div>
+   <div class="proteus-drawing-toolbar"><label for="proteusSheet"><b>Trang sơ đồ:</b></label><select id="proteusSheet" aria-label="Chọn trang sơ đồ"></select><button type="button" class="btn primary" id="proteusNativeRender">Xuất hình chuẩn bằng Proteus</button><span id="proteusSelectedPart" class="muted">Chọn một linh kiện trên sơ đồ để xem thông tin.</span></div>
    <div id="proteusCanvas" class="proteus-canvas" role="img" aria-label="Sơ đồ nguyên lý Proteus được dựng lại"></div>
-   <div class="proteus-render-note">Lưu ý: Đây là bản dựng hình học từ tọa độ dây và vị trí linh kiện trong ROOT.DSN, chưa phải bản sao chính xác ký hiệu thư viện Proteus. Hình dạng symbol và tọa độ từng chân sẽ được bổ sung ở bước tiếp theo.</div>
+   <div id="proteusRenderNote" class="proteus-render-note">Ưu tiên ảnh sơ đồ nguyên bản nếu project có PREVIEW/ROOT.SVG.</div>
   </div>
   <div class="panel" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">2. Linh kiện nhận diện được</h3><button class="btn" id="proteusExport">Tải báo cáo JSON</button></div><div class="tablewrap" style="margin-top:12px"><table class="table"><thead><tr><th>Tham chiếu</th><th>Giá trị / mã</th><th>Device</th><th>Package</th><th>Số chân</th><th>Chân và trạng thái kết nối</th></tr></thead><tbody id="proteusComponents"></tbody></table></div></div>
   <div class="panel" style="margin-bottom:14px"><h3>3. Các đường kết nối (Netlist)</h3><div class="tablewrap"><table class="table"><thead><tr><th>Tên Net</th><th>Các chân được nối chung</th><th>Terminal / nhãn</th></tr></thead><tbody id="proteusNets"></tbody></table></div></div>
@@ -908,7 +908,7 @@ el("circuitModal").addEventListener("click",function(e){if(e.target===el("circui
 document.addEventListener("keydown",function(e){if(e.key==="Escape")circuitClose()});
 
 /* EasyMCU Proteus Reader UI - local processing agent */
-var proteusLastReport=null;
+var proteusLastReport=null;var proteusPreviewUrl=null;var proteusLastPayload=null;
 function proteusSetStatus(message,kind){var x=document.getElementById("proteusStatus");if(x){x.textContent=message;x.className="statusline "+(kind||"")}}
 function proteusBadge(state,label){var x=document.getElementById("proteusAgentBadge");if(!x)return;x.textContent=label;x.className=state}
 async function proteusCheckAgent(){try{var r=await fetch("http://127.0.0.1:8765/api/health",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);var j=await r.json();if(!j.ok)throw new Error("Bộ đọc chưa sẵn sàng");proteusBadge("ok","Bộ đọc đã kết nối");proteusSetStatus("Đã kết nối bộ đọc Proteus trên máy tính. Bạn có thể chọn tệp .pdsprj.","ok");return true}catch(e){proteusBadge("error","Chưa kết nối bộ đọc");proteusSetStatus("Chưa kết nối được bộ đọc cục bộ. Hãy chạy tools/proteus-agent/start-proteus-agent.bat trên máy tính rồi tải lại trang. Chi tiết: "+e.message,"error");return false}}
@@ -917,32 +917,121 @@ function proteusCell(v){return escHTML(v==null?"":v)}
 var proteusSelectedRef=null;
 function proteusDrawSheet(sheetIndex){
  var r=proteusLastReport&&proteusLastReport.result;if(!r)return;
- var wires=(r.wires||[]).filter(function(w){return w.sheet===sheetIndex}),parts=(r.components||[]).filter(function(c){return c.sheet===sheetIndex}),terms=(r.terminals||[]).filter(function(t){return t.sheet===sheetIndex}),joints=(r.junctions||[]).filter(function(j){return j.sheet===sheetIndex});
- var xs=[],ys=[];wires.forEach(function(w){(w.points||[]).forEach(function(p){xs.push(Number(p.x));ys.push(Number(p.y))})});parts.forEach(function(c){xs.push(Number(c.x));ys.push(Number(c.y))});terms.forEach(function(t){xs.push(Number(t.x));ys.push(Number(t.y))});
+ var canvas=document.getElementById("proteusCanvas");
+ var rootSheet=(r.sheets&&r.sheets.length)?r.sheets[0].index:0;
+ if(r.previewSvg && sheetIndex===rootSheet){
+  if(proteusPreviewUrl)URL.revokeObjectURL(proteusPreviewUrl);
+  proteusPreviewUrl=URL.createObjectURL(new Blob([r.previewSvg],{type:"image/svg+xml;charset=utf-8"}));
+  var original=document.createElement("img");original.className="proteus-native-preview";original.alt="Sơ đồ nguyên bản được Proteus xuất từ project";original.src=proteusPreviewUrl;
+  canvas.replaceChildren(original);
+  document.getElementById("proteusRenderNote").textContent="Đang hiển thị PREVIEW/ROOT.SVG do Proteus tạo và lưu trong project — giữ nguyên ký hiệu, bố cục và đường nối gốc. Đây không phải hình vẽ ước lượng của EasyMCU.";
+  return;
+ }
+ if(!r.previewSvg && sheetIndex===rootSheet){
+  document.getElementById("proteusRenderNote").textContent="Project không có PREVIEW/ROOT.SVG. Hình bên dưới chỉ là bản dựng kỹ thuật từ tọa độ và kết nối; chưa thể coi là bản sao nguyên bản Proteus.";
+ }
+ var wires=(r.wires||[]).filter(function(w){return w.sheet===sheetIndex&&w.points&&w.points.length>1}),parts=(r.components||[]).filter(function(c){return c.sheet===sheetIndex}),terms=(r.terminals||[]).filter(function(t){return t.sheet===sheetIndex}),joints=(r.junctions||[]).filter(function(j){return j.sheet===sheetIndex});
+ var xs=[],ys=[];
+ wires.forEach(function(w){w.points.forEach(function(p){xs.push(Number(p.x));ys.push(Number(p.y))})});
+ parts.forEach(function(c){xs.push(Number(c.x));ys.push(Number(c.y));(c.pins||[]).forEach(function(p){if(p.position){xs.push(Number(p.position.x));ys.push(Number(p.position.y))}})});
+ terms.forEach(function(t){xs.push(Number(t.x));ys.push(Number(t.y))});
  if(!xs.length){document.getElementById("proteusCanvas").innerHTML='<div class="empty-row">Trang này chưa có dữ liệu tọa độ để dựng hình.</div>';return}
- var minX=Math.min.apply(null,xs)-2600,maxX=Math.max.apply(null,xs)+2600,minY=Math.min.apply(null,ys)-1800,maxY=Math.max.apply(null,ys)+1800;
- var width=Math.max(5000,maxX-minX),height=Math.max(4000,maxY-minY);
+ var spanX=Math.max(1,Math.max.apply(null,xs)-Math.min.apply(null,xs)),spanY=Math.max(1,Math.max.apply(null,ys)-Math.min.apply(null,ys));
+ var pad=Math.max(700,Math.min(2200,Math.max(spanX,spanY)*.055));
+ var minX=Math.min.apply(null,xs)-pad,maxX=Math.max.apply(null,xs)+pad,minY=Math.min.apply(null,ys)-pad,maxY=Math.max.apply(null,ys)+pad;
+ var width=maxX-minX,height=maxY-minY;
  function px(x){return Number(x)-minX}function py(y){return maxY-Number(y)}
+ function line(x1,y1,x2,y2,cls){return '<line class="'+(cls||'proteus-lead')+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>'}
  var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="xMidYMid meet">';
- wires.forEach(function(w){var pts=(w.points||[]).map(function(p){return px(p.x)+","+py(p.y)}).join(" ");if(pts)svg+='<polyline class="proteus-wire '+(w.bus?'proteus-bus':'')+'" points="'+pts+'"/>';if(w.label&&w.points&&w.points.length){var p=w.points[0];svg+='<text x="'+(px(p.x)+100)+'" y="'+(py(p.y)-100)+'" font-size="220" fill="#176b9e">'+proteusCell(w.label)+'</text>'}});
- joints.forEach(function(j){svg+='<circle class="proteus-junction" cx="'+px(j.x)+'" cy="'+py(j.y)+'" r="75"/>'});
- terms.forEach(function(t){svg+='<circle class="proteus-terminal" cx="'+px(t.x)+'" cy="'+py(t.y)+'" r="105"/><text x="'+(px(t.x)+130)+'" y="'+(py(t.y)-100)+'" font-size="190" fill="#176b9e">'+proteusCell(t.label||t.kind)+'</text>'});
- parts.forEach(function(c){var x=px(c.x),y=py(c.y),w=1700,h=850,sel=proteusSelectedRef===c.ref?' selected':'';svg+='<g class="proteus-part'+sel+'" data-proteus-ref="'+proteusCell(c.ref)+'"><rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'"/><text class="ref" x="'+x+'" y="'+(y-35)+'">'+proteusCell(c.ref)+'</text><text class="value" x="'+x+'" y="'+(y+245)+'">'+proteusCell(c.value||c.device)+'</text></g>'});
+ // Dây nối lấy trực tiếp từ các đoạn polyline trong ROOT.DSN.
+ wires.forEach(function(w){var pts=w.points.map(function(p){return px(p.x)+","+py(p.y)}).join(" ");svg+='<polyline class="proteus-wire '+(w.bus?'proteus-bus':'')+'" points="'+pts+'"/>';if(w.label){var p=w.points[0];svg+='<text class="proteus-net-label" x="'+(px(p.x)+90)+'" y="'+(py(p.y)-90)+'">'+proteusCell(w.label)+'</text>'}});
+ joints.forEach(function(j){svg+='<circle class="proteus-junction" cx="'+px(j.x)+'" cy="'+py(j.y)+'" r="65"/>'});
+ terms.forEach(function(t){svg+='<circle class="proteus-terminal" cx="'+px(t.x)+'" cy="'+py(t.y)+'" r="85"/><text class="proteus-net-label" x="'+(px(t.x)+120)+'" y="'+(py(t.y)-90)+'">'+proteusCell(t.label||t.kind)+'</text>'});
+ parts.forEach(function(c){
+  var pins=(c.pins||[]).filter(function(p){return p.position&&Number.isFinite(Number(p.position.x))&&Number.isFinite(Number(p.position.y))}).map(function(p){return {data:p,x:px(p.position.x),y:py(p.position.y)}});
+  var selected=proteusSelectedRef===c.ref,cls='proteus-part'+(selected?' selected':'');
+  var isTwoPin=Number(c.pinCount)===2&&pins.length>=2;
+  var isRes=/^R\d*/i.test(c.ref||'')||/RES|RESIST/i.test((c.device||'')+' '+(c.value||''));
+  var isLed=/LED|DIODE/i.test((c.device||'')+' '+(c.value||''))||/^D\d+/i.test(c.ref||'');
+  var isCap=/^C\d*/i.test(c.ref||'')||/CAPACITOR/i.test(c.device||'');
+  if(isTwoPin){
+   var a=pins[0],b=pins[1],dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),angle=Math.atan2(dy,dx)*180/Math.PI,cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+   var half=Math.max(100,Math.min(dist*.28,520)),thick=Math.max(65,Math.min(dist*.12,180));
+   svg+='<g class="'+cls+'" data-proteus-ref="'+proteusCell(c.ref)+'" transform="translate('+cx+' '+cy+') rotate('+angle+')">';
+   svg+=line(-dist/2,0,-half,0)+line(half,0,dist/2,0);
+   if(isRes){
+    var zig=[[-half,0],[-half*.72,-thick],[-half*.48,thick],[-half*.24,-thick],[0,thick],[half*.24,-thick],[half*.48,thick],[half*.72,-thick],[half,0]].map(function(p){return p.join(',')}).join(' ');
+    svg+='<polyline class="proteus-symbol-line" points="'+zig+'"/>';
+   }else if(isLed){
+    svg+='<polygon class="proteus-symbol-fill" points="'+(-half*.55)+','+(-thick)+' '+(half*.45)+',0 '+(-half*.55)+','+thick+'"/><line class="proteus-symbol-line" x1="'+(half*.48)+'" y1="'+(-thick*1.15)+'" x2="'+(half*.48)+'" y2="'+(thick*1.15)+'"/><path class="proteus-symbol-line" d="M '+(-half*.15)+' '+(-thick*1.55)+' l '+(thick*.45)+' '+(-thick*.45)+' m '+(-thick*.45)+' '+(thick*.45)+' l '+(-thick*.05)+' '+(-thick*.55)+' M '+(half*.15)+' '+(-thick*1.15)+' l '+(thick*.45)+' '+(-thick*.45)+' m '+(-thick*.45)+' '+(thick*.45)+' l '+(-thick*.05)+' '+(-thick*.55)+'"/>';
+   }else if(isCap){
+    svg+='<line class="proteus-symbol-line" x1="'+(-thick*.18)+'" y1="'+(-thick*1.4)+'" x2="'+(-thick*.18)+'" y2="'+(thick*1.4)+'"/><line class="proteus-symbol-line" x1="'+(thick*.5)+'" y1="'+(-thick*1.4)+'" x2="'+(thick*.5)+'" y2="'+(thick*1.4)+'"/>';
+   }else{
+    svg+='<rect class="proteus-symbol-box" x="'+(-half*.48)+'" y="'+(-thick)+'" width="'+(half*.96)+'" height="'+(thick*2)+'"/>';
+   }
+   svg+='<text class="proteus-ref" x="0" y="'+(-thick*1.8)+'">'+proteusCell(c.ref)+'</text><text class="proteus-value" x="0" y="'+(thick*2.35)+'">'+proteusCell(c.value||c.device)+'</text></g>';
+  }else{
+   var left=pins.filter(function(p){return p.x<(pins.reduce(function(s,p){return s+p.x},0)/(pins.length||1))}),right=pins.filter(function(p){return p.x>=(pins.reduce(function(s,p){return s+p.x},0)/(pins.length||1))});
+   var centerX=pins.length?(pins.reduce(function(s,p){return s+p.x},0)/pins.length):px(c.x),top=pins.length?Math.min.apply(null,pins.map(function(p){return p.y})):py(c.y)-700,bottom=pins.length?Math.max.apply(null,pins.map(function(p){return p.y})):py(c.y)+700;
+   var pitch=120;var sortedY=pins.map(function(p){return p.y}).sort(function(a,b){return a-b}),gaps=[];for(var q=1;q<sortedY.length;q++){var gap=sortedY[q]-sortedY[q-1];if(gap>10)gaps.push(gap)}if(gaps.length)pitch=gaps.sort(function(a,b){return a-b})[Math.floor(gaps.length/2)];
+   var lead=Math.max(70,Math.min(pitch*.65,220)),leftX=left.length?left.reduce(function(s,p){return s+p.x},0)/left.length:centerX-450,rightX=right.length?right.reduce(function(s,p){return s+p.x},0)/right.length:centerX+450;
+   var bx1=left.length?leftX+lead:centerX-450,bx2=right.length?rightX-lead:centerX+450;if(bx2-bx1<250){bx1=centerX-420;bx2=centerX+420}
+   var by1=top-pitch*.55,by2=bottom+pitch*.55;
+   svg+='<g class="'+cls+'" data-proteus-ref="'+proteusCell(c.ref)+'"><rect class="proteus-chip-body" x="'+bx1+'" y="'+by1+'" width="'+(bx2-bx1)+'" height="'+(by2-by1)+'" rx="35"/>';
+   pins.forEach(function(p){var isLeft=p.x<centerX,edge=isLeft?bx1:bx2,inside=isLeft?Math.min(p.x,edge):Math.max(p.x,edge);svg+=line(p.x,p.y,edge,p.y);var label=(p.data.number||p.data.index)+' '+(p.data.name||'');svg+='<text class="proteus-pin-label" text-anchor="'+(isLeft?'end':'start')+'" x="'+(isLeft?p.x-55:p.x+55)+'" y="'+(p.y+28)+'">'+proteusCell(label)+'</text>'});
+   svg+='<text class="proteus-chip-ref" x="'+((bx1+bx2)/2)+'" y="'+((by1+by2)/2-35)+'">'+proteusCell(c.ref)+'</text><text class="proteus-chip-value" x="'+((bx1+bx2)/2)+'" y="'+((by1+by2)/2+120)+'">'+proteusCell(c.value||c.device)+'</text></g>';
+  }
+ });
  svg+='</svg>';document.getElementById("proteusCanvas").innerHTML=svg;
  document.getElementById("proteusCanvas").querySelectorAll("[data-proteus-ref]").forEach(function(node){node.addEventListener("click",function(){proteusSelectedRef=node.getAttribute("data-proteus-ref");proteusDrawSheet(sheetIndex);var c=(r.components||[]).find(function(x){return x.ref===proteusSelectedRef});document.getElementById("proteusSelectedPart").textContent=c?c.ref+" · "+(c.value||c.device)+" · "+c.pinCount+" chân":"Chưa chọn linh kiện"})});
 }
 function proteusSetupDrawing(result){
- var select=document.getElementById("proteusSheet"),sheets=result.sheets||[];select.innerHTML=sheets.map(function(s){return '<option value="'+s.index+'">'+proteusCell(s.name||("Sheet "+(s.index+1)))+'</option>'}).join("");
- if(!sheets.length){select.innerHTML='<option value="0">Sheet 1</option>'}
+ var select=document.getElementById("proteusSheet"),sheets=result.sheets||[];
+ select.innerHTML=sheets.map(function(s){return '<option value="'+s.index+'">'+proteusCell(s.name||("Sheet "+(s.index+1)))+'</option>'}).join("");
+ if(!sheets.length)select.innerHTML='<option value="0">Sheet 1</option>';
+ var best=sheets.length?sheets[0].index:0,bestScore=-1;
+ if(result.previewSvg && sheets.length) best=sheets[0].index;
+ sheets.forEach(function(s){var count=(result.components||[]).filter(function(c){return c.sheet===s.index}).length,wireCount=(result.wires||[]).filter(function(w){return w.sheet===s.index}).length,score=count*1000+wireCount;if(score>bestScore){bestScore=score;best=s.index}});
+ select.value=String(best);
  select.onchange=function(){proteusSelectedRef=null;proteusDrawSheet(Number(select.value))};
  proteusSelectedRef=null;proteusDrawSheet(Number(select.value||0));
 }
-function proteusRender(data){proteusLastReport=data;var result=data.result,stats=result.summary;document.getElementById("proteusResults").classList.remove("hidden");proteusSetupDrawing(result);document.getElementById("proteusStats").innerHTML=[["Tệp",data.fileName],["Sheet",stats.sheets],["Linh kiện",stats.components],["Dây nối",stats.wires],["Net",stats.nets],["Chân hở",stats.unconnectedPins]].map(function(x){return '<div class="stat"><small>'+proteusCell(x[0])+'</small><strong style="font-size:18px">'+proteusCell(x[1])+'</strong></div>'}).join("");
+function proteusRender(data){proteusLastReport=data;var result=data.result,stats=result.summary;document.getElementById("proteusResults").classList.remove("hidden");proteusSetupDrawing(result);document.getElementById("proteusStats").innerHTML=[["Project",data.fileName],["Linh kiện nhận diện",stats.components]].map(function(x){return '<div class="stat"><small>'+proteusCell(x[0])+'</small><strong style="font-size:18px">'+proteusCell(x[1])+'</strong></div>'}).join("");
  var netByPin={};(result.nets||[]).forEach(function(n){(n.nodes||[]).forEach(function(p){netByPin[p.ref+"."+p.pin]=n.name})});
  document.getElementById("proteusComponents").innerHTML=(result.components||[]).map(function(c){var pinHtml=(c.pins||[]).map(function(p){var label=(p.name||("Pin "+p.index))+(p.number?" ("+p.number+")":"");var net=netByPin[c.ref+"."+p.name]||netByPin[c.ref+"."+p.number];return '<span class="net-pin">'+proteusCell(label)+' '+(net?"→ "+proteusCell(net):'<span class="pin-free">· chưa nối</span>')+'</span>'}).join("");return '<tr><td><b>'+proteusCell(c.ref)+'</b></td><td>'+proteusCell(c.value)+'</td><td>'+proteusCell(c.device)+'</td><td>'+proteusCell(c.package||"—")+'</td><td>'+proteusCell(c.pinCount)+'</td><td>'+pinHtml+'</td></tr>'}).join("")||'<tr><td colspan="6" class="empty-row">Không nhận diện được linh kiện.</td></tr>';
  document.getElementById("proteusNets").innerHTML=(result.nets||[]).map(function(n){var nodes=(n.nodes||[]).map(function(p){return '<span class="net-pin">'+proteusCell(p.ref)+"."+proteusCell(p.pin)+(p.number?" ("+proteusCell(p.number)+")":"")+(p.implicit?" · nguồn ẩn":"")+"</span>"}).join("");var terms=(n.terminals||[]).map(function(t){return proteusCell(t.kind)+(t.label?" · "+proteusCell(t.label):"")}).join(", ");return "<tr><td><b>"+proteusCell(n.name)+"</b>"+(n.aliases&&n.aliases.length?"<br><small>"+proteusCell(n.aliases.join(", "))+"</small>":"")+"</td><td>"+(nodes||"—")+"</td><td>"+(terms||"—")+"</td></tr>"}).join("")||'<tr><td colspan="3" class="empty-row">Chưa có Net nào được dựng.</td></tr>';
  document.getElementById("proteusUnconnected").innerHTML=(result.unconnected||[]).map(function(p){return "<tr><td>"+proteusCell(p.ref)+"</td><td>"+proteusCell(p.pin)+"</td><td>"+proteusCell(p.number)+"</td></tr>"}).join("")||'<tr><td colspan="3" class="empty-row">Không có chân hở được ghi nhận.</td></tr>';
  document.getElementById("proteusWarnings").innerHTML=(result.warnings||[]).map(function(w){return "<li>"+proteusCell(w)+"</li>"}).join("")||"<li>Không có cảnh báo từ bộ phân tích.</li>";document.getElementById("proteusNotes").innerHTML=(result.notes||[]).map(function(n){return "<p>"+proteusCell(n)+"</p>"}).join("");proteusSetStatus("Đã phân tích xong: "+stats.components+" linh kiện, "+stats.nets+" Net. Hãy kiểm tra bảng kết nối bên dưới.","ok")}
-document.getElementById("proteusAnalyze").addEventListener("click",async function(){var input=document.getElementById("proteusFile"),file=input.files&&input.files[0];if(!file){proteusSetStatus("Bạn chưa chọn tệp .pdsprj.","error");return}if(!/\\.pdsprj$/i.test(file.name)){proteusSetStatus("Chỉ hỗ trợ tệp .pdsprj trong bản thử nghiệm.","error");return}var btn=this;btn.disabled=true;btn.textContent="Đang phân tích...";proteusSetStatus("Đang gửi tệp tới bộ đọc cục bộ và dựng lại kết nối chân...");try{var ok=await proteusCheckAgent();if(!ok)throw new Error("Bộ đọc cục bộ chưa chạy.");var payload={fileName:file.name,data:proteusBase64(await file.arrayBuffer())};var response=await fetch("http://127.0.0.1:8765/api/proteus/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});var body=await response.json();if(!response.ok||!body.ok)throw new Error(body.error||"Không phân tích được tệp.");proteusRender(body)}catch(e){proteusSetStatus("Phân tích thất bại: "+e.message,"error")}finally{btn.disabled=false;btn.textContent="Phân tích sơ đồ"}});
+document.getElementById("proteusAnalyze").addEventListener("click",async function(){var input=document.getElementById("proteusFile"),file=input.files&&input.files[0];if(!file){proteusSetStatus("Bạn chưa chọn tệp .pdsprj.","error");return}if(!/\.pdsprj$/i.test(file.name)){proteusSetStatus("Chỉ hỗ trợ tệp .pdsprj trong bản thử nghiệm.","error");return}var btn=this;btn.disabled=true;btn.textContent="Đang phân tích...";proteusSetStatus("Đang gửi tệp tới bộ đọc cục bộ và dựng lại kết nối chân...");try{var ok=await proteusCheckAgent();if(!ok)throw new Error("Bộ đọc cục bộ chưa chạy.");var payload={fileName:file.name,data:proteusBase64(await file.arrayBuffer())};proteusLastPayload=payload;var response=await fetch("http://127.0.0.1:8765/api/proteus/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});var body=await response.json();if(!response.ok||!body.ok)throw new Error(body.error||"Không phân tích được tệp.");proteusRender(body)}catch(e){proteusSetStatus("Phân tích thất bại: "+e.message,"error")}finally{btn.disabled=false;btn.textContent="Phân tích sơ đồ"}});
+document.getElementById("proteusNativeRender").addEventListener("click",async function(){
+ var btn=this,note=document.getElementById("proteusRenderNote");
+ if(!proteusLastPayload){note.textContent="Chưa có dữ liệu project. Hãy chọn tệp .pdsprj và bấm Phân tích sơ đồ trước.";proteusSetStatus("Chưa có project để xuất hình.","error");return}
+ btn.disabled=true;btn.textContent="Đang kết nối...";
+ note.textContent="Đã nhận thao tác. Đang kiểm tra bộ đọc cục bộ...";
+ proteusSetStatus("Đang kiểm tra bộ đọc và chuẩn bị mở Proteus...");
+ try{
+  var health=await fetch("http://127.0.0.1:8765/api/health",{cache:"no-store"});
+  if(!health.ok)throw new Error("Không kết nối được bộ đọc cục bộ (HTTP "+health.status+"). Hãy đóng cửa sổ bộ đọc cũ và chạy lại start-proteus-agent.bat.");
+  var healthData=await health.json();
+  if(!healthData.ok)throw new Error("Bộ đọc cục bộ chưa sẵn sàng.");
+  btn.textContent="Đang xuất bằng Proteus...";
+  note.textContent="Bộ đọc đã kết nối. Đang mở bản sao tạm bằng Proteus và yêu cầu xuất ảnh. Có thể mất 1–2 phút...";
+  proteusSetStatus("Đang xuất sơ đồ bằng Proteus. Vui lòng chờ, không bấm liên tục.");
+  var response=await fetch("http://127.0.0.1:8765/api/proteus/render",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(proteusLastPayload)});
+  var body=await response.json();
+  if(!response.ok||!body.ok)throw new Error(body.error||("Bộ đọc trả về HTTP "+response.status+". Hãy khởi động lại bộ đọc cục bộ."));
+  if(!body.imageData)throw new Error("Proteus không trả về dữ liệu ảnh.");
+  var binary=atob(body.imageData),bytes=new Uint8Array(binary.length);for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  if(proteusPreviewUrl)URL.revokeObjectURL(proteusPreviewUrl);
+  proteusPreviewUrl=URL.createObjectURL(new Blob([bytes],{type:body.mimeType||"image/png"}));
+  var img=document.createElement("img");img.className="proteus-native-preview";img.alt="Sơ đồ nguyên bản do Proteus xuất";img.src=proteusPreviewUrl;
+  document.getElementById("proteusCanvas").replaceChildren(img);
+  note.textContent="Ảnh sơ đồ được xuất trực tiếp từ Proteus trên bản sao tạm. Tệp project gốc không bị chỉnh sửa.";
+  proteusSetStatus("Đã nhận ảnh sơ đồ nguyên bản từ Proteus.","ok");
+ }catch(e){
+  note.textContent="Không xuất được hình: "+e.message;
+  proteusSetStatus("Xuất hình bằng Proteus thất bại: "+e.message,"error");
+ }finally{btn.disabled=false;btn.textContent="Xuất hình chuẩn bằng Proteus"}
+});
 document.getElementById("proteusExport").addEventListener("click",function(){if(!proteusLastReport)return;var blob=new Blob([JSON.stringify(proteusLastReport,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="EasyMCU-Proteus-analysis.json";a.click();URL.revokeObjectURL(url)});
 </script></body></html>
