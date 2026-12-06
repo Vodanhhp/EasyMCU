@@ -106,7 +106,7 @@ const server = http.createServer(async (req,res) => {
     await fs.writeFile(source,code,{encoding:"ascii"});
 
     const env = {...process.env,C51INC:includeDir,C51LIB:libraryDir};
-    const compile = await run(compiler,[source,"OBJECT("+object+")","PRINT("+path.join(work,base+".lst")+")"],work,env);
+    const compile = await run(compiler,[source,`OBJECT("${object}")`,`PRINT("${path.join(work,base+".lst")}")`],work,env);
     if (compile.code !== 0 || !(await exists(object))) {
       return send(res,200,{ok:false,stage:"compile",log:compile.output || "Keil C51 khong tao duoc tep OBJ.",exitCode:compile.code},ALLOWED_ORIGIN);
     }
@@ -115,7 +115,7 @@ const server = http.createServer(async (req,res) => {
     if (link.code !== 0 || !(await exists(absolute))) {
       return send(res,200,{ok:false,stage:"link",log:link.output || "BL51 khong tao duoc tep ABS.",exitCode:link.code},ALLOWED_ORIGIN);
     }
-    const convert = await run(hexTool,[absolute,"HEXFILE("+hex+")"],work,env);
+    const convert = await run(hexTool,[absolute,`HEXFILE("${hex}")`],work,env);
     if (convert.code !== 0 || !(await exists(hex))) {
       return send(res,200,{ok:false,stage:"hex",log:convert.output || "OH51 khong tao duoc tep HEX.",exitCode:convert.code},ALLOWED_ORIGIN);
     }
