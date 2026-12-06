@@ -98,7 +98,8 @@ try {
   $ok = [EasyMcuWin32]::Children($dialog) | Where-Object { [EasyMcuWin32]::Class($_) -eq "Button" -and [EasyMcuWin32]::Text($_) -replace "&","" -eq "OK" } | Select-Object -First 1
   if (-not $ok) { throw "Không tìm thấy nút OK trong hộp thoại Export Bitmap." }
 
-  if ([System.Windows.Forms.Clipboard]::ContainsText()) { $oldClipboardText=[System.Windows.Forms.Clipboard]::GetText() }
+  if ([System.Windows.Forms.Clipboard]::ContainsImage()) { $oldClipboardImage=[System.Windows.Forms.Clipboard]::GetImage().Clone() }
+  elseif ([System.Windows.Forms.Clipboard]::ContainsText()) { $oldClipboardText=[System.Windows.Forms.Clipboard]::GetText() }
   [System.Windows.Forms.Clipboard]::Clear()
   [void][EasyMcuWin32]::SendMessage($ok,0x00F5,[IntPtr]::Zero,[IntPtr]::Zero)
 
@@ -116,7 +117,8 @@ try {
 }
 finally {
   try {
-    if ($oldClipboardText -ne $null) { [System.Windows.Forms.Clipboard]::SetText($oldClipboardText) }
+    if ($oldClipboardImage) { [System.Windows.Forms.Clipboard]::SetImage($oldClipboardImage); $oldClipboardImage.Dispose() }
+    elseif ($oldClipboardText -ne $null) { [System.Windows.Forms.Clipboard]::SetText($oldClipboardText) }
   } catch {}
   if ($proc -and -not $proc.HasExited) {
     if ($main -ne [IntPtr]::Zero) { [void][EasyMcuWin32]::PostMessage($main,0x0010,[IntPtr]::Zero,[IntPtr]::Zero) }
