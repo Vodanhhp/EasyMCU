@@ -15,6 +15,12 @@
     repeat: ["lap lai", "lap vo han", "lien tuc", "mai mai", "khong dung"]
   };
 
+  var vocabulary = DEFAULT_VOCAB;
+  var ready = (typeof fetch === "function" ? fetch("./data/request-vocabulary-vi.json") : Promise.reject(new Error("fetch unavailable")))
+    .then(function (response) { if (!response.ok) throw new Error("Vocabulary HTTP " + response.status); return response.json(); })
+    .then(function (data) { if (data && data.synonyms) { Object.keys(data.synonyms).forEach(function (key) { if (Array.isArray(data.synonyms[key])) vocabulary[key] = unique(DEFAULT_VOCAB[key] || []).concat(data.synonyms[key].map(ascii)); }); } })
+    .catch(function () { /* Dung tu dien mac dinh neu khong tai duoc JSON. */ });
+
   function ascii(text) {
     return String(text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[đĐ]/g, function (c) { return c === "đ" ? "d" : "D"; })
@@ -48,15 +54,15 @@
     var components = [];
     var countMatch = text.match(/(?:\b(\d+)\s*(?:con|chiec|bong)?\s*(?:led|den)\b|\b(?:led|den)\s*(?:x|:)?\s*(\d+)\b)/i);
     var count = countMatch ? Number(countMatch[1] || countMatch[2]) : null;
-    var isLed = hasAny(text, DEFAULT_VOCAB.led);
+    var isLed = hasAny(text, vocabulary.led);
     var port = parsePort(text);
     var pins = parsePins(original);
-    var pingpong = hasAny(text, DEFAULT_VOCAB.pingpong) ||
-      (hasAny(text, DEFAULT_VOCAB.sequential) && hasAny(text, DEFAULT_VOCAB.left) && hasAny(text, DEFAULT_VOCAB.right));
-    var blink = hasAny(text, DEFAULT_VOCAB.blink);
-    var button = hasAny(text, DEFAULT_VOCAB.button);
+    var pingpong = hasAny(text, vocabulary.pingpong) ||
+      (hasAny(text, vocabulary.sequential) && hasAny(text, vocabulary.left) && hasAny(text, vocabulary.right));
+    var blink = hasAny(text, vocabulary.blink);
+    var button = hasAny(text, vocabulary.button);
     var delay = parseDelay(text);
-    var explicitRepeat = hasAny(text, DEFAULT_VOCAB.repeat);
+    var explicitRepeat = hasAny(text, vocabulary.repeat);
 
     if (count !== null && isLed) {
       facts.push("Số lượng LED được nêu rõ: " + count + ".");
@@ -135,6 +141,7 @@
 
   root.EasyMCURequestAnalyzer = {
     analyze: analyze,
+    ready: ready,
     normalize: ascii,
     version: "1.0.0"
   };
