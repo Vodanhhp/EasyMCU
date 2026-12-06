@@ -50,16 +50,22 @@
    <div class="layer-actions"><button class="btn" id="backLayer3">← Về lớp 3</button><div><button class="btn" id="copyLayer4">Sao chép mã</button> <button class="btn primary" id="downloadLayer4">↓ Tải mã C</button></div></div>
    <div class="layer-status" id="layer4Status" aria-live="polite"></div>
    <div class="layer-summary" style="margin-top:18px">
-    <b>BUOC CUOI - BIEN DICH HEX BANG KEIL C51</b>
-    <ol style="margin:8px 0 8px 20px;padding:0">
-     <li>Tai tep ma nguon .c tu EasyMCU.</li>
-     <li>Mo Keil uVision, tao project moi va chon dung vi dieu khien AT89S52 / AT89S51 / AT89C51.</li>
-     <li>Dat tan so thach anh trong Target Options trung voi cau hinh o Lop 3.</li>
-     <li>Them tep .c vao Source Group, bat muc Create HEX File trong tab Output.</li>
-     <li>Chon Build Target. Neu khong co loi, Keil tao tep .hex trong thu muc Objects.</li>
-     <li>Nap tep HEX vao IC bang mach nap hoac mo trong Proteus de kiem tra.</li>
+    <b>BUOC CUOI - BIEN DICH HEX BANG KEIL C51 TREN MAY TINH</b>
+    <p>Mo chuong trinh EasyMCU Keil Agent tren Windows truoc khi bien dich.</p>
+    <div class="layer-actions">
+     <button class="btn" id="checkKeil">Kiem tra Keil</button>
+     <button class="btn primary" id="compileHex">Bien dich HEX</button>
+     <button class="btn" id="downloadHex" disabled>↓ Tai tep HEX</button>
+    </div>
+    <div class="layer-status" id="hexStatus" aria-live="polite"></div>
+    <pre id="keilLog" class="layer-code" style="max-height:180px;white-space:pre-wrap" hidden></pre>
+    <ol style="margin:12px 0 8px 20px;padding:0">
+     <li>Tai thu muc tools/keil-agent tu ma nguon EasyMCU ve may Windows.</li>
+     <li>Mo tep start-keil-agent.bat va de cua so lenh chay.</li>
+     <li>Quay lai day, chon Kiem tra Keil roi Bien dich HEX.</li>
+     <li>Neu thanh cong, chon Tai tep HEX de nap vao IC hoac mo trong Proteus.</li>
     </ol>
-    <p style="margin:8px 0 0"><b>Luu y:</b> EasyMCU hien moi tao ma C va huong dan. Trinh duyet chua truc tiep chay Keil C51, nen tep HEX chi duoc tao sau khi ban Build thanh cong trong Keil uVision tren may tinh.</p>
+    <p style="margin:8px 0 0"><b>Luu y:</b> May tinh can cai Node.js va Keil C51 day du. Tan so thach anh trong ma nguon la thong tin cau hinh; ham delay phan mem van can hieu chinh va kiem tra tren mach that.</p>
    </div>
   </div>
  </div>
@@ -348,6 +354,46 @@ function flowBuildCode(){
  out.push("}","");
  return out.join("\n");
 }
+var easyFlowHexText="";
+function flowHexStatus(message,ok){
+ var node=el("hexStatus");node.textContent=message;node.className="layer-status "+(ok?"ok":"error");
+}
+async function flowCheckKeil(){
+ flowHexStatus("Dang kiem tra chuong trinh ho tro va bo cong cu Keil...",true);
+ try{
+  var response=await fetch("http://127.0.0.1:17321/health",{cache:"no-store"});
+  var data=await response.json();
+  if(!data.ok){flowHexStatus("Da ket noi EasyMCU Agent nhung chua tim thay du bo cong cu Keil C51. Kiem tra lai duong dan C51/BIN va C51/LIB.",false);return false}
+  flowHexStatus("Da ket noi. Tim thay C51.EXE, BL51.EXE va OH51.EXE. San sang bien dich.",true);
+  return true;
+ }catch(err){
+  flowHexStatus("Chua ket noi duoc. Hay mo tools/keil-agent/start-keil-agent.bat tren may Windows, giu cua so lenh dang chay roi thu lai.",false);
+  return false;
+ }
+}
+async function flowCompileHex(){
+ el("compileHex").disabled=true;el("downloadHex").disabled=true;el("keilLog").hidden=true;
+ flowHexStatus("Dang gui ma C den Keil C51 tren may tinh...",true);
+ try{
+  var response=await fetch("http://127.0.0.1:17321/compile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:flowBuildCode(),mcu:easyFlow.mcu,name:el("prog").value||"EasyMCU_Project"})});
+  var data=await response.json();
+  if(!data.ok){
+   flowHexStatus("Bien dich that bai tai buoc "+(data.stage||"ket noi")+". Hay xem nhat ky ben duoi.",false);
+   el("keilLog").textContent=data.log||data.error||"Khong co thong tin loi.";el("keilLog").hidden=false;return;
+  }
+  easyFlowHexText=data.hex;
+  flowHexStatus("Bien dich thanh cong! Da tao "+data.name+" cho "+data.mcu+".",true);
+  el("downloadHex").disabled=false;
+  el("keilLog").textContent=data.log||"C51 -> BL51 -> OH51: hoan tat.";el("keilLog").hidden=false;
+ }catch(err){
+  flowHexStatus("Khong the ket noi Keil Agent. Hay mo start-keil-agent.bat va thu lai.",false);
+ }finally{el("compileHex").disabled=false}
+}
+function flowDownloadHex(){
+ if(!easyFlowHexText)return;
+ var blob=new Blob([easyFlowHexText],{type:"text/plain;charset=us-ascii"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=(el("prog").value||"EasyMCU_Project")+".hex";a.click();URL.revokeObjectURL(a.href);
+}
 function flowRenderLayer4(){el("layer4Code").textContent=flowBuildCode()}
 el("analyzeRequest").onclick=flowParseRequest;
 el("addNormalizedAction").onclick=function(){easyFlow.steps.push({kind:"delay",pin:"P1^0",ms:500});easyFlow.layer3Ready=false;flowRenderLayer2();flowSetLayer(2)};
@@ -359,6 +405,9 @@ el("confirmLayer3").onclick=function(){
  el("mcu").value=easyFlow.mcu;el("clock").value=easyFlow.clock;easyFlow.layer3Ready=true;flowRenderLayer3();flowRenderLayer4();flowSetLayer(4);
 };
 el("backLayer3").onclick=function(){flowSetLayer(3)};
+el("checkKeil").onclick=flowCheckKeil;
+el("compileHex").onclick=flowCompileHex;
+el("downloadHex").onclick=flowDownloadHex;
 el("copyLayer4").onclick=function(){navigator.clipboard.writeText(flowBuildCode()).then(function(){el("layer4Status").textContent="Đã sao chép mã nguồn.";el("layer4Status").className="layer-status ok"}).catch(function(){el("layer4Status").textContent="Trình duyệt không cho phép sao chép tự động.";el("layer4Status").className="layer-status error"})};
 el("downloadLayer4").onclick=function(){var blob=new Blob([flowBuildCode()],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(el("prog").value||"EasyMCU_Project")+".c";a.click();URL.revokeObjectURL(a.href)};
 el("mcu").onchange=function(){easyFlow.mcu=el("mcu").value};
