@@ -75,3 +75,20 @@ Mục tiêu dài hạn là tách kho dữ liệu chuẩn khỏi giao diện đ�
 - Thông tin chưa biết được bỏ trống thay vì suy đoán. Ảnh phải ghi rõ nguồn, model và package đã xác minh.
 - Dữ liệu hiện đánh dấu `partially_verified`; cần đối chiếu datasheet chính hãng trước khi dùng thiết kế phần cứng.
 - Họ MCU mới tạo catalog riêng nhưng tuân thủ cùng hợp đồng schema, không đưa logic riêng của hãng vào giao diện chung.
+
+
+## Đọc sơ đồ Proteus (bản thử nghiệm)
+
+EasyMCU hiện có trang **Đọc sơ đồ Proteus**. Bộ phân tích chạy cục bộ trên máy Windows; website không gửi tệp thiết kế lên máy chủ.
+
+1. Tải mã nguồn repository về máy (Code → Download ZIP) hoặc dùng bản clone.
+2. Cài Node.js 18.17 trở lên.
+3. Mở `tools/proteus-agent` và chạy `start-proteus-agent.bat`.
+4. Giữ cửa sổ bộ đọc đang chạy, mở website EasyMCU và chọn **Đọc Proteus**.
+5. Chọn tệp `.pdsprj` và bấm **Phân tích sơ đồ**.
+
+Bộ đọc thử nghiệm sử dụng parser định dạng Proteus 8 được chuyển từ dự án mã nguồn mở `Fretzzz/proteus-mcp` (MIT); thông tin giấy phép nằm trong `tools/proteus-agent`.
+
+Đã có kiểm thử tự động trên project thực `8LED_ChopTat/8led.pdsprj` từ repository `Vodanhhp/Temp`: parser dựng được danh sách linh kiện, các chân, 100 dây, 23 junction và 50 net. Đây là kết quả thử nghiệm trên một mẫu; chưa có nghĩa là mọi phiên bản Proteus hay mọi dạng sơ đồ đều được hỗ trợ hoàn toàn.
+
+Giới hạn hiện tại: chưa bung bus thành từng tín hiệu, chưa sửa ngược tệp Proteus và chưa điều khiển mô phỏng Proteus.
