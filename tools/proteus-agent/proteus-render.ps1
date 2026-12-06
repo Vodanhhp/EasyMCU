@@ -56,6 +56,23 @@ if (-not $pds) {
 }
 if (-not $pds) { throw "PDS.EXE was not found. Install Proteus 8 or 9 on this computer." }
 
+function Get-ProteusWindowDiagnostics([int]$ProcessId) {
+  $lines = New-Object System.Collections.Generic.List[string]
+  foreach ($h in [EasyMcuWin32]::TopWindows($ProcessId)) {
+    $title = [EasyMcuWin32]::Text($h)
+    $class = [EasyMcuWin32]::Class($h)
+    $lines.Add(("Window class='{0}' title='{1}'" -f $class, $title))
+    foreach ($child in [EasyMcuWin32]::Children($h)) {
+      $text = [EasyMcuWin32]::Text($child)
+      if ($text) {
+        $lines.Add(("  Control id={0} class='{1}' text='{2}'" -f [EasyMcuWin32]::GetDlgCtrlID($child), [EasyMcuWin32]::Class($child), $text))
+      }
+    }
+  }
+  if ($lines.Count -eq 0) { return "Không tìm thấy cửa sổ cấp cao nào thuộc tiến trình Proteus." }
+  return ($lines -join "`n")
+}
+
 $proc = $null
 $main = [IntPtr]::Zero
 $oldClipboardText = $null
@@ -83,7 +100,11 @@ try {
     }
     if ($dialog -eq [IntPtr]::Zero) { Start-Sleep -Milliseconds 250 }
   }
-  if ($dialog -eq [IntPtr]::Zero) { throw "Proteus did not open the Export Bitmap dialog. A library confirmation or version mismatch may be blocking it." }
+  if ($dialog -eq [IntPtr]::Zero) {
+    $diagnostics = Get-ProteusWindowDiagnostics -ProcessId $proc.Id
+    $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($pds).FileVersion
+    throw ("Proteus không mở hộp thoại Export Bitmap. Phiên bản PDS: {0}. Có thể đang bị chặn bởi hộp thoại thư viện/xác nhận hoặc mã menu không tương thích. Cửa sổ thực tế:`n{1}" -f $version, $diagnostics)
+  }
 
   $controls = @{}
   foreach ($h in [EasyMcuWin32]::Children($dialog)) { $controls[[EasyMcuWin32]::GetDlgCtrlID($h)] = $h }
