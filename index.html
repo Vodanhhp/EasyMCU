@@ -315,7 +315,8 @@ function flowParseRequest(){
  var raw=el("naturalRequest").value.trim();
  if(!raw){el("layer4Status").textContent="";el("layer2Status").textContent="Bạn hãy mô tả yêu cầu trước.";el("layer2Status").className="layer-status error";return}
  easyFlow.request=raw;
- if(/nut\s*(?:on|bat)/i.test(raw)&&/nut\s*(?:off|tat)/i.test(raw)&&/led/i.test(raw)){
+ var rawAscii=raw.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
+ if(/nut\s*(?:on|bat)/i.test(rawAscii)&&/nut\s*(?:off|tat)/i.test(rawAscii)&&/led/i.test(rawAscii)){
   easyFlow.mode="button-led";
   easyFlow.io={onPin:"P1^0",offPin:"P1^1",ledPin:"P2^0",buttonActive:"low",ledActive:"high",offPriority:true};
   easyFlow.steps=[];
