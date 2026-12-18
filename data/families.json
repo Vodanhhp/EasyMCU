@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "families": [
+    {
+      "id": "8051",
+      "name": "8051 / MCS-51",
+      "status": "ready",
+      "catalog": "data/8051-catalog.json",
+      "code_generator": "keil-c51",
+      "notes": "Ho tro phan tich de bai, sinh ma C va xem so do chan."
+    },
+    {
+      "id": "pic",
+      "name": "PIC",
+      "status": "planned",
+      "catalog": "data/pic-catalog.json",
+      "code_generator": "xc8",
+      "notes": "Dang phat trien danh muc IC va sinh ma XC8."
+    },
+    {
+      "id": "stm32",
+      "name": "STM32",
+      "status": "planned",
+      "catalog": "data/stm32-catalog.json",
+      "code_generator": "stm32-hal",
+      "notes": "Dang phat trien danh muc IC va sinh ma HAL/LL."
+    }
+  ]
+}
