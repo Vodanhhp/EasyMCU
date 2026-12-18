@@ -124,6 +124,17 @@
    <h2>Lớp 1 – Bạn muốn vi điều khiển làm gì?</h2><p class="explain">Mô tả bằng lời của bạn. Chưa cần biết lệnh lập trình hay cú pháp C.</p>
    <textarea id="naturalRequest" class="layer-input" placeholder="Ví dụ: Tôi muốn đèn LED nối với chân P1.0 nhấp nháy, mỗi chu kỳ 1 giây."></textarea>
    <div class="layer-summary">Nhập yêu cầu bằng ngôn ngữ tự nhiên. Chưa cần chọn MCU, linh kiện hay chân kết nối.</div>
+   <div class="layer-summary" style="margin-top:8px">Mẫu đề bài (bấm để điền nhanh):</div>
+   <div class="quick" style="margin-bottom:12px">
+    <button type="button" class="btn sample-request" data-request="LED nối P1.0 nhấp nháy mỗi 500 ms">LED nhấp nháy</button>
+    <button type="button" class="btn sample-request" data-request="Bật LED tại chân P2.0 ở mức cao">LED bật mức cao</button>
+    <button type="button" class="btn sample-request" data-request="Tắt LED tại chân P2.0 ở mức thấp">LED tắt mức thấp</button>
+    <button type="button" class="btn sample-request" data-request="Dùng nút nhấn điều khiển đèn LED">Nút nhấn + LED</button>
+    <button type="button" class="btn sample-request" data-request="Điều khiển 8 LED nối vào Port 1 chạy lần lượt từ trái sang phải, sau đó đảo chiều">8 LED chạy qua lại</button>
+    <button type="button" class="btn sample-request" data-request="Cho 8 đèn sáng từng chiếc từ trái qua phải, đến cuối thì chạy ngược lại">8 LED diễn đạt khác</button>
+    <button type="button" class="btn sample-request" data-request="LED nối P1.0 sáng liên tục">LED sáng liên tục</button>
+    <button type="button" class="btn sample-request" data-request="Đèn LED nối với chân P3.2 nhấp nháy mỗi 1 giây">LED chu kỳ 1 giây</button>
+   </div>
    <div class="layer-actions"><span class="layer-step-note">Phân tích xong, bạn kiểm tra nội dung trước khi xác nhận.</span><button class="btn primary" id="analyzeRequest">Phân tích đề bài</button></div>
    <div id="requestAnalysis" class="request-analysis" hidden>
     <div class="request-analysis-head"><b>Kết quả phân tích đề bài</b><span class="num">Bản phân tích thử nghiệm</span></div>
@@ -851,6 +862,7 @@ el("mcu").onchange=function(){easyFlow.mcu=el("mcu").value};
 el("clock").onchange=function(){easyFlow.clock=el("clock").value};
 el("prog").onchange=function(){if(easyFlow.layer3Ready)flowRenderLayer4()};
 flowSetLayer(1);
+document.querySelectorAll(".sample-request").forEach(function(btn){btn.onclick=function(){var input=el("naturalRequest");input.value=btn.dataset.request||"";input.focus();el("requestAnalysis").hidden=true;}});
 
 
 /* So do dau noi dung chung: hien thi tu moi lop, khong lam thay doi tien trinh */
