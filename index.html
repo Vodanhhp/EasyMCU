@@ -125,18 +125,9 @@
    <textarea id="naturalRequest" class="layer-input" placeholder="Ví dụ: Tôi muốn đèn LED nối với chân P1.0 nhấp nháy, mỗi chu kỳ 1 giây."></textarea>
    <div class="layer-summary">Nhập yêu cầu bằng ngôn ngữ tự nhiên. Chưa cần chọn MCU, linh kiện hay chân kết nối.</div>
    <div class="layer-summary" style="margin-top:8px">Mẫu đề bài (bấm để điền nhanh):</div>
-   <div class="quick" style="margin-bottom:12px">
+   <div class="quick" id="samplePromptGrid" style="margin-bottom:12px;max-height:280px;overflow:auto"></div>
    <div class="field" style="margin:0 0 10px"><label>Thư viện đề bài 8051 (chọn để điền)</label><select id="samplePromptSelect" class="search"><option value="">-- Chọn một đề bài --</option></select></div>
    <div class="layer-actions" style="margin:0 0 12px"><button type="button" class="btn" id="fillSamplePrompt">Điền đề bài đã chọn</button></div>
-    <button type="button" class="btn sample-request" data-request="LED nối P1.0 nhấp nháy mỗi 500 ms">LED nhấp nháy</button>
-    <button type="button" class="btn sample-request" data-request="Bật LED tại chân P2.0 ở mức cao">LED bật mức cao</button>
-    <button type="button" class="btn sample-request" data-request="Tắt LED tại chân P2.0 ở mức thấp">LED tắt mức thấp</button>
-    <button type="button" class="btn sample-request" data-request="Dùng nút nhấn điều khiển đèn LED">Nút nhấn + LED</button>
-    <button type="button" class="btn sample-request" data-request="Điều khiển 8 LED nối vào Port 1 chạy lần lượt từ trái sang phải, sau đó đảo chiều">8 LED chạy qua lại</button>
-    <button type="button" class="btn sample-request" data-request="Cho 8 đèn sáng từng chiếc từ trái qua phải, đến cuối thì chạy ngược lại">8 LED diễn đạt khác</button>
-    <button type="button" class="btn sample-request" data-request="LED nối P1.0 sáng liên tục">LED sáng liên tục</button>
-    <button type="button" class="btn sample-request" data-request="Đèn LED nối với chân P3.2 nhấp nháy mỗi 1 giây">LED chu kỳ 1 giây</button>
-   </div>
    <div class="layer-actions"><span class="layer-step-note">Phân tích xong, bạn kiểm tra nội dung trước khi xác nhận.</span><button class="btn primary" id="analyzeRequest">Phân tích đề bài</button></div>
    <div id="requestAnalysis" class="request-analysis" hidden>
     <div class="request-analysis-head"><b>Kết quả phân tích đề bài</b><span class="num">Bản phân tích thử nghiệm</span></div>
@@ -885,6 +876,8 @@ var samplePrompts=[
 ];
 var sampleSelect=el("samplePromptSelect");
 samplePrompts.forEach(function(text){var opt=document.createElement("option");opt.value=text;opt.textContent=text;sampleSelect.appendChild(opt)});
+var sampleGrid=el("samplePromptGrid");
+samplePrompts.forEach(function(text){var b=document.createElement("button");b.type="button";b.className="btn sample-request";b.textContent=text;b.onclick=function(){el("naturalRequest").value=text;el("naturalRequest").focus();el("requestAnalysis").hidden=true};sampleGrid.appendChild(b)});
 el("fillSamplePrompt").onclick=function(){var v=sampleSelect.value;if(v){el("naturalRequest").value=v;el("naturalRequest").focus();el("requestAnalysis").hidden=true}};
 
 
