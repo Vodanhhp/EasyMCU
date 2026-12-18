@@ -483,6 +483,22 @@ function flowBuildLayer2FromRequest(){
   el("layer2Status").className="layer-status ok";
   return;
  }
+ if(easyFlow.analysis&&easyFlow.analysis.intent==="led_ping_pong"){
+  var ppCount=(easyFlow.analysis.behavior&&easyFlow.analysis.behavior.led_count)||8;
+  if(!ppCount||ppCount<1||ppCount>8)ppCount=8;
+  var ppPort=(easyFlow.analysis.hardware&&easyFlow.analysis.hardware.port)||"P1";
+  if(!/^P[0-3]$/.test(ppPort))ppPort="P1";
+  var ppDelay=(easyFlow.analysis.behavior&&easyFlow.analysis.behavior.delay_ms)||300;
+  if(!ppDelay||ppDelay<=0)ppDelay=300;
+  easyFlow.mode="led-ping-pong";
+  easyFlow.pingpong={port:ppPort,count:ppCount,delay:ppDelay,active:"high"};
+  easyFlow.steps=[];
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=false;
+  flowRenderLayer2();flowSetLayer(2);
+  el("layer2Status").textContent="Đã nhận diện hiệu ứng LED chạy qua lại. Hãy kiểm tra cổng, số LED và thời gian chuyển trước khi tiếp tục.";
+  el("layer2Status").className="layer-status ok";
+  return;
+ }
  easyFlow.mode="simple";
  var pinMatch=raw.match(/P\s*([0-3])\s*[.\^]\s*([0-7])/i);
  var pin=pinMatch?"P"+pinMatch[1]+"^"+pinMatch[2]:"P1^0";
@@ -562,6 +578,13 @@ function flowRenderLayer2(){
   flowRenderLiveSchematic();
   return;
  }
+ if(easyFlow.mode==="led-ping-pong"){
+  var pp=easyFlow.pingpong;
+  host.innerHTML='<div class="layer2-understood"><b>EasyMCU đã hiểu bài tập</b><p>Hiệu ứng LED chạy tuần tự trên một cổng, đến LED cuối thì đổi hướng chạy ngược lại.</p><p>Mỗi thời điểm chỉ có một LED sáng. Thứ tự LED vật lý tương ứng với bit 0 đến bit '+(pp.count-1)+' của cổng đã chọn.</p></div><div class="layer2-config"><h3>Cấu hình hiệu ứng (có thể thay đổi)</h3><div class="layer2-config-row"><label>Cổng LED<select id="ppPort"><option value="P0" '+(pp.port==="P0"?"selected":"")+'>P0</option><option value="P1" '+(pp.port==="P1"?"selected":"")+'>P1</option><option value="P2" '+(pp.port==="P2"?"selected":"")+'>P2</option><option value="P3" '+(pp.port==="P3"?"selected":"")+'>P3</option></select></label><label>Số LED<input id="ppCount" type="number" min="1" max="8" value="'+pp.count+'"></label><label>Thời gian chuyển (ms)<input id="ppDelay" type="number" min="1" value="'+pp.delay+'"></label><label>LED sáng<select id="ppActive"><option value="high" '+(pp.active==="high"?"selected":"")+'>Mức HIGH</option><option value="low" '+(pp.active==="low"?"selected":"")+'>Mức LOW</option></select></label></div><p class="layer2-hint">Gợi ý: P1, 8 LED, 300 ms. Kiểm tra điện trở hạn dòng cho từng LED và thứ tự LED vật lý.</p></div>';
+  function ppUpdate(){pp.port=el("ppPort").value;pp.count=Math.max(1,Math.min(8,Number(el("ppCount").value)||pp.count));pp.delay=Math.max(1,Number(el("ppDelay").value)||pp.delay);pp.active=el("ppActive").value;easyFlow.layer3Ready=false}
+  el("ppPort").onchange=ppUpdate;el("ppCount").onchange=ppUpdate;el("ppDelay").onchange=ppUpdate;el("ppActive").onchange=ppUpdate;
+  return;
+ }
  host.innerHTML=easyFlow.steps.map(function(s,i){
   return '<div class="layer-action"><span class="index">'+(i+1)+'</span><div class="action-label">'+escHTML(flowText(s))+'</div><select data-flow-kind="'+i+'" aria-label="Loại hành động"><option value="high" '+(s.kind==="high"?"selected":"")+'>Mức HIGH</option><option value="low" '+(s.kind==="low"?"selected":"")+'>Mức LOW</option><option value="delay" '+(s.kind==="delay"?"selected":"")+'>Chờ</option></select><input data-flow-ms="'+i+'" type="number" min="1" value="'+(s.kind==="delay"?s.ms:"")+'" placeholder="ms" aria-label="Thời gian ms"><button class="remove" data-flow-remove="'+i+'" title="Xóa hành động">×</button></div>';
  }).join("");
@@ -574,6 +597,17 @@ function flowSyncFromLayer2(){
  if(easyFlow.mode==="button-led"){
   var io=easyFlow.io;
   if(io.onPin===io.offPin||io.onPin===io.ledPin||io.offPin===io.ledPin){el("layer2Status").textContent="Mỗi chức năng cần một chân riêng. Hãy chọn ba chân khác nhau.";el("layer2Status").className="layer-status error";return}
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=true;
+  easyFlow.mcu=el("wizardMcu").value;easyFlow.clock=el("wizardClock").value||"11.0592";el("mcu").value=easyFlow.mcu;el("clock").value=easyFlow.clock;
+  el("layerMcu").value=easyFlow.mcu;el("layerClock").value=easyFlow.clock;
+  flowRenderLayer3();flowSetLayer(3);return;
+ }
+ if(easyFlow.mode==="led-ping-pong"){
+  var pp=easyFlow.pingpong;
+  pp.port=el("ppPort").value||pp.port;
+  pp.count=Math.max(1,Math.min(8,Number(el("ppCount").value)||pp.count));
+  pp.delay=Math.max(1,Number(el("ppDelay").value)||pp.delay);
+  pp.active=el("ppActive").value||pp.active;
   easyFlow.layer2Ready=true;easyFlow.layer3Ready=true;
   easyFlow.mcu=el("wizardMcu").value;easyFlow.clock=el("wizardClock").value||"11.0592";el("mcu").value=easyFlow.mcu;el("clock").value=easyFlow.clock;
   el("layerMcu").value=easyFlow.mcu;el("layerClock").value=easyFlow.clock;
@@ -597,6 +631,19 @@ function flowRenderLayer3(){
    '<div class="structure-row"><b>03</b><span>Nút OFF</span><code>'+io.offPin.replace("^","_")+'</code><small>Đầu vào · nhấn '+io.buttonActive.toUpperCase()+'</small></div>',
    '<div class="structure-row"><b>04</b><span>LED đơn</span><code>'+io.ledPin.replace("^","_")+'</code><small>Đầu ra · sáng '+io.ledActive.toUpperCase()+'</small></div>',
    '<div class="structure-row"><b>05</b><span>Vòng lặp kiểm tra</span><code>while(1)</code><small>OFF ưu tiên; không nhấn thì giữ trạng thái</small></div>'
+  ].join("");
+  return;
+ }
+ if(easyFlow.mode==="led-ping-pong"){
+  var pp=easyFlow.pingpong;
+  el("layer3Summary").textContent="MCU "+easyFlow.mcu+" · Thạch anh "+easyFlow.clock+" MHz · "+pp.count+" LED trên "+pp.port+" · chuyển "+pp.delay+" ms";
+  el("layer3Structure").innerHTML=[
+   '<div class="structure-row"><b>01</b><span>Vi điều khiển</span><code>'+escHTML(easyFlow.mcu)+'</code><small>MCU</small></div>',
+   '<div class="structure-row"><b>02</b><span>Cổng LED</span><code>'+pp.port+'</code><small>Đầu ra · '+pp.count+' LED · bit 0..'+(pp.count-1)+'</small></div>',
+   '<div class="structure-row"><b>03</b><span>Thời gian chuyển</span><code>'+pp.delay+' ms</code><small>Độ trễ giữa các LED</small></div>',
+   '<div class="structure-row"><b>04</b><span>Mức sáng LED</span><code>'+(pp.active==="high"?"HIGH":"LOW")+'</code><small>LED tác động mức '+(pp.active==="high"?"cao":"thấp")+'</small></div>',
+   '<div class="structure-row"><b>05</b><span>Vòng lặp</span><code>'+(easyFlow.loop==="forever"?"while(1)":"main sequence")+'</code><small>'+(easyFlow.loop==="forever"?"Lặp liên tục":"Một lượt")+'</small></div>',
+   '<div class="structure-row"><b>06</b><span>Chuỗi LED</span><code>0→'+(pp.count-1)+'→1</code><small>Ping-pong, không lặp lại LED ở hai đầu</small></div>'
   ].join("");
   return;
  }
@@ -654,6 +701,34 @@ function flowBuildCode(){
    "            "+io.ledPin.replace("^","_")+" = "+ledOn+"; /* Bat LED */",
    "        }",
    "        /* Khong nhan nut: khong thay doi trang thai LED */",
+   "    }",
+   "}",
+   "");
+  return out.join("\n");
+ }
+ if(easyFlow.mode==="led-ping-pong"){
+  var pp=easyFlow.pingpong;
+  var portVar=pp.port;
+  var ledOn=pp.active==="high"?"1":"0";
+  var ledOff=pp.active==="high"?"0":"1";
+  var mask=pp.count>=8?255:((1<<pp.count)-1);
+  out.push("    /* Hieu ung LED chay qua lai tren "+pp.count+" LED cua "+portVar+" */",
+   "    "+portVar+" = "+(pp.active==="high"?"0":"255")+"; /* Tat tat ca LED ban dau */",
+   "    while(1)",
+   "    {",
+   "        unsigned char i;",
+   "        /* Chay tu LED 0 den LED "+(pp.count-1)+" */",
+   "        for(i = 0; i < "+pp.count+"; i++)",
+   "        {",
+   "            "+portVar+" = "+(pp.active==="high"?"(1 << i)":"(~(1 << i))")+"; /* Bat LED thu i */",
+   "            delay_ms("+pp.delay+");",
+   "        }",
+   "        /* Chay nguoc tu LED "+(pp.count-2)+" den LED 1 */",
+   "        for(i = "+(pp.count>1?pp.count-2:0)+"; i > 0 && i < "+pp.count+"; i--)",
+   "        {",
+   "            "+portVar+" = "+(pp.active==="high"?"(1 << i)":"(~(1 << i))")+"; /* Bat LED thu i */",
+   "            delay_ms("+pp.delay+");",
+   "        }",
    "    }",
    "}",
    "");

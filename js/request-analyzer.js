@@ -113,7 +113,7 @@
     }
 
     var recognized = kind !== "unknown";
-    var downstreamSupported = kind === "led_blink" || kind === "led_output" || kind === "button_led";
+    var downstreamSupported = kind === "led_blink" || kind === "led_output" || kind === "button_led" || kind === "led_ping_pong";
     return {
       schema_version: "1.0.0",
       original: original,
