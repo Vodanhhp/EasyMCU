@@ -105,6 +105,13 @@
 .proteus-part.selected rect{fill:#fff4d6;stroke:#d18b22;stroke-width:42}
 .proteus-render-note{font-size:12px;color:#7a5b23;background:#fff8e9;padding:9px 11px;border-radius:7px;margin-top:10px}.proteus-lead{stroke:#2476b8;stroke-width:28;fill:none;vector-effect:non-scaling-stroke}.proteus-symbol-line{stroke:#1c526d;stroke-width:34;fill:none;stroke-linejoin:round;stroke-linecap:round}.proteus-symbol-fill{fill:#eaf4f8;stroke:#1c526d;stroke-width:34}.proteus-symbol-box{fill:#f8fbfd;stroke:#1c526d;stroke-width:30}.proteus-ref,.proteus-value,.proteus-chip-ref,.proteus-chip-value,.proteus-pin-label,.proteus-net-label{font-family:Consolas,monospace;pointer-events:none}.proteus-ref,.proteus-chip-ref{font-size:190px;font-weight:800;fill:#18394d;text-anchor:middle}.proteus-value,.proteus-chip-value{font-size:145px;fill:#607487;text-anchor:middle}.proteus-chip-body{fill:#f7fafc;stroke:#244b61;stroke-width:34}.proteus-pin-label{font-size:92px;fill:#476579}.proteus-net-label{font-size:145px;fill:#176b9e}.proteus-part{cursor:pointer}.proteus-part.selected .proteus-chip-body,.proteus-part.selected .proteus-symbol-box{fill:#fff2d4;stroke:#c17c16;stroke-width:48}
 @media(max-width:600px){.proteus-canvas{min-height:360px;height:58vh}}
+/* Thu vien de bai mau theo nhom */
+.prompt-groups{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.prompt-groups button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:650;color:#3e586b;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.prompt-groups button small{color:#8293a1;font-weight:600}
+.prompt-groups button:hover{border-color:#82b7d2;background:#f8fcff}
+.prompt-groups button.active{background:#176b9e;border-color:#176b9e;color:#fff}
+.prompt-groups button.active small{color:#cfe4f2}
 </style><link rel="stylesheet" href="./css/modern.css"></head><body>
 <header class="top"><div class="brand"><span class="logo">E</span><span>EasyMCU<small>BUILD · LEARN · CONTROL</small></span></div><nav class="nav"><button class="active" data-page="home">Tổng quan</button><button data-page="builder">Thiết kế</button><button data-page="library">Thư viện IC</button><button data-page="manager">Quản lý dữ liệu</button><button data-page="proteus">Đọc Proteus</button></nav><span class="version">8051 · Prototype 0.1</span><button class="mobile" id="mobile">☰</button></header>
 <div class="layout"><aside id="sidebar"><div class="label">KHÔNG GIAN LÀM VIỆC</div><nav class="side"><button class="active" data-page="home">⌂　Tổng quan</button><button data-page="builder">▦　Thiết kế chương trình</button><button data-page="library">▤　Thư viện IC</button><button data-page="manager">⚙　Quản lý dữ liệu MCU</button><button data-page="proteus">⌁　Đọc sơ đồ Proteus</button><button data-page="pins">⌘　Sơ đồ chân</button><div class="label" style="margin-top:18px">TÀI LIỆU</div><button data-page="guide">ⓘ　Hướng dẫn sử dụng</button></nav><div class="note"><b>EasyMCU đang phát triển</b><p>Phiên bản đầu tập trung vào họ vi điều khiển 8051. Kho dữ liệu sẽ được chuẩn hóa và mở rộng.</p></div></aside>
@@ -124,9 +131,10 @@
    <h2>Lớp 1 – Bạn muốn vi điều khiển làm gì?</h2><p class="explain">Mô tả bằng lời của bạn. Chưa cần biết lệnh lập trình hay cú pháp C.</p>
    <textarea id="naturalRequest" class="layer-input" placeholder="Ví dụ: Tôi muốn đèn LED nối với chân P1.0 nhấp nháy, mỗi chu kỳ 1 giây."></textarea>
    <div class="layer-summary">Nhập yêu cầu bằng ngôn ngữ tự nhiên. Chưa cần chọn MCU, linh kiện hay chân kết nối.</div>
-   <div class="layer-summary" style="margin-top:8px">Mẫu đề bài (bấm để điền nhanh):</div>
-   <div class="quick" id="samplePromptGrid" style="margin-bottom:12px;max-height:280px;overflow:auto"></div>
-   <div class="field" style="margin:0 0 10px"><label>Thư viện đề bài 8051 (chọn để điền)</label><select id="samplePromptSelect" class="search"><option value="">-- Chọn một đề bài --</option></select></div>
+   <div class="layer-summary" style="margin-top:8px">Thư viện đề bài mẫu theo nhóm (chọn nhóm, rồi bấm đề bài để điền nhanh):</div>
+   <div class="prompt-groups" id="samplePromptGroups" role="tablist" aria-label="Nhóm đề bài mẫu"></div>
+   <div class="quick" id="samplePromptGrid" style="margin-bottom:12px;max-height:240px;overflow:auto"></div>
+   <div class="field" style="margin:0 0 10px"><label>Hoặc chọn đề bài từ danh sách đầy đủ</label><select id="samplePromptSelect" class="search"><option value="">-- Chọn một đề bài --</option></select></div>
    <div class="layer-actions" style="margin:0 0 12px"><button type="button" class="btn" id="fillSamplePrompt">Điền đề bài đã chọn</button></div>
    <div class="layer-actions"><span class="layer-step-note">Phân tích xong, bạn kiểm tra nội dung trước khi xác nhận.</span><button class="btn primary" id="analyzeRequest">Phân tích đề bài</button></div>
    <div id="requestAnalysis" class="request-analysis" hidden>
@@ -842,7 +850,8 @@ el("clock").onchange=function(){easyFlow.clock=el("clock").value};
 el("prog").onchange=function(){if(easyFlow.layer3Ready)flowRenderLayer4()};
 flowSetLayer(1);
 document.querySelectorAll(".sample-request").forEach(function(btn){btn.onclick=function(){var input=el("naturalRequest");input.value=btn.dataset.request||"";input.focus();el("requestAnalysis").hidden=true;}});
-var samplePrompts=[
+var samplePromptGroups=[
+{id:"led-don",name:"LED đơn",icon:"💡",prompts:[
 "LED nối P1.0 nhấp nháy mỗi 100 ms",
 "LED nối P1.0 nhấp nháy mỗi 250 ms",
 "LED nối P1.0 nhấp nháy mỗi 500 ms",
@@ -856,29 +865,102 @@ var samplePrompts=[
 "Tắt LED tại chân P3.2 ở mức thấp",
 "LED nối P1.0 sáng liên tục",
 "LED nối P2.0 sáng liên tục",
-"Dùng nút nhấn điều khiển đèn LED",
-"Dùng nút nhấn bật/tắt LED",
-"Nút nhấn giữ thì LED sáng, thả thì LED tắt",
-"Nhấn nút thì LED bật, nhấn lần nữa thì LED tắt",
+"LED P1.0 nhấp nháy 2 lần mỗi giây",
+"LED P1.0 sáng 500 ms rồi tắt 500 ms",
+"LED P1.0 nhấp nháy nhanh",
+"LED P1.0 nhấp nháy chậm",
+"Xuất mức cao ra chân P1.0",
+"Xuất mức thấp ra chân P1.0"
+]},
+{id:"nhieu-led",name:"Nhiều LED",icon:"🔆",prompts:[
 "Điều khiển 8 LED nối vào Port 1 chạy lần lượt từ trái sang phải, sau đó đảo chiều",
 "Điều khiển 8 LED nối vào Port 2 chạy lần lượt từ trái sang phải, sau đó đảo chiều",
 "Điều khiển 4 LED nối vào Port 1 chạy qua lại",
 "Cho 8 đèn sáng từng chiếc từ trái qua phải, đến cuối thì chạy ngược lại",
 "8 LED chạy từ phải sang trái rồi quay lại",
-"LED P1.0 nhấp nháy 2 lần mỗi giây",
-"LED P1.0 sáng 500 ms rồi tắt 500 ms",
+"8 LED nối Port 1 sáng lần lượt từ trái sang phải",
+"8 LED nối Port 2 sáng lần lượt từ phải sang trái",
+"8 LED nối Port 1 sáng đồng thời rồi tắt đồng thời mỗi 500 ms",
+"8 LED nối Port 1 sáng xen kẽ chẵn lẻ mỗi 500 ms",
+"4 LED nối P1.0 đến P1.3 nhấp nháy cùng lúc mỗi 500 ms"
+]},
+{id:"nut-nhan",name:"Nút nhấn",icon:"🔘",prompts:[
+"Dùng nút nhấn điều khiển đèn LED",
+"Dùng nút nhấn bật/tắt LED",
+"Nút nhấn giữ thì LED sáng, thả thì LED tắt",
+"Nhấn nút thì LED bật, nhấn lần nữa thì LED tắt",
 "Dùng nút nhấn tại P3.2 điều khiển LED tại P1.0",
 "Nút nhấn tại P3.3 bật LED P2.0",
-"LED P1.0 nhấp nháy nhanh",
-"LED P1.0 nhấp nháy chậm",
-"Xuất mức cao ra chân P1.0",
-"Xuất mức thấp ra chân P1.0"
+"Hai nút nhấn ON/OFF điều khiển một LED",
+"Nút nhấn tại P3.2 bật LED P1.0, nút nhấn tại P3.3 tắt LED P1.0",
+"Nhấn nút tại P3.2 thì LED P1.0 đảo trạng thái",
+"Đếm số lần nhấn nút tại P3.2 và hiển thị ra 8 LED Port 1"
+]},
+{id:"led-7-doan",name:"LED 7 đoạn",icon:"🔢",prompts:[
+"Hiển thị số 0 trên LED 7 đoạn nối Port 1",
+"Hiển thị lần lượt các số từ 0 đến 9 trên LED 7 đoạn nối Port 1",
+"Đếm từ 0 đến 9 trên LED 7 đoạn nối Port 2, mỗi số 500 ms",
+"Hiển thị số đếm từ 0 đến 9 trên LED 7 đoạn anode chung nối Port 1",
+"Hiển thị số 5 trên LED 7 đoạn cathode chung nối Port 2",
+"Hiển thị chữ A, b, C, d trên LED 7 đoạn nối Port 1",
+"Điều khiển 2 LED 7 đoạn quét động hiển thị số từ 00 đến 99"
+]},
+{id:"lcd",name:"LCD",icon:"🖥",prompts:[
+"Hiển thị dòng chữ Hello EasyMCU trên LCD 16x2 nối Port 1",
+"Hiển thị dòng chữ Hello World trên LCD 16x2 ở chế độ 4 bit",
+"Hiển thị số đếm tăng dần trên LCD 16x2 mỗi giây",
+"Hiển thị hai dòng: dòng 1 là EasyMCU, dòng 2 là 8051 trên LCD 16x2",
+"Xóa màn hình LCD 16x2 rồi hiển thị lại dòng chữ",
+"Hiển thị nhiệt độ đọc từ cảm biến lên LCD 16x2"
+]},
+{id:"timer",name:"Timer",icon:"⏱",prompts:[
+"Dùng Timer 0 tạo delay 1 ms",
+"Dùng Timer 0 chế độ 1 tạo delay 50 ms",
+"Dùng Timer 0 tạo xung vuông 1 kHz tại chân P1.0",
+"Dùng Timer 1 tạo delay chính xác 1 giây",
+"Dùng Timer 0 đếm thời gian và nhấp nháy LED P1.0 mỗi 500 ms",
+"Dùng Timer 1 đếm số xung đưa vào chân T1",
+"Dùng Timer 0 chế độ 2 tự nạp lại tạo xung 10 kHz tại P1.0"
+]},
+{id:"ngat",name:"Ngắt",icon:"⚡",prompts:[
+"Dùng ngắt ngoài INT0 tại P3.2 bật tắt LED P1.0",
+"Dùng ngắt ngoài INT0 đếm số lần nhấn nút và hiển thị ra 8 LED Port 1",
+"Dùng ngắt ngoài INT1 tại P3.3 đảo trạng thái LED P2.0",
+"Dùng ngắt Timer 0 nhấp nháy LED P1.0 mỗi 1 giây",
+"Dùng ngắt ngoài INT0 ưu tiên cao hơn INT1",
+"Dùng ngắt ngoài INT0 tại P3.2 bật LED P1.0 trong 500 ms rồi tắt"
+]},
+{id:"uart",name:"UART",icon:"📡",prompts:[
+"Khởi tạo UART 9600 baud và gửi dòng chữ Hello mỗi giây",
+"Gửi ký tự nhận được từ UART trở lại máy tính",
+"Nhận lệnh qua UART để bật tắt LED P1.0",
+"Gửi giá trị đếm tăng dần qua UART mỗi 500 ms",
+"Dùng UART 9600 baud hiển thị ký tự nhận được lên LCD 16x2"
+]}
 ];
+var samplePrompts=[].concat.apply([],samplePromptGroups.map(function(g){return g.prompts}));
 var sampleSelect=el("samplePromptSelect");
-samplePrompts.forEach(function(text){var opt=document.createElement("option");opt.value=text;opt.textContent=text;sampleSelect.appendChild(opt)});
+samplePromptGroups.forEach(function(g){
+ var og=document.createElement("optgroup");og.label=g.name;
+ g.prompts.forEach(function(text){var opt=document.createElement("option");opt.value=text;opt.textContent=text;og.appendChild(opt)});
+ sampleSelect.appendChild(og);
+});
 var sampleGrid=el("samplePromptGrid");
-samplePrompts.forEach(function(text){var b=document.createElement("button");b.type="button";b.className="btn sample-request";b.textContent=text;b.onclick=function(){el("naturalRequest").value=text;el("naturalRequest").focus();el("requestAnalysis").hidden=true};sampleGrid.appendChild(b)});
-el("fillSamplePrompt").onclick=function(){var v=sampleSelect.value;if(v){el("naturalRequest").value=v;el("naturalRequest").focus();el("requestAnalysis").hidden=true}};
+var sampleGroupBar=el("samplePromptGroups");
+function fillSampleRequest(text){el("naturalRequest").value=text;el("naturalRequest").focus();el("requestAnalysis").hidden=true}
+function renderSampleGroup(id){
+ sampleGroupBar.querySelectorAll("button").forEach(function(b){b.classList.toggle("active",b.dataset.group===id)});
+ sampleGrid.innerHTML="";
+ var g=samplePromptGroups.find(function(x){return x.id===id})||samplePromptGroups[0];
+ g.prompts.forEach(function(text){var b=document.createElement("button");b.type="button";b.className="btn sample-request";b.textContent=text;b.onclick=function(){fillSampleRequest(text)};sampleGrid.appendChild(b)});
+}
+samplePromptGroups.forEach(function(g){
+ var b=document.createElement("button");b.type="button";b.dataset.group=g.id;b.innerHTML="<span>"+g.icon+"</span> "+escHTML(g.name)+" <small>"+g.prompts.length+"</small>";
+ b.onclick=function(){renderSampleGroup(g.id)};
+ sampleGroupBar.appendChild(b);
+});
+renderSampleGroup(samplePromptGroups[0].id);
+el("fillSamplePrompt").onclick=function(){var v=sampleSelect.value;if(v)fillSampleRequest(v)};
 
 
 /* So do dau noi dung chung: hien thi tu moi lop, khong lam thay doi tien trinh */
