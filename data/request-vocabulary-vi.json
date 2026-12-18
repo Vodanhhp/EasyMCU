@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "language": "vi",
   "description": "Tu dien cach dien dat cho bo phan tich de bai EasyMCU khong dung API. Cac muc la tu dong nghia/phrase de nhan dien, khong phai bang chung ky thuat.",
   "synonyms": {
@@ -14,14 +14,16 @@
       "chạy đuổi",
       "sáng lần lượt",
       "từng LED",
-      "từng đèn"
+      "từng đèn",
+      "từng chiếc"
     ],
     "pingpong": [
       "đảo chiều",
       "chạy qua lại",
       "chạy ngược lại",
       "quay ngược",
-      "đến cuối rồi quay lại"
+      "đến cuối rồi quay lại",
+      "rồi quay lại"
     ],
     "blink": [
       "nhấp nháy",
@@ -38,18 +40,23 @@
     "left": [
       "từ trái sang phải",
       "trái sang phải",
-      "sang phải"
+      "sang phải",
+      "từ trái qua phải",
+      "trái qua phải"
     ],
     "right": [
       "từ phải sang trái",
       "phải sang trái",
-      "sang trái"
+      "sang trái",
+      "từ phải qua trái",
+      "phải qua trái"
     ],
     "repeat": [
       "lặp lại",
       "lặp vô hạn",
       "liên tục",
-      "không dừng"
+      "không dừng",
+      "quay lại"
     ]
   }
 }
