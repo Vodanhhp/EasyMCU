@@ -369,3 +369,31 @@ main{padding:40px 48px !important;max-width:1880px;margin:0 auto}
   main{padding:24px 20px !important}
   .workspace{grid-template-columns:1fr !important}
 }
+
+/* Cleaner circuit diagram */
+.circuit-html{display:grid;gap:16px}
+.circuit-rail{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 16px;border-radius:12px;font-weight:800;
+  background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;
+  border:1px solid #fcd34d
+}
+.circuit-rail.bottom{background:linear-gradient(135deg,#e2e8f0,#cbd5e1);color:#334155;border-color:#94a3b8}
+.circuit-main{display:grid;grid-template-columns:1fr 220px 1fr;gap:16px;align-items:stretch}
+.circuit-col{display:grid;gap:12px}
+.circuit-block{
+  background:#f8fafc;border:1px solid var(--line);border-radius:14px;
+  padding:14px;box-shadow:var(--shadow-sm)
+}
+.circuit-block h4{margin:0 0 8px;font-size:14px;color:#1d4ed8}
+.circuit-block p{margin:3px 0;font-size:12px;color:#334155;font-weight:500}
+.circuit-block.green h4{color:#059669}
+.circuit-mcu{
+  display:grid;place-items:center;text-align:center;
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;
+  border-radius:18px;padding:24px;box-shadow:0 12px 30px rgba(15,23,42,.22)
+}
+.circuit-mcu-title{font-size:22px;font-weight:800}
+.circuit-mcu-sub{margin-top:6px;opacity:.85;font-size:12px}
+.circuit-mcu-pins{margin-top:14px;font-size:12px;opacity:.8;line-height:1.5}
+@media(max-width:700px){.circuit-main{grid-template-columns:1fr}}
