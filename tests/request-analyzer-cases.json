@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "purpose": "Bo de bai mau de kiem thu nhan dien; ket qua mong doi chi la y dinh, khong khang dinh tinh dung dien.",
   "cases": [
     {
@@ -18,16 +18,166 @@
       "expected_port": null
     },
     {
+      "id": "led-8-sequential-right-to-left",
+      "input": "8 LED nối Port 2 sáng lần lượt từ phải sang trái",
+      "expected_intent": "led_sequential",
+      "expected_led_count": 8,
+      "expected_port": "P2",
+      "expected_direction": "right_to_left"
+    },
+    {
+      "id": "led-8-alternate",
+      "input": "8 LED nối Port 1 sáng xen kẽ chẵn lẻ mỗi 500 ms",
+      "expected_intent": "led_alternate",
+      "expected_led_count": 8,
+      "expected_port": "P1",
+      "expected_delay_ms": 500
+    },
+    {
+      "id": "led-4-all-blink",
+      "input": "4 LED nối P1.0 đến P1.3 nhấp nháy cùng lúc mỗi 500 ms",
+      "expected_intent": "led_all_blink",
+      "expected_led_count": 4,
+      "expected_port": "P1",
+      "expected_delay_ms": 500
+    },
+    {
       "id": "led-blink",
       "input": "LED nối P1.0 nhấp nháy mỗi 500 ms",
       "expected_intent": "led_blink",
-      "expected_pin": "P1.0"
+      "expected_pin": "P1.0",
+      "expected_delay_ms": 250
+    },
+    {
+      "id": "led-blink-rate",
+      "input": "LED P1.0 nhấp nháy 2 lần mỗi giây",
+      "expected_intent": "led_blink",
+      "expected_pin": "P1.0",
+      "expected_delay_ms": 250
+    },
+    {
+      "id": "led-on-off-pattern",
+      "input": "LED P1.0 sáng 500 ms rồi tắt 500 ms",
+      "expected_intent": "led_blink",
+      "expected_pin": "P1.0",
+      "expected_delay_ms": 500
+    },
+    {
+      "id": "led-output-on",
+      "input": "Bật LED tại chân P1.0 ở mức cao",
+      "expected_intent": "led_output",
+      "expected_pin": "P1.0",
+      "expected_level": "high",
+      "expected_action": "on"
+    },
+    {
+      "id": "led-output-off",
+      "input": "Tắt LED tại chân P1.0 ở mức thấp",
+      "expected_intent": "led_output",
+      "expected_pin": "P1.0",
+      "expected_level": "low",
+      "expected_action": "off"
+    },
+    {
+      "id": "gpio-output-high",
+      "input": "Xuất mức cao ra chân P1.0",
+      "expected_intent": "gpio_output",
+      "expected_pin": "P1.0",
+      "expected_level": "high"
     },
     {
       "id": "button-led-ambiguous",
       "input": "Dùng nút nhấn điều khiển đèn LED",
       "expected_intent": "button_led",
+      "expected_button_mode": "control",
       "must_ask": true
+    },
+    {
+      "id": "button-led-two-buttons",
+      "input": "Hai nút nhấn ON/OFF điều khiển một LED",
+      "expected_intent": "button_led",
+      "expected_button_mode": "two_button_on_off"
+    },
+    {
+      "id": "button-led-toggle",
+      "input": "Nhấn nút thì LED bật, nhấn lần nữa thì LED tắt",
+      "expected_intent": "button_led",
+      "expected_button_mode": "toggle"
+    },
+    {
+      "id": "button-led-hold",
+      "input": "Nút nhấn giữ thì LED sáng, thả thì LED tắt",
+      "expected_intent": "button_led",
+      "expected_button_mode": "hold"
+    },
+    {
+      "id": "button-led-pins",
+      "input": "Dùng nút nhấn tại P3.2 điều khiển LED tại P1.0",
+      "expected_intent": "button_led",
+      "expected_pin": "P1.0",
+      "expected_button_pin": "P3.2"
+    },
+    {
+      "id": "led-7seg-single",
+      "input": "Hiển thị số 0 trên LED 7 đoạn nối Port 1",
+      "expected_intent": "led_7seg",
+      "expected_port": "P1",
+      "expected_digits": 1
+    },
+    {
+      "id": "led-7seg-count",
+      "input": "Đếm từ 0 đến 9 trên LED 7 đoạn nối Port 2, mỗi số 500 ms",
+      "expected_intent": "led_7seg",
+      "expected_port": "P2",
+      "expected_delay_ms": 500
+    },
+    {
+      "id": "led-7seg-multiplex",
+      "input": "Điều khiển 2 LED 7 đoạn quét động hiển thị số từ 00 đến 99",
+      "expected_intent": "led_7seg",
+      "expected_digits": 2
+    },
+    {
+      "id": "lcd-text",
+      "input": "Hiển thị dòng chữ Hello EasyMCU trên LCD 16x2 nối Port 1",
+      "expected_intent": "lcd_display",
+      "expected_port": "P1"
+    },
+    {
+      "id": "lcd-two-lines",
+      "input": "Hiển thị hai dòng: dòng 1 là EasyMCU, dòng 2 là 8051 trên LCD 16x2",
+      "expected_intent": "lcd_display"
+    },
+    {
+      "id": "timer-delay",
+      "input": "Dùng Timer 0 chế độ 1 tạo delay 50 ms",
+      "expected_intent": "timer",
+      "expected_delay_ms": 50
+    },
+    {
+      "id": "timer-square-wave",
+      "input": "Dùng Timer 0 tạo xung vuông 1 kHz tại chân P1.0",
+      "expected_intent": "timer",
+      "expected_pin": "P1.0",
+      "expected_frequency_hz": 1000
+    },
+    {
+      "id": "interrupt-timer",
+      "input": "Dùng ngắt Timer 0 nhấp nháy LED P1.0 mỗi 1 giây",
+      "expected_intent": "interrupt",
+      "expected_pin": "P1.0"
+    },
+    {
+      "id": "interrupt-int0",
+      "input": "Dùng ngắt ngoài INT0 tại P3.2 bật tắt LED P1.0",
+      "expected_intent": "interrupt",
+      "expected_pin": "P1.0",
+      "expected_button_pin": "P3.2"
+    },
+    {
+      "id": "uart-lcd",
+      "input": "Dùng UART 9600 baud hiển thị ký tự nhận được lên LCD 16x2",
+      "expected_intent": "uart"
     },
     {
       "id": "unknown-request",

@@ -99,3 +99,17 @@
 - Chưa bắt đầu sửa kiến trúc, chưa tích hợp backend/API và chưa phát sinh chi phí.
 - Khi tiếp tục, bước đầu tiên là nghiên cứu, so sánh các lựa chọn AI API, chi phí và phương án backend phù hợp với GitHub Pages; sau đó mới chốt thiết kế và xin xác nhận trước khi triển khai.
 - Tạm dừng toàn bộ công việc EasyMCU tại checkpoint này theo yêu cầu người dùng.
+
+## 2026-12-18 — Nâng cấp bộ phân tích đề bài v2 và luồng sinh mã theo nhóm
+
+### Thay đổi
+- Viết lại  (v2): nhận diện đúng 8 nhóm đề bài (LED đơn, nhiều LED, nút nhấn, LED 7 đoạn, LCD, Timer, ngắt, UART), tách rõ dữ kiện, diễn giải và thông tin còn thiếu.
+- Sửa các lỗi nhận diện: LED 7 đoạn bị đếm thành 7 LED; “Xuất mức cao/thấp ra chân” bị bỏ qua; nút nhấn + LED bị nhận nhầm thành LED đơn; ngắt Timer bị nhận nhầm thành Timer; UART kết hợp LCD bị nhận nhầm thành LCD; “2 lần mỗi giây” và “sáng 500 ms rồi tắt 500 ms” tính đúng chu kỳ.
+- Bước 2 dùng kết quả phân tích để tách hành động, cổng, số LED, thời gian, mức sáng thay vì dò chữ thủ công.
+- Bổ sung kiểu hiệu ứng nhiều LED: chạy qua lại, chạy tuần tự, sáng xen kẽ, sáng/tắt đồng thời; cấu hình và mã C thay đổi theo kiểu hiệu ứng.
+- Bổ sung cấu hình và sinh mã cho 1 nút nhấn + LED: đảo trạng thái khi nhấn và giữ nút thì sáng.
+- Sơ đồ nguyên lý trực tiếp ở Bước 2 hiển thị đúng theo từng kiểu bài.
+- Cập nhật data/request-vocabulary-vi.json và tests/request-analyzer-cases.json (27 ca kiểm thử).
+
+### Giới hạn còn lại
+- Nhóm LED 7 đoạn, LCD, Timer, ngắt, UART mới dừng ở nhận diện và phân tích; chưa có cấu hình phần cứng và sinh mã C. Nút nhấn chưa hỗ trợ dạng đếm số lần nhấn.

@@ -373,7 +373,7 @@
       hardware.off_pin = bSub === "two_button_on_off" ? (btnPins[1] || null) : null;
       hardware.led_pin = bLedPin;
       behavior = { mode: "button_led", button_mode: bSub, button_count: btnCount, led_count: bLedCount, delay_ms: delay, repeat: null };
-      downstream = bSub === "two_button_on_off" || bSub === "control" || bSub === "turn_on";
+      downstream = bSub === "two_button_on_off" || bSub === "control" || bSub === "turn_on" || bSub === "toggle" || bSub === "hold";
     } else if (isLed || isGpio) {
       var count = parseLedCount(text);
       if (count === null && pins.length === 1) {

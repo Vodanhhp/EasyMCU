@@ -542,6 +542,18 @@ function flowBuildLayer2FromRequest(){
   el("layer2Status").className="layer-status ok";
   return;
  }
+ if(a&&a.intent==="button_led"&&a.behavior&&(a.behavior.button_mode==="toggle"||a.behavior.button_mode==="hold")){
+  var hw3=a.hardware||{};
+  easyFlow.mode="button-single";
+  easyFlow.io={buttonPin:((hw3.button_pins&&hw3.button_pins[0])||"P3.2").replace(".","^"),ledPin:(hw3.led_pin||"P1.0").replace(".","^"),buttonActive:"low",ledActive:"high",action:a.behavior.button_mode};
+  easyFlow.steps=[];
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=false;
+  el("layer2Clarify").hidden=true;el("addNormalizedAction").hidden=false;el("confirmLayer2").disabled=false;el("confirmLayer2").textContent="Chấp nhận lớp 2 →";
+  flowRenderLayer2();flowSetLayer(2);
+  el("layer2Status").textContent=a.behavior.button_mode==="toggle"?"Đã nhận diện 1 nút nhấn và 1 LED: mỗi lần nhấn nút, LED đảo trạng thái. Hãy kiểm tra chân và mức tác động trước khi tiếp tục.":"Đã nhận diện 1 nút nhấn và 1 LED: giữ nút thì LED sáng, thả thì LED tắt. Hãy kiểm tra chân và mức tác động trước khi tiếp tục.";
+  el("layer2Status").className="layer-status ok";
+  return;
+ }
  if(a&&/^led_(ping_pong|sequential|alternate|all_blink)$/.test(a.intent)){
   var b=a.behavior||{},hw=a.hardware||{};
   var ppCount=b.led_count||8;if(ppCount<1||ppCount>8)ppCount=8;
@@ -689,6 +701,12 @@ function flowRenderLiveSchematic(){
   left='<div class="circuit-block"><h4>Nút ON</h4><p>Chân: '+esc(pn(on))+'</p><p>Kiểu: '+(buttonActive==="low"?"Nhấn = LOW":"Nhấn = HIGH")+'</p></div><div class="circuit-block"><h4>Nút OFF</h4><p>Chân: '+esc(pn(off))+'</p><p>Ưu tiên OFF khi nhấn đồng thời</p></div>';
   right='<div class="circuit-block green"><h4>LED</h4><p>Chân: '+esc(pn(led))+'</p><p>Sáng khi mức: '+(ledActive==="high"?"HIGH":"LOW")+'</p><p>Điện trở: 330Ω</p></div>';
   mcuNote="ON/OFF là đầu vào. LED là đầu ra.";
+ }else if(mode==="button-single"){
+  var led4=io.ledPin||"P1^0",btn4=io.buttonPin||"P3^2",ba4=io.buttonActive||"low",la4=io.ledActive||"high";
+  left='<div class="circuit-block"><h4>Nút nhấn</h4><p>Chân: '+esc(pn(btn4))+'</p><p>Kiểu: '+(ba4==="low"?"Nhấn = LOW":"Nhấn = HIGH")+'</p></div><div class="circuit-block"><h4>Thạch anh</h4><p>'+esc(easyFlow.clock||"11.0592")+' MHz</p><p>XTAL1 ↔ XTAL2, C1/C2 = 30 pF</p></div>';
+  right='<div class="circuit-block green"><h4>LED</h4><p>Chân: '+esc(pn(led4))+'</p><p>Sáng khi mức: '+(la4==="high"?"HIGH":"LOW")+'</p><p>Điện trở: 330Ω</p></div><div class="circuit-block"><h4>Mass</h4><p>GND → chân 20</p><p>Mass chung</p></div>';
+  mcuNote="Nút nhấn là đầu vào. LED là đầu ra.";
+  tag=io.action==="toggle"?"TOGGLE":"HOLD";
  }else if(mode==="led-ping-pong"){
   var pp=easyFlow.pingpong||{},pat=pp.pattern||"ping_pong";
   var patName={ping_pong:"Chạy qua lại",sequential:"Chạy tuần tự",alternate:"Sáng xen kẽ",all_blink:"Sáng/tắt đồng thời"}[pat];
@@ -718,6 +736,17 @@ function flowRenderLiveSchematic(){
 
 function flowRenderLayer2(){
  var host=el("normalizedActions");
+ if(easyFlow.mode==="button-single"){
+  var singleIo=easyFlow.io;
+  var singleOpts=["P1^0","P1^1","P1^2","P1^3","P1^4","P1^5","P1^6","P1^7","P2^0","P2^1","P2^2","P2^3","P2^4","P2^5","P2^6","P2^7","P3^0","P3^1","P3^2","P3^3","P3^4","P3^5","P3^6","P3^7"];
+  var singleSel=function(key){return '<select data-io-pin="'+key+'">'+singleOpts.map(function(p){return '<option value="'+p+'" '+(singleIo[key]===p?'selected':'')+'>'+p.replace("^",".")+'</option>'}).join("")+'</select>'};
+  host.innerHTML='<div class="layer2-understood"><b>EasyMCU đã hiểu bài tập</b><p>'+(singleIo.action==="toggle"?"Mỗi lần nhấn nút, LED đảo trạng thái bật/tắt. LED giữ nguyên trạng thái khi không nhấn.":"Giữ nút thì LED sáng, thả nút thì LED tắt.")+'</p></div><div class="layer2-config"><h3>Gợi ý kết nối chân (có thể thay đổi)</h3><label class="io-pin-row"><span>Nút nhấn</span>'+singleSel("buttonPin")+'</label><label class="io-pin-row"><span>LED</span>'+singleSel("ledPin")+'</label><div class="layer2-config-row"><label>Nút nhấn<select id="ioButtonActive"><option value="low" '+(singleIo.buttonActive==="low"?"selected":"")+'>Nhấn = LOW (kéo lên)</option><option value="high" '+(singleIo.buttonActive==="high"?"selected":"")+'>Nhấn = HIGH (kéo xuống)</option></select></label><label>LED<select id="ioLedActive"><option value="high" '+(singleIo.ledActive==="high"?"selected":"")+'>Sáng = HIGH</option><option value="low" '+(singleIo.ledActive==="low"?"selected":"")+'>Sáng = LOW</option></select></label></div><p class="layer2-hint">Gợi ý ban đầu: nút P3.2, LED P1.0. Kiểm tra sơ đồ đấu nối và điện trở hạn dòng cho LED.</p></div>';
+  host.querySelectorAll("[data-io-pin]").forEach(function(x){x.onchange=function(){easyFlow.io[x.dataset.ioPin]=x.value;easyFlow.layer3Ready=false;flowRenderLiveSchematic()}});
+  el("ioButtonActive").onchange=function(){singleIo.buttonActive=this.value;easyFlow.layer3Ready=false;flowRenderLiveSchematic()};
+  el("ioLedActive").onchange=function(){singleIo.ledActive=this.value;easyFlow.layer3Ready=false;flowRenderLiveSchematic()};
+  flowRenderLiveSchematic();
+  return;
+ }
  if(easyFlow.mode==="button-led"){
   var io=easyFlow.io;
   var pinOptions=["P1^0","P1^1","P1^2","P1^3","P1^4","P1^5","P1^6","P1^7","P2^0","P2^1","P2^2","P2^3","P2^4","P2^5","P2^6","P2^7","P3^0","P3^1","P3^2","P3^3","P3^4","P3^5","P3^6","P3^7"];
@@ -734,8 +763,9 @@ function flowRenderLayer2(){
   var ppPat=pp.pattern||"ping_pong";
   var ppName={ping_pong:"LED chạy qua lại (ping-pong), đến cuối thì đổi hướng",sequential:"LED sáng tuần tự theo một chiều rồi lặp lại từ đầu",alternate:"LED sáng xen kẽ hai nhóm chẵn và lẻ",all_blink:"Tất cả LED sáng đồng thời rồi tắt đồng thời"}[ppPat];
   host.innerHTML='<div class="layer2-understood"><b>EasyMCU đã hiểu bài tập</b><p>'+ppName+'.</p><p>Thứ tự LED vật lý tương ứng với bit 0 đến bit '+(pp.count-1)+' của cổng đã chọn.</p></div><div class="layer2-config"><h3>Cấu hình hiệu ứng (có thể thay đổi)</h3><div class="layer2-config-row"><label>Kiểu hiệu ứng<select id="ppPattern"><option value="ping_pong" '+(ppPat==="ping_pong"?"selected":"")+'>Chạy qua lại</option><option value="sequential" '+(ppPat==="sequential"?"selected":"")+'>Chạy tuần tự</option><option value="alternate" '+(ppPat==="alternate"?"selected":"")+'>Sáng xen kẽ</option><option value="all_blink" '+(ppPat==="all_blink"?"selected":"")+'>Sáng/tắt đồng thời</option></select></label><label>Cổng LED<select id="ppPort"><option value="P0" '+(pp.port==="P0"?"selected":"")+'>P0</option><option value="P1" '+(pp.port==="P1"?"selected":"")+'>P1</option><option value="P2" '+(pp.port==="P2"?"selected":"")+'>P2</option><option value="P3" '+(pp.port==="P3"?"selected":"")+'>P3</option></select></label><label>Số LED<input id="ppCount" type="number" min="1" max="8" value="'+pp.count+'"></label><label>Thời gian chuyển (ms)<input id="ppDelay" type="number" min="1" value="'+pp.delay+'"></label><label>LED sáng<select id="ppActive"><option value="high" '+(pp.active==="high"?"selected":"")+'>Mức HIGH</option><option value="low" '+(pp.active==="low"?"selected":"")+'>Mức LOW</option></select></label></div><p class="layer2-hint">Gợi ý: P1, 8 LED, 300 ms. Kiểm tra điện trở hạn dòng cho từng LED và thứ tự LED vật lý.</p></div>';
-  function ppUpdate(){pp.port=el("ppPort").value;pp.pattern=el("ppPattern").value;pp.count=Math.max(1,Math.min(8,Number(el("ppCount").value)||pp.count));pp.delay=Math.max(1,Number(el("ppDelay").value)||pp.delay);pp.active=el("ppActive").value;easyFlow.layer3Ready=false}
+  function ppUpdate(){pp.port=el("ppPort").value;pp.pattern=el("ppPattern").value;pp.count=Math.max(1,Math.min(8,Number(el("ppCount").value)||pp.count));pp.delay=Math.max(1,Number(el("ppDelay").value)||pp.delay);pp.active=el("ppActive").value;easyFlow.layer3Ready=false;flowRenderLiveSchematic()}
   el("ppPort").onchange=ppUpdate;el("ppPattern").onchange=ppUpdate;el("ppCount").onchange=ppUpdate;el("ppDelay").onchange=ppUpdate;el("ppActive").onchange=ppUpdate;
+  flowRenderLiveSchematic();
   return;
  }
  host.innerHTML=easyFlow.steps.map(function(s,i){
@@ -747,6 +777,14 @@ function flowRenderLayer2(){
  flowRenderLiveSchematic();
 }
 function flowSyncFromLayer2(){
+ if(easyFlow.mode==="button-single"){
+  var singleIo=easyFlow.io;
+  if(singleIo.buttonPin===singleIo.ledPin){el("layer2Status").textContent="Nút nhấn và LED cần hai chân khác nhau.";el("layer2Status").className="layer-status error";return}
+  easyFlow.layer2Ready=true;easyFlow.layer3Ready=true;
+  easyFlow.mcu=el("wizardMcu").value;easyFlow.clock=el("wizardClock").value||"11.0592";el("mcu").value=easyFlow.mcu;el("clock").value=easyFlow.clock;
+  el("layerMcu").value=easyFlow.mcu;el("layerClock").value=easyFlow.clock;
+  flowRenderLayer3();flowSetLayer(3);return;
+ }
  if(easyFlow.mode==="button-led"){
   var io=easyFlow.io;
   if(io.onPin===io.offPin||io.onPin===io.ledPin||io.offPin===io.ledPin){el("layer2Status").textContent="Mỗi chức năng cần một chân riêng. Hãy chọn ba chân khác nhau.";el("layer2Status").className="layer-status error";return}
@@ -776,6 +814,18 @@ function flowSyncFromLayer2(){
  flowRenderLayer3();flowSetLayer(3);
 }
 function flowRenderLayer3(){
+ if(easyFlow.mode==="button-single"){
+  var singleIo=easyFlow.io;
+  el("layer3Summary").textContent="MCU "+easyFlow.mcu+" · Thạch anh "+easyFlow.clock+" MHz · Một nút nhấn và một LED"+(singleIo.action==="toggle"?" · Đảo trạng thái khi nhấn":" · Giữ nút thì sáng");
+  el("layer3Structure").innerHTML=[
+   '<div class="structure-row"><b>01</b><span>Vi điều khiển</span><code>'+escHTML(easyFlow.mcu)+'</code><small>MCU</small></div>',
+   '<div class="structure-row"><b>02</b><span>Nút nhấn</span><code>'+singleIo.buttonPin.replace("^","_")+'</code><small>Đầu vào · nhấn '+singleIo.buttonActive.toUpperCase()+'</small></div>',
+   '<div class="structure-row"><b>03</b><span>LED đơn</span><code>'+singleIo.ledPin.replace("^","_")+'</code><small>Đầu ra · sáng '+singleIo.ledActive.toUpperCase()+'</small></div>',
+   '<div class="structure-row"><b>04</b><span>Xử lý nút nhấn</span><code>'+(singleIo.action==="toggle"?"đảo trạng thái khi nhấn":"sáng khi giữ nút")+'</code><small>'+(singleIo.action==="toggle"?"Chờ nhấn, đảo LED, chờ thả":"Đọc mức nút liên tục")+'</small></div>',
+   '<div class="structure-row"><b>05</b><span>Vòng lặp kiểm tra</span><code>while(1)</code><small>Đọc nút và cập nhật LED</small></div>'
+  ].join("");
+  return;
+ }
  if(easyFlow.mode==="button-led"){
   var io=easyFlow.io;
   el("layer3Summary").textContent="MCU "+easyFlow.mcu+" · Thạch anh "+easyFlow.clock+" MHz · Hai nút nhấn và một LED · OFF ưu tiên";
@@ -843,6 +893,47 @@ function flowBuildCode(){
   "void main(void)",
   "{"
  ];
+ if(easyFlow.mode==="button-single"){
+  var singleIo=easyFlow.io,pressed=singleIo.buttonActive==="low"?"0":"1",ledOn=singleIo.ledActive==="high"?"1":"0",ledOff=singleIo.ledActive==="high"?"0":"1";
+  var bv=singleIo.buttonPin.replace("^","_"),lv=singleIo.ledPin.replace("^","_");
+  if(singleIo.action==="toggle"){
+   out.push("    /* Nut nhan dao trang thai LED: nhan 1 lan bat, nhan lan nua tat */",
+    "    "+bv+" = 1; /* Cho phep doc nut nhan */",
+    "    "+lv+" = "+ledOff+"; /* Ban dau tat LED */",
+    "    while(1)",
+    "    {",
+    "        if("+bv+" == "+pressed+") /* Phat hien nhan nut */",
+    "        {",
+    "            delay_ms(20); /* Chong doi phim */",
+    "            if("+bv+" == "+pressed+")",
+    "            {",
+    "                "+lv+" = !"+lv+"; /* Dao trang thai LED */",
+    "                while("+bv+" == "+pressed+"); /* Cho tha nut */",
+    "            }",
+    "        }",
+    "    }",
+    "}",
+    "");
+  }else{
+   out.push("    /* Giu nut thi LED sang, tha nut thi LED tat */",
+    "    "+bv+" = 1; /* Cho phep doc nut nhan */",
+    "    "+lv+" = "+ledOff+"; /* Ban dau tat LED */",
+    "    while(1)",
+    "    {",
+    "        if("+bv+" == "+pressed+") /* Dang nhan nut */",
+    "        {",
+    "            "+lv+" = "+ledOn+"; /* Bat LED */",
+    "        }",
+    "        else",
+    "        {",
+    "            "+lv+" = "+ledOff+"; /* Tat LED */",
+    "        }",
+    "    }",
+    "}",
+    "");
+  }
+  return out.join("\n");
+ }
  if(easyFlow.mode==="button-led"){
   var io=easyFlow.io,pressed=io.buttonActive==="low"?"0":"1",ledOn=io.ledActive==="high"?"1":"0",ledOff=io.ledActive==="high"?"0":"1";
   out.push("    /* Khai bao chan nut nhan va LED theo cau hinh lop 2 */",
